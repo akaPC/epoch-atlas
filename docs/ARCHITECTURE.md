@@ -48,6 +48,10 @@ docs/             Architecture, methodology, decisions, citation gaps, event id 
 
 On every push to `main`: `npm ci`, install Chromium, `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build`, `npm run e2e` (against `vite preview`), `lhci autorun`, upload `dist/` as a Pages artifact, deploy. `dist/404.html` is a copy of `index.html` so deep links resolve on GitHub Pages. A second build with `ATLAS_BASE=/` is uploaded and deployed to Cloudflare Workers by the `deploy-cloudflare` job when credentials are present; Workers' `not_found_handling: single-page-application` serves deep links there. The base path flows from `ATLAS_BASE` into Vite's `base`, the router basename (`import.meta.env.BASE_URL`), the PWA manifest and the service worker fallback.
 
+### Weekly refresh promotion
+
+The weekly content-refresh routine never pushes to `main`. It pushes its commit to a branch named `refresh/YYYY-MM-DD`, and `.github/workflows/promote.yml` takes it from there: it checks that the branch is a fast-forward of `main` and changes only `src/data/`, `docs/` or `public/search-index.json`, reruns lint, typecheck, the unit tests, the build, the e2e suite and Lighthouse on GitHub's runner, fast-forwards `main`, starts the deploy workflow with a `workflow_dispatch` event, and deletes the branch. A branch that fails any check stays in place for the owner to merge by hand. A refresh whose gates could not be made to pass goes to `refresh-failed/YYYY-MM-DD`, which nothing promotes.
+
 ## Design system
 
 Tokens in `src/styles/tokens.css` and mapped in `tailwind.config.ts`. Backgrounds `#05070a`, `#0a0e14`, `#10161f`, `#161e2a`. Text `#e6edf3`, `#9aa7b4`, `#5c6875`. Accents: cyan `#22d3ee` (Record, interactive, primary data), amber `#f5b625` (Threshold, warnings, uncertainty), red `#ff4d4f` (Horizon high-risk, critical). Hairlines at `rgba(34,211,238,0.08)`. Corner brackets on cards, scanlines on hero panels, monospaced index labels on section headers. Barlow Condensed for display, IBM Plex Sans for body, JetBrains Mono for data. `prefers-reduced-motion` is respected globally.
