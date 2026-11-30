@@ -1,0 +1,87 @@
+name: Promote weekly refresh
+
+# The weekly content-refresh routine pushes its commit to refresh/YYYY-MM-DD
+# instead of main. This workflow reruns every gate on that branch, fast-forwards
+# main to it, starts the deploy workflow, and deletes the branch. Only content
+# changes are promoted; anything else stays on the branch for the owner to merge.
+
+on:
+  push:
+    branches: ['refresh/**']
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: promote
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    name: Gate and fast-forward main
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check the branch is a content-only fast-forward of main
+        run: |
+          git fetch origin main
+          if ! git merge-base --is-ancestor origin/main HEAD; then
+            echo "::error::$GITHUB_REF_NAME is not a fast-forward of main; merge it by hand."
+            exit 1
+          fi
+          changed=$(git diff --name-only origin/main...HEAD)
+          outside=$(echo "$changed" | grep -vE '^(src/data/|docs/|public/search-index\.json$)' || true)
+          if [ -n "$outside" ]; then
+            echo "::error::$GITHUB_REF_NAME changes files outside src/data, docs and public/search-index.json; merge it by hand."
+            echo "$outside"
+            exit 1
+          fi
+          echo "Files to promote:"
+          echo "$changed"
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Unit and schema tests
+        run: npm run test
+
+      - name: Build
+        run: npm run build
+
+      - name: End-to-end tests
+        run: npm run e2e
+
+      - name: Lighthouse CI
+        run: npx lhci autorun --config=lighthouserc.cjs
+
+      - name: Fast-forward main
+        run: git push origin "$GITHUB_SHA:refs/heads/main"
+
+      - name: Start the deploy workflow on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
+
+      - name: Delete the promoted branch
+        run: git push origin --delete "$GITHUB_REF_NAME"
