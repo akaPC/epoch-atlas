@@ -170,6 +170,8 @@ export const ForecastModelSchema = z.object({
   sources: z.array(SourceSchema),
   lastReviewed: isoDate,
   confidence: ConfidenceSchema,
+  /** History of material changes to the model's inputs, reasoning or percentiles, oldest first. */
+  updates: z.array(UpdateSchema).optional(),
 });
 export type ForecastModel = z.infer<typeof ForecastModelSchema>;
 
@@ -279,6 +281,8 @@ export const HorizonFieldSchema = z.object({
   }),
   sources: z.array(SourceSchema),
   lastReviewed: isoDate,
+  /** History of material changes to the field or its projections, oldest first. Name the window and branch in the summary. */
+  updates: z.array(UpdateSchema).optional(),
 });
 export type HorizonField = z.infer<typeof HorizonFieldSchema>;
 

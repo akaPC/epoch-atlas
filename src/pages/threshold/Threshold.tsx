@@ -223,6 +223,12 @@ function ThresholdView({ forecastModels: models, takeoffScenarios, leadingIndica
                       <SourceList sources={m.sources} compact />
                     </div>
                     <MetaRow lastReviewed={m.lastReviewed} confidence={m.confidence} />
+                    {m.updates && m.updates.length > 0 && (
+                      <div className="mt-3">
+                        <div className="index-label index-label--amber mb-2">WHAT EACH REVIEW CHANGED</div>
+                        <UpdateHistory updates={m.updates} compact />
+                      </div>
+                    )}
                   </div>
                 </div>
               </details>

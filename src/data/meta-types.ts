@@ -5,7 +5,10 @@
  * cross-links need, and none of the long prose. Full records are loaded on demand
  * through src/data/load.ts.
  */
+import type { ChangeKind } from './constants';
 import type { Confidence, Domain, EventDate, HorizonFieldId, Scenario, Window } from './schema';
+
+export type { ChangeKind };
 
 export interface EventMeta {
   id: string;
@@ -102,8 +105,6 @@ export interface AtlasStats {
   /** The most recent refresh that changed records, for the home page. */
   latestRefresh: { date: string; count: number; items: { kind: ChangeKind; title: string; route: string }[] } | null;
 }
-
-export type ChangeKind = 'event' | 'indicator';
 
 /** One update to one record, flattened for the Recent changes page and the feed. */
 export interface ChangeEntry {

@@ -5,14 +5,9 @@ import { Stat } from '@/components/Stat';
 import { useFocusLabel } from '@/app/state/FocusContext';
 import { readChanges } from '@/data/load';
 import type { ChangeEntry, ChangeKind } from '@/data/meta-types';
+import { CHANGE_KINDS, CHANGE_KIND_LABELS } from '@/data/constants';
 
-const KIND_LABEL: Record<ChangeKind, string> = { event: 'EVENT', indicator: 'LEADING INDICATOR' };
-const KIND_COLOR: Record<ChangeKind, string> = { event: 'text-cyan', indicator: 'text-amber' };
-const FILTERS: { id: 'all' | ChangeKind; label: string }[] = [
-  { id: 'all', label: 'All' },
-  { id: 'event', label: 'Events' },
-  { id: 'indicator', label: 'Leading indicators' },
-];
+const ACCENT = { cyan: 'text-cyan', amber: 'text-amber', red: 'text-red' } as const;
 
 export default function ChangesPage() {
   useFocusLabel('ATLAS // RECENT CHANGES', 'Recent changes', 'What each content refresh changed in Epoch Atlas, record by record, newest first.');
@@ -44,9 +39,12 @@ export default function ChangesPage() {
         <Stat label="SHOWN" value={shown.length} accent="red" />
       </div>
       <div className="mb-6 flex flex-wrap gap-1" role="group" aria-label="Filter by record type">
-        {FILTERS.map((f) => (
-          <button key={f.id} type="button" className="chip" aria-pressed={kind === f.id} onClick={() => setKind(f.id)}>
-            {f.label}
+        <button type="button" className="chip" aria-pressed={kind === 'all'} onClick={() => setKind('all')}>
+          All
+        </button>
+        {CHANGE_KINDS.filter((k) => changes.some((c) => c.kind === k)).map((k) => (
+          <button key={k} type="button" className="chip" aria-pressed={kind === k} onClick={() => setKind(k)}>
+            {CHANGE_KIND_LABELS[k].plural}
           </button>
         ))}
       </div>
@@ -66,7 +64,7 @@ export default function ChangesPage() {
               <ul className="mt-3 divide-y divide-hairline">
                 {items.map((c) => (
                   <li key={`${c.kind}-${c.id}`} className="py-3" data-testid="change-entry">
-                    <div className={`font-mono text-[0.62rem] tracking-[0.12em] ${KIND_COLOR[c.kind]}`}>{KIND_LABEL[c.kind]}</div>
+                    <div className={`font-mono text-[0.62rem] tracking-[0.12em] ${ACCENT[CHANGE_KIND_LABELS[c.kind].accent]}`}>{CHANGE_KIND_LABELS[c.kind].label.toUpperCase()}</div>
                     <Link to={c.route} className="inline-block py-1 text-primary hover:text-cyan">
                       {c.title}
                     </Link>

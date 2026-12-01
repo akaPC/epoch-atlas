@@ -12,6 +12,7 @@ import { fieldMetaById } from '@/data/meta';
 import { SCENARIO_LABELS, WINDOWS, type Window } from '@/data/constants';
 import { eventById, fieldsSorted as fields } from '@/lib/record';
 import { pad2 } from '@/lib/format';
+import { UpdateHistory } from '@/components/UpdateHistory';
 import NotFound from '@/pages/NotFound';
 
 const confClass = { high: 'text-cyan', medium: 'text-amber', low: 'text-red' } as const;
@@ -184,6 +185,12 @@ export default function FieldPage() {
         <div className="mt-3">
           <MetaRow lastReviewed={field.lastReviewed} />
         </div>
+        {field.updates && field.updates.length > 0 && (
+          <div className="mt-4 border-t border-hairline pt-3">
+            <div className="index-label index-label--amber mb-2">WHAT EACH REVIEW CHANGED</div>
+            <UpdateHistory updates={field.updates} compact />
+          </div>
+        )}
       </section>
     </>
   );

@@ -4,10 +4,10 @@
  */
 import type { ChangeEntry } from './meta-types';
 import { SITE_NAME, SITE_ORIGIN, SITE_URL, canonicalUrl } from './site';
+import { CHANGE_KIND_LABELS } from './constants';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const KIND_LABEL = { event: 'Event', indicator: 'Leading indicator' } as const;
 
 export function renderAtomFeed(changes: ChangeEntry[], limit = 60): string {
   const entries = changes.slice(0, limit);
@@ -19,7 +19,7 @@ export function renderAtomFeed(changes: ChangeEntry[], limit = 60): string {
       return [
         '  <entry>',
         `    <id>tag:${host},2026:epoch-atlas/${c.kind}/${c.id}/${c.date}</id>`,
-        `    <title>${esc(`${KIND_LABEL[c.kind]} updated: ${c.title}`)}</title>`,
+        `    <title>${esc(`${CHANGE_KIND_LABELS[c.kind].label} updated: ${c.title}`)}</title>`,
         `    <link rel="alternate" type="text/html" href="${esc(url)}"/>`,
         `    <updated>${c.date}T12:00:00Z</updated>`,
         `    <category term="${c.kind}"/>`,

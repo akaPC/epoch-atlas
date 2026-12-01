@@ -118,3 +118,13 @@ export function updateProblems(updates: { date: string; summary: string }[] | un
   if (last && last.date > reviewed) problems.push(`latest update ${last.date} is later than the review date ${reviewed}`);
   return problems;
 }
+
+/** Record types that carry an update history and appear in the change log. */
+export const CHANGE_KINDS = ['event', 'indicator', 'model', 'field'] as const;
+export type ChangeKind = (typeof CHANGE_KINDS)[number];
+export const CHANGE_KIND_LABELS: Record<ChangeKind, { label: string; plural: string; accent: 'cyan' | 'amber' | 'red' }> = {
+  event: { label: 'Event', plural: 'Events', accent: 'cyan' },
+  indicator: { label: 'Leading indicator', plural: 'Leading indicators', accent: 'amber' },
+  model: { label: 'Forecast model', plural: 'Forecast models', accent: 'amber' },
+  field: { label: 'Horizon field', plural: 'Horizon fields', accent: 'red' },
+};

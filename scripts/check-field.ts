@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { HorizonFieldSchema, FORBIDDEN_PATTERNS, WINDOWS, SCENARIOS, wordCount, type HorizonField } from '../src/data/schema';
+import { HorizonFieldSchema, FORBIDDEN_PATTERNS, WINDOWS, SCENARIOS, updateProblems, wordCount, type HorizonField } from '../src/data/schema';
 
 const file = process.argv[2];
 if (!file) {
@@ -24,6 +24,7 @@ const problems: string[] = [];
 const r = HorizonFieldSchema.safeParse(mod.field);
 if (!r.success) for (const i of r.error.issues) problems.push(`${i.path.join('.')}: ${i.message}`);
 
+for (const p of updateProblems(mod.field.updates, mod.field.lastReviewed)) problems.push(p);
 const seen = new Map<string, number>();
 for (const p of mod.field.projections ?? []) {
   const key = `${p.window}/${p.branch}`;

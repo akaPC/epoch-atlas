@@ -5,6 +5,9 @@ import { Stat } from '@/components/Stat';
 import { useFocusLabel } from '@/app/state/FocusContext';
 import { stats } from '@/data/stats';
 import { SITE_DESCRIPTION } from '@/data/site';
+import { CHANGE_KIND_LABELS } from '@/data/constants';
+
+const ACCENT = { cyan: 'text-cyan', amber: 'text-amber', red: 'text-red' } as const;
 
 export default function Home() {
   useFocusLabel('ATLAS // OVERVIEW', undefined, SITE_DESCRIPTION);
@@ -70,8 +73,8 @@ export default function Home() {
             {stats.latestRefresh.items.map((item) => (
               <li key={item.route}>
                 <Link to={item.route} className="group flex items-baseline gap-2 py-1 text-sm">
-                  <span className={`font-mono text-[0.6rem] tracking-[0.1em] ${item.kind === 'event' ? 'text-cyan' : 'text-amber'}`}>
-                    {item.kind === 'event' ? 'EVENT' : 'INDICATOR'}
+                  <span className={`shrink-0 font-mono text-[0.6rem] tracking-[0.1em] ${ACCENT[CHANGE_KIND_LABELS[item.kind].accent]}`}>
+                    {CHANGE_KIND_LABELS[item.kind].label.toUpperCase()}
                   </span>
                   <span className="text-primary group-hover:text-cyan">{item.title}</span>
                 </Link>

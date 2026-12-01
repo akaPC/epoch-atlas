@@ -34,6 +34,7 @@ import {
 } from '@/data/schema';
 import { deriveChanges, deriveMeta, deriveStats } from '@/data/derive';
 import { renderAtomFeed } from '@/data/feed';
+import { DEFAULT_SLICE, isAlwaysReviewed, reviewPool, weeklySlice, weeksToCoverAll } from '@/data/review';
 
 const MIN_EVENTS: Record<string, number> = {
   paleolithic: 12,
@@ -238,6 +239,8 @@ describe('update history', () => {
     const problems: string[] = [];
     for (const e of events) for (const p of updateProblems(e.updates, e.lastReviewed)) problems.push(`event ${e.id}: ${p}`);
     for (const i of leadingIndicators) for (const p of updateProblems(i.updates, i.asOf)) problems.push(`indicator ${i.id}: ${p}`);
+    for (const m of forecastModels) for (const p of updateProblems(m.updates, m.lastReviewed)) problems.push(`model ${m.id}: ${p}`);
+    for (const f of horizonFields) for (const p of updateProblems(f.updates, f.lastReviewed)) problems.push(`field ${f.id}: ${p}`);
     expect(problems, problems.slice(0, 20).join('\n')).toEqual([]);
   });
   it('sources named in an update are also listed on the record', () => {
@@ -248,6 +251,8 @@ describe('update history', () => {
     };
     for (const e of events) check(e.id, e.sources, e.updates);
     for (const i of leadingIndicators) check(i.id, i.sources, i.updates);
+    for (const m of forecastModels) check(m.id, m.sources, m.updates);
+    for (const f of horizonFields) check(f.id, [...f.sources, ...f.physicalLimits.flatMap((l) => l.sources), ...f.projections.flatMap((p) => p.sources)], f.updates);
     expect(missing, missing.slice(0, 20).join('\n')).toEqual([]);
   });
   it('the last four weekly refreshes are in the change log', () => {
@@ -264,6 +269,30 @@ describe('update history', () => {
     expect(feed.startsWith('<?xml')).toBe(true);
     expect((feed.match(/<entry>/g) ?? []).length).toBe(Math.min(60, changes.length));
     expect(feed).not.toMatch(/&(?!amp;|lt;|gt;|quot;)/);
+  });
+});
+
+describe('review queue', () => {
+  const full = { epochs, events, forecastModels, takeoffScenarios, leadingIndicators, definitions, horizonFields, convergences };
+  const pool = reviewPool(full);
+
+  it('covers every record that the weekly refresh does not already re-check', () => {
+    const rotating = events.filter((e) => !isAlwaysReviewed(e)).length;
+    expect(pool.length).toBe(rotating + epochs.length + forecastModels.length + takeoffScenarios.length + definitions.length + horizonFields.length + convergences.length);
+    expect(new Set(pool.map((p) => `${p.kind}:${p.id}`)).size).toBe(pool.length);
+  });
+  it('reviews every record within 26 weeks at the default slice size', () => {
+    expect(weeksToCoverAll(pool, DEFAULT_SLICE)).toBeLessThanOrEqual(26);
+  });
+  it('takes the stalest records first and mixes kinds', () => {
+    const slice = weeklySlice(pool);
+    expect(slice.length).toBe(Math.min(DEFAULT_SLICE, pool.length));
+    const oldest = [...pool].map((p) => p.reviewed).sort()[0];
+    expect(slice[0]?.reviewed).toBe(oldest);
+    for (const kind of ['model', 'field', 'epoch'] as const) expect(slice.filter((p) => p.kind === kind).length).toBeLessThanOrEqual(1);
+    // A record reviewed today drops out of next week's slice.
+    const next = weeklySlice(pool.map((p) => (slice.includes(p) ? { ...p, reviewed: '2099-01-01' } : p)));
+    expect(next.some((p) => slice.some((s) => s.kind === p.kind && s.id === p.id))).toBe(false);
   });
 });
 

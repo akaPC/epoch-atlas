@@ -23,7 +23,8 @@
     "screenshots": "playwright test --config playwright.screenshots.config.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "og": "node scripts/og-image.mjs"
+    "og": "node scripts/og-image.mjs",
+    "review-queue": "tsx scripts/review-queue.ts"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.3.0",

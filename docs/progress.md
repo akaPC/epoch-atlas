@@ -34,9 +34,12 @@ A new session should read this file first, then `docs/ARCHITECTURE.md` and `docs
 - [x] M3 Real pages. 347 prerendered pages with their own head, hydration, sitemap, robots, preview
       image, Cloudflare 404 handling. 62 e2e tests. Lighthouse 100 on both measured pages.
 - [ ] M4 Source quality
-- [ ] M5 Refresh coverage
+- [x] M5 Refresh coverage. `npm run review-queue` (15 records a week, full pass in 23 weeks),
+      `docs/ROUTINE_PROMPT.md` for the owner to paste, update histories on models and fields.
 - [ ] M6 Hardening
 
-## Open questions for the owner
+## For the owner
 
-None yet.
+- Paste `docs/ROUTINE_PROMPT.md` (everything below the line) into the weekly routine. Until then the
+  routine keeps working but writes no `updates` entries and does not use the review queue.
+- Add the `CLOUDFLARE_API_TOKEN` repo secret so CI can deploy the mirror.

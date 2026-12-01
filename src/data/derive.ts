@@ -4,6 +4,7 @@
  * Nothing in the client bundle imports this file.
  */
 import {
+  CHANGE_KINDS,
   sourceKey,
   type Convergence,
   type Definition,
@@ -54,7 +55,11 @@ export function deriveChanges(a: FullAtlas): ChangeEntry[] {
     for (const u of e.updates ?? []) out.push({ date: u.date, kind: 'event', id: e.id, title: e.title, route: `/record/events/${e.id}`, summary: u.summary });
   for (const i of a.leadingIndicators)
     for (const u of i.updates ?? []) out.push({ date: u.date, kind: 'indicator', id: i.id, title: i.name, route: `/threshold#indicator-${i.id}`, summary: u.summary });
-  return out.sort((x, y) => y.date.localeCompare(x.date) || x.kind.localeCompare(y.kind) || x.title.localeCompare(y.title));
+  for (const m of a.forecastModels)
+    for (const u of m.updates ?? []) out.push({ date: u.date, kind: 'model', id: m.id, title: m.name, route: `/threshold#model-${m.id}`, summary: u.summary });
+  for (const f of a.horizonFields)
+    for (const u of f.updates ?? []) out.push({ date: u.date, kind: 'field', id: f.id, title: f.name, route: `/horizon/fields/${f.id}`, summary: u.summary });
+  return out.sort((x, y) => y.date.localeCompare(x.date) || CHANGE_KINDS.indexOf(x.kind) - CHANGE_KINDS.indexOf(y.kind) || x.title.localeCompare(y.title));
 }
 
 export function deriveMeta(a: FullAtlas, today: string): AtlasMeta {
@@ -153,7 +158,8 @@ export function deriveStats(a: FullAtlas): AtlasStats {
   const changes = deriveChanges(a);
   const latestDate = changes[0]?.date;
   const latest = changes.filter((c) => c.date === latestDate);
-  const reviewed = [...a.events.map((e) => e.lastReviewed), ...a.leadingIndicators.map((i) => i.asOf)].sort().pop() ?? '2026-09-04';
+  // The record's present is the latest review of an event or an indicator, not of a rotating older record.
+  const reviewed = [...a.events.filter((e) => e.verification === 'developing').map((e) => e.lastReviewed), ...a.leadingIndicators.map((i) => i.asOf)].sort().pop() ?? '2026-09-04';
   return {
     epochs: a.epochs.length,
     events: a.events.length,
