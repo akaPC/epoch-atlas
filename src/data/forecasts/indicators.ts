@@ -94,7 +94,8 @@ export const leadingIndicators: LeadingIndicator[] = [
         author: 'Epoch AI',
         title: 'Training compute of frontier AI models grows by 4-5x per year',
         publisher: 'Epoch AI',
-        year: 2026,
+        year: 2024,
+        url: 'https://epoch.ai/blog/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year',
       },
       {
         author: 'Axios',
@@ -255,9 +256,10 @@ export const leadingIndicators: LeadingIndicator[] = [
       },
       {
         author: 'DeepSeek-AI',
-        title: 'DeepSeek-V4 Technical Report',
+        title: 'DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence',
         publisher: 'DeepSeek',
         year: 2026,
+        url: 'https://arxiv.org/abs/2606.19348',
       },
       {
         author: 'Manifold Markets',
@@ -340,6 +342,7 @@ export const leadingIndicators: LeadingIndicator[] = [
         title: 'HLE-Rolling',
         publisher: 'CAIS',
         year: 2026,
+        url: 'https://huggingface.co/datasets/cais/hle-rolling',
       },
       {
         author: 'Epoch AI',
@@ -414,18 +417,21 @@ export const leadingIndicators: LeadingIndicator[] = [
         title: 'Large Firms With at Least 20 Employees Biggest AI Users',
         publisher: 'US Census Bureau',
         year: 2026,
+        url: 'https://www.census.gov/library/stories/2026/05/ai-use-businesses.html',
       },
       {
         author: 'Bick, A., Blandin, A., Deming, D. J. and Schumacher, C.',
         title: 'What Work Does Generative AI Do?',
         publisher: 'National Bureau of Economic Research, Working Paper 35677',
         year: 2026,
+        url: 'https://doi.org/10.3386/w35677',
       },
       {
         author: 'Quartz',
-        title: 'OpenAI revenue run rate nears $70 billion as enterprise sales surge',
+        title: 'OpenAI\'s revenue run rate is surging toward $70 billion as enterprise sales doubled',
         publisher: 'Quartz',
         year: 2026,
+        url: 'https://qz.com/openai-revenue-run-rate-70-billion-enterprise-sales-092926',
       },
       {
         author: 'The Daily Star (citing Bloomberg)',
@@ -586,6 +592,7 @@ export const leadingIndicators: LeadingIndicator[] = [
         title: 'Research acceleration: the view inside OpenAI',
         publisher: 'OpenAI',
         year: 2026,
+        url: 'https://openai.com/index/research-acceleration-view-inside-openai/',
       },
     ],
     updates: [
@@ -600,7 +607,7 @@ export const leadingIndicators: LeadingIndicator[] = [
         date: '2026-11-30',
         summary: 'Added OpenAI\'s September 6 disclosure that its research organization\'s total agent runtime exceeded total human research labor after June 2026, reaching roughly 3.1 agent-workdays per human workday by mid-August, and that it considered an "automated research intern" milestone reached.',
         sources: [
-          { author: 'OpenAI', title: 'Research acceleration: the view inside OpenAI', publisher: 'OpenAI', year: 2026 },
+          { author: 'OpenAI', title: 'Research acceleration: the view inside OpenAI', publisher: 'OpenAI', year: 2026, url: 'https://openai.com/index/research-acceleration-view-inside-openai/' },
         ],
       },
     ],
@@ -619,12 +626,14 @@ export const leadingIndicators: LeadingIndicator[] = [
         title: 'Implementation of Additional Export Controls: Certain Advanced Computing and Semiconductor Manufacturing Items; Supercomputer and Semiconductor End Use; Entity List Modification',
         publisher: 'Federal Register',
         year: 2022,
+        url: 'https://www.federalregister.gov/documents/2022/10/13/2022-21658/implementation-of-additional-export-controls-certain-advanced-computing-and-semiconductor',
       },
       {
         author: 'US Bureau of Industry and Security',
         title: 'Implementation of Additional Export Controls: Certain Advanced Computing Items; Supercomputer and Semiconductor End Use; Updates and Corrections',
         publisher: 'Federal Register',
         year: 2023,
+        url: 'https://www.federalregister.gov/documents/2023/10/25/2023-23055/implementation-of-additional-export-controls-certain-advanced-computing-items-supercomputer-and',
       },
       {
         author: 'European Parliament and Council',
@@ -643,14 +652,16 @@ export const leadingIndicators: LeadingIndicator[] = [
       {
         author: 'US Bureau of Industry and Security',
         title: 'Department of Commerce Revises License Review Policy for Semiconductors Exported to China',
-        publisher: 'Federal Register',
+        publisher: 'US Department of Commerce, Bureau of Industry and Security (press release)',
         year: 2026,
+        url: 'https://www.bis.gov/press-release/department-commerce-revises-license-review-policy-semiconductors-exported-china',
       },
       {
         author: 'European Commission',
         title: 'General-Purpose AI Code of Practice',
         publisher: 'European Commission',
         year: 2025,
+        url: 'https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai',
       },
       {
         author: 'US Bureau of Industry and Security',
@@ -668,9 +679,10 @@ export const leadingIndicators: LeadingIndicator[] = [
       },
       {
         author: 'US Bureau of Industry and Security',
-        title: 'Guidance on advanced semiconductor export licensing for China-headquartered entities',
+        title: 'Guidance Regarding Enforcement of License Requirements for Advanced Computing Items for Entities Headquartered in Country Group D:5 and Macau',
         publisher: 'BIS',
         year: 2026,
+        url: 'https://www.bis.gov/media/documents/bis-guidance-may-31-2026.pdf',
       },
       {
         author: 'tech-insider.org',
@@ -768,6 +780,7 @@ export const leadingIndicators: LeadingIndicator[] = [
         title: 'Data centre electricity use surged in 2025 even with tightening bottlenecks driving a scramble for solutions',
         publisher: 'IEA',
         year: 2026,
+        url: 'https://www.iea.org/news/data-centre-electricity-use-surged-in-2025-even-with-tightening-bottlenecks-driving-a-scramble-for-solutions',
       },
       {
         author: 'CNBC',
@@ -827,6 +840,7 @@ export const leadingIndicators: LeadingIndicator[] = [
         title: 'Advanced version of Gemini with Deep Think officially achieves gold-medal standard at the International Mathematical Olympiad',
         publisher: 'Google DeepMind',
         year: 2025,
+        url: 'https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/',
       },
     ],
   },
@@ -858,6 +872,7 @@ export const leadingIndicators: LeadingIndicator[] = [
         title: 'World Robotics 2024',
         publisher: 'IFR',
         year: 2024,
+        url: 'https://ifr.org/img/worldrobotics/Executive_Summary_WR_2024_Industrial_Robots.pdf',
       },
       {
         author: 'Stanford Institute for Human-Centered AI',
@@ -871,12 +886,14 @@ export const leadingIndicators: LeadingIndicator[] = [
         title: 'World Robotics 2026',
         publisher: 'IFR',
         year: 2026,
+        url: 'https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Industrial_Robots.pdf',
       },
       {
         author: 'Figure AI',
         title: 'BotQ: A High-Volume Manufacturing Facility for Humanoid Robots',
         publisher: 'Figure AI',
-        year: 2026,
+        year: 2025,
+        url: 'https://www.figure.ai/news/botq',
       },
       {
         author: 'Humanoid Guide',
@@ -925,6 +942,7 @@ export const leadingIndicators: LeadingIndicator[] = [
         title: 'Preparedness Framework',
         publisher: 'OpenAI',
         year: 2025,
+        url: 'https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf',
       },
       {
         author: 'Bengio, Y. et al.',
@@ -938,18 +956,21 @@ export const leadingIndicators: LeadingIndicator[] = [
         title: 'Responsible Scaling Policy, version 3.0',
         publisher: 'Anthropic',
         year: 2026,
+        url: 'https://www.anthropic.com/responsible-scaling-policy/rsp-v3-0',
       },
       {
         author: 'Bengio, Y. et al.',
         title: 'International AI Safety Report 2026',
         publisher: 'International AI Safety Report',
         year: 2026,
+        url: 'https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026',
       },
       {
         author: 'Anthropic',
         title: 'Disrupting the first reported AI-orchestrated cyber espionage campaign',
         publisher: 'Anthropic',
         year: 2025,
+        url: 'https://www.anthropic.com/news/disrupting-AI-espionage',
       },
       {
         author: 'Anthropic',
@@ -981,9 +1002,10 @@ export const leadingIndicators: LeadingIndicator[] = [
       },
       {
         author: 'OpenAI',
-        title: 'Disclosing an evaluation security incident involving Hugging Face',
+        title: 'OpenAI and Hugging Face partner to address security incident during model evaluation',
         publisher: 'OpenAI',
         year: 2026,
+        url: 'https://openai.com/index/hugging-face-model-evaluation-security-incident/',
       },
       {
         author: 'Verma, P.',
@@ -1059,6 +1081,7 @@ export const leadingIndicators: LeadingIndicator[] = [
         title: 'Forecasting Existential Risks: Evidence from a Long-Run Forecasting Tournament',
         publisher: 'Forecasting Research Institute',
         year: 2023,
+        url: 'https://forecastingresearch.org/xpt',
       },
       {
         author: 'Kokotajlo, D. et al.',
@@ -1109,18 +1132,21 @@ export const leadingIndicators: LeadingIndicator[] = [
         title: 'Disrupting malicious uses of AI',
         publisher: 'OpenAI',
         year: 2025,
+        url: 'https://openai.com/global-affairs/disrupting-malicious-uses-of-ai/',
       },
       {
         author: 'Anthropic',
         title: 'Detecting and countering misuse of AI: August 2025',
         publisher: 'Anthropic',
         year: 2025,
+        url: 'https://www.anthropic.com/news/detecting-countering-misuse-aug-2025',
       },
       {
         author: 'Anthropic',
         title: 'Disrupting the first reported AI-orchestrated cyber espionage campaign',
         publisher: 'Anthropic',
         year: 2025,
+        url: 'https://www.anthropic.com/news/disrupting-AI-espionage',
       },
       {
         author: 'Responsible AI Collaborative',
@@ -1165,9 +1191,10 @@ export const leadingIndicators: LeadingIndicator[] = [
       },
       {
         author: 'OpenAI',
-        title: 'Disclosing an evaluation security incident involving Hugging Face',
+        title: 'OpenAI and Hugging Face partner to address security incident during model evaluation',
         publisher: 'OpenAI',
         year: 2026,
+        url: 'https://openai.com/index/hugging-face-model-evaluation-security-incident/',
       },
       {
         author: 'Verma, P.',

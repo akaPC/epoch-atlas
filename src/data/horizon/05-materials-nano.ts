@@ -193,12 +193,14 @@ const JANEK2023: Source = {
   title: 'Challenges in speeding up solid-state battery development',
   publisher: 'Nature Energy',
   year: 2023,
+  url: 'https://doi.org/10.1038/s41560-023-01208-9',
 };
 const JANEK2016: Source = {
   author: 'Janek, J. and Zeier, W. G.',
   title: 'A solid future for battery development',
   publisher: 'Nature Energy',
   year: 2016,
+  url: 'https://doi.org/10.1038/nenergy.2016.141',
 };
 const IEA_EV: Source = {
   author: 'International Energy Agency',

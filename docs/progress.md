@@ -33,7 +33,8 @@ A new session should read this file first, then `docs/ARCHITECTURE.md` and `docs
       `/changes` page, `/feed.xml`, updated markers, home page latest refresh panel. 40 e2e tests.
 - [x] M3 Real pages. 347 prerendered pages with their own head, hydration, sitemap, robots, preview
       image, Cloudflare 404 handling. 62 e2e tests. Lighthouse 100 on both measured pages.
-- [ ] M4 Source quality
+- [x] M4 Source quality. 211 verified links added (coverage 35 to 45 percent), 12 citations corrected,
+      15 unresolved citations listed in `docs/CITATION_GAPS.md`, link checker and weekly report workflow.
 - [x] M5 Refresh coverage. `npm run review-queue` (15 records a week, full pass in 23 weeks),
       `docs/ROUTINE_PROMPT.md` for the owner to paste, update histories on models and fields.
 - [x] M6 Hardening. Search shortcut registered before mount (flaky test fixed at its cause), en dash
@@ -44,3 +45,5 @@ A new session should read this file first, then `docs/ARCHITECTURE.md` and `docs
 - Paste `docs/ROUTINE_PROMPT.md` (everything below the line) into the weekly routine. Until then the
   routine keeps working but writes no `updates` entries and does not use the review queue.
 - Add the `CLOUDFLARE_API_TOKEN` repo secret so CI can deploy the mirror.
+- Fifteen citations match no real page (`docs/CITATION_GAPS.md`, first section). The new routine prompt
+  settles them; until it is pasted they stay as they are.

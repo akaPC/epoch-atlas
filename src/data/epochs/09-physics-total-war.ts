@@ -487,7 +487,7 @@ Shannon's thesis arrived at exactly the moment when relay computers were being b
     domains: ['computation', 'information'],
     sources: [
       { author: 'Claude E. Shannon', title: 'A Symbolic Analysis of Relay and Switching Circuits', publisher: 'Transactions of the American Institute of Electrical Engineers', year: 1938, url: 'https://doi.org/10.1109/T-AIEE.1938.5057767' },
-      { author: 'Jimmy Soni and Rob Goodman', title: 'A Mind at Play: How Claude Shannon Invented the Information Age', publisher: 'Simon and Schuster', year: 2017 },
+      { author: 'Jimmy Soni and Rob Goodman', title: 'A Mind at Play: How Claude Shannon Invented the Information Age', publisher: 'Simon and Schuster', year: 2017, url: 'https://www.simonandschuster.com/books/A-Mind-at-Play/Jimmy-Soni/9781476766690' },
     ],
     lastReviewed: '2026-09-04',
     confidence: 'high',
@@ -827,7 +827,7 @@ ENIAC's six original programmers, Kay McNulty, Betty Jennings, Betty Snyder, Mar
     significanceJustification: 'ENIAC was the first general-purpose electronic computer, a thousand times faster than anything before it, and the machine from which the stored-program design and the commercial computer industry emerged. Its unveiling in 1946 made computing a public fact.',
     domains: ['computation', 'information'],
     sources: [
-      { author: 'Thomas Haigh, Mark Priestley and Crispin Rope', title: 'ENIAC in Action: Making and Remaking the Modern Computer', publisher: 'MIT Press', year: 2016 },
+      { author: 'Thomas Haigh, Mark Priestley and Crispin Rope', title: 'ENIAC in Action: Making and Remaking the Modern Computer', publisher: 'MIT Press', year: 2016, url: 'https://doi.org/10.7551/mitpress/9780262033985.001.0001' },
       { author: 'Herman H. Goldstine', title: 'The Computer from Pascal to von Neumann', publisher: 'Princeton University Press', year: 1972 },
       { author: 'Scott McCartney', title: "ENIAC: The Triumphs and Tragedies of the World's First Computer", publisher: 'Walker and Company', year: 1999 },
     ],

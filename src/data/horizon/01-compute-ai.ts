@@ -144,7 +144,7 @@ Daily life changes less than the frontier does. Most people experience better as
       sources: [
         { author: 'Good, I. J.', title: 'Speculations Concerning the First Ultraintelligent Machine', publisher: 'Advances in Computers, vol. 6', year: 1965, url: 'https://doi.org/10.1016/S0065-2458(08)60418-0' },
         { author: 'Kokotajlo, D. et al.', title: 'AI 2027', publisher: 'AI Futures Project', year: 2025, url: 'https://ai-2027.com' },
-        { author: 'Bostrom, N.', title: 'Superintelligence: Paths, Dangers, Strategies', publisher: 'Oxford University Press', year: 2014 },
+        { author: 'Bostrom, N.', title: 'Superintelligence: Paths, Dangers, Strategies', publisher: 'Oxford University Press', year: 2014, url: 'https://global.oup.com/academic/product/superintelligence-9780199678112' },
       ],
     },
     /* ------------------------------------------------------------ */
@@ -208,7 +208,7 @@ By about 2040 the strongest systems exceed the best human teams in every cogniti
       confidenceJustification: 'This window spans both AGI and ASI in the branch, so it inherits the full uncertainty about takeoff speed. The physical build-out numbers are bounded by construction rates and are more reliable than the capability timeline.',
       sources: [
         { author: 'Erdil, E. and Besiroglu, T.', title: 'Explosive growth from AI automation: A review of the arguments', publisher: 'arXiv', year: 2023, url: 'https://arxiv.org/abs/2309.11690' },
-        { author: 'Aghion, P., Jones, B. F. and Jones, C. I.', title: 'Artificial Intelligence and Economic Growth', publisher: 'The Economics of Artificial Intelligence: An Agenda (University of Chicago Press)', year: 2019 },
+        { author: 'Aghion, P., Jones, B. F. and Jones, C. I.', title: 'Artificial Intelligence and Economic Growth', publisher: 'The Economics of Artificial Intelligence: An Agenda (University of Chicago Press)', year: 2019, url: 'https://www.nber.org/books-and-chapters/economics-artificial-intelligence-agenda/artificial-intelligence-and-economic-growth' },
       ],
     },
     {
@@ -238,7 +238,7 @@ For ordinary people the decade brings rapid material improvement wherever the ph
       confidence: 'low',
       confidenceJustification: 'The branch assumes a software-driven intelligence explosion whose occurrence, controllability, and effects are all uncertain. The physical constraints, fab timelines, and power limits are well grounded and bound what could happen regardless.',
       sources: [
-        { author: 'Bostrom, N.', title: 'Superintelligence: Paths, Dangers, Strategies', publisher: 'Oxford University Press', year: 2014 },
+        { author: 'Bostrom, N.', title: 'Superintelligence: Paths, Dangers, Strategies', publisher: 'Oxford University Press', year: 2014, url: 'https://global.oup.com/academic/product/superintelligence-9780199678112' },
         { author: 'Frank, M. P.', title: 'Throwing computing into reverse', publisher: 'IEEE Spectrum', year: 2017, url: 'https://spectrum.ieee.org/throwing-computing-into-reverse' },
       ],
     },

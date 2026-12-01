@@ -20,6 +20,7 @@ export const definitions: Definition[] = [
         title: 'Minds, Brains, and Programs',
         publisher: 'Behavioral and Brain Sciences',
         year: 1980,
+        url: 'https://doi.org/10.1017/S0140525X00005756',
       },
       {
         author: 'Legg, S. and Hutter, M.',
@@ -72,6 +73,7 @@ export const definitions: Definition[] = [
         title: 'Artificial Intelligence and Economic Growth',
         publisher: 'in The Economics of Artificial Intelligence: An Agenda, University of Chicago Press',
         year: 2019,
+        url: 'https://www.nber.org/books-and-chapters/economics-artificial-intelligence-agenda/artificial-intelligence-and-economic-growth',
       },
       {
         author: 'Eloundou, T. et al.',
@@ -187,6 +189,7 @@ export const definitions: Definition[] = [
         title: 'Artificial Intelligence and Economic Growth',
         publisher: 'in The Economics of Artificial Intelligence: An Agenda, University of Chicago Press',
         year: 2019,
+        url: 'https://www.nber.org/books-and-chapters/economics-artificial-intelligence-agenda/artificial-intelligence-and-economic-growth',
       },
       {
         author: 'Erdil, E. and Besiroglu, T.',
@@ -211,6 +214,7 @@ export const definitions: Definition[] = [
         title: 'Superintelligence: Paths, Dangers, Strategies',
         publisher: 'Oxford University Press',
         year: 2014,
+        url: 'https://global.oup.com/academic/product/superintelligence-9780199678112',
       },
       {
         author: 'Morris, M. R. et al.',
@@ -231,6 +235,7 @@ export const definitions: Definition[] = [
         title: 'Machines of Loving Grace',
         publisher: 'darioamodei.com',
         year: 2024,
+        url: 'https://darioamodei.com/essay/machines-of-loving-grace',
       },
     ],
     lastReviewed: '2026-09-04',
@@ -262,6 +267,7 @@ export const definitions: Definition[] = [
         title: 'Gödel Machines: Fully Self-Referential Optimal Universal Self-Improvers',
         publisher: 'in Artificial General Intelligence, Springer',
         year: 2007,
+        url: 'https://doi.org/10.1007/978-3-540-68677-4_7',
       },
       {
         author: 'Davidson, T.',
@@ -300,18 +306,21 @@ export const definitions: Definition[] = [
         title: 'Superintelligence: Paths, Dangers, Strategies',
         publisher: 'Oxford University Press',
         year: 2014,
+        url: 'https://global.oup.com/academic/product/superintelligence-9780199678112',
       },
       {
         author: 'Chalmers, D. J.',
         title: 'The Singularity: A Philosophical Analysis',
         publisher: 'Journal of Consciousness Studies',
         year: 2010,
+        url: 'https://consc.net/papers/singularity.pdf',
       },
       {
         author: 'Muehlhauser, L. and Salamon, A.',
         title: 'Intelligence Explosion: Evidence and Import',
         publisher: 'in Singularity Hypotheses, Springer',
         year: 2012,
+        url: 'https://doi.org/10.1007/978-3-642-32560-1_2',
       },
     ],
     lastReviewed: '2026-09-04',
@@ -336,12 +345,14 @@ export const definitions: Definition[] = [
         title: 'The Coming Technological Singularity: How to Survive in the Post-Human Era',
         publisher: 'NASA Lewis Research Center, Vision-21 Symposium',
         year: 1993,
+        url: 'https://ntrs.nasa.gov/citations/19940022856',
       },
       {
         author: 'Kurzweil, R.',
         title: 'The Singularity Is Near: When Humans Transcend Biology',
         publisher: 'Viking',
         year: 2005,
+        url: 'https://www.penguinrandomhouse.com/books/291221/the-singularity-is-near-by-ray-kurzweil/',
       },
       {
         author: 'Ulam, S.',
@@ -354,6 +365,7 @@ export const definitions: Definition[] = [
         title: 'The Singularity: A Philosophical Analysis',
         publisher: 'Journal of Consciousness Studies',
         year: 2010,
+        url: 'https://consc.net/papers/singularity.pdf',
       },
     ],
     lastReviewed: '2026-09-04',
@@ -371,6 +383,7 @@ export const definitions: Definition[] = [
         title: 'Superintelligence: Paths, Dangers, Strategies',
         publisher: 'Oxford University Press',
         year: 2014,
+        url: 'https://global.oup.com/academic/product/superintelligence-9780199678112',
       },
       {
         author: 'Christiano, P.',

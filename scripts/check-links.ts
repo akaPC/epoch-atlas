@@ -20,7 +20,7 @@ const outPath = resolve(process.cwd(), arg('--out') ?? 'docs/LINK_REPORT.md');
 
 const TIMEOUT_MS = 25_000;
 const CONCURRENCY = 8;
-const PER_HOST = 2;
+const PER_HOST = 3;
 const USER_AGENT = 'Mozilla/5.0 (compatible; EpochAtlasLinkCheck/1.0; +https://github.com/akaPC/epoch-atlas)';
 
 type Verdict = 'ok' | 'gone' | 'blocked' | 'error';
@@ -74,11 +74,37 @@ async function fetchOnce(url: string): Promise<{ verdict: Verdict; detail: strin
   }
 }
 
+/**
+ * A DOI is checked against the resolver's own lookup API, which says whether the DOI is
+ * registered. Following the link instead lands on publisher pages that refuse automated
+ * requests, which tells us nothing.
+ */
+async function checkDoi(url: string): Promise<{ verdict: Verdict; detail: string }> {
+  const doi = decodeURIComponent(new URL(url).pathname.slice(1));
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  try {
+    const res = await fetch(`https://doi.org/api/handles/${encodeURI(doi)}`, { signal: controller.signal, headers: { 'user-agent': USER_AGENT, accept: 'application/json' } });
+    if (res.status === 404) return { verdict: 'gone', detail: 'DOI not registered' };
+    if (!res.ok) return { verdict: [401, 403, 429].includes(res.status) ? 'blocked' : 'error', detail: String(res.status) };
+    const body = (await res.json()) as { responseCode?: number };
+    return body.responseCode === 1 ? { verdict: 'ok', detail: 'DOI registered' } : { verdict: 'gone', detail: `DOI lookup code ${body.responseCode}` };
+  } catch (e) {
+    const err = e as Error & { cause?: { code?: string } };
+    return { verdict: 'error', detail: err.name === 'AbortError' ? 'timeout' : (err.cause?.code ?? err.message).slice(0, 60) };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const isDoi = (url: string) => /^https?:\/\/(dx\.)?doi\.org\/10\./.test(url);
+
 async function check(url: string): Promise<Result> {
-  let r = await fetchOnce(url);
+  const once = () => (isDoi(url) ? checkDoi(url) : fetchOnce(url));
+  let r = await once();
   if (r.verdict === 'error') {
     await new Promise((res) => setTimeout(res, 1500));
-    r = await fetchOnce(url);
+    r = await once();
   }
   return { url, ...r, citedBy: byUrl.get(url) ?? [] };
 }

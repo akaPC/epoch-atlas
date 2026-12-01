@@ -196,6 +196,7 @@ Against that, the medium and long horizon anchors remain far off. If human-level
         title: 'Two-year update on my personal AI timelines',
         publisher: 'AI Alignment Forum',
         year: 2022,
+        url: 'https://www.alignmentforum.org/posts/AfH2oPHCApdKicM4m/two-year-update-on-my-personal-ai-timelines',
       },
       {
         author: 'Carlsmith, J.',
@@ -223,12 +224,14 @@ Against that, the medium and long horizon anchors remain far off. If human-level
         title: 'When will computer hardware match the human brain?',
         publisher: 'Journal of Evolution and Technology',
         year: 1998,
+        url: 'https://jetpress.org/volume1/moravec.htm',
       },
       {
         author: 'Yudkowsky, E.',
         title: 'Biology-Inspired AGI Timelines: The Trick That Never Works',
         publisher: 'AI Alignment Forum',
         year: 2021,
+        url: 'https://www.alignmentforum.org/posts/ax695frGJEzGxFBK4/biology-inspired-agi-timelines-the-trick-that-never-works',
       },
     ],
     lastReviewed: '2026-09-04',
@@ -300,6 +303,7 @@ For ASI the model uses the surveys' own follow-up questions. Müller and Bostrom
         title: 'Future Progress in Artificial Intelligence: A Survey of Expert Opinion',
         publisher: 'Fundamental Issues of Artificial Intelligence, Springer',
         year: 2016,
+        url: 'https://doi.org/10.1007/978-3-319-26485-1_33',
       },
       {
         author: 'Grace, K. et al.',
@@ -313,6 +317,7 @@ For ASI the model uses the surveys' own follow-up questions. Müller and Bostrom
         title: 'Forecasting AI Progress: Evidence from a Survey of Machine Learning Researchers',
         publisher: 'Journal of Artificial Intelligence Research',
         year: 2022,
+        url: 'https://arxiv.org/abs/2206.04132',
       },
       {
         author: 'Grace, K. et al.',
@@ -326,6 +331,7 @@ For ASI the model uses the surveys' own follow-up questions. Müller and Bostrom
         title: 'Superintelligence: Paths, Dangers, Strategies',
         publisher: 'Oxford University Press',
         year: 2014,
+        url: 'https://global.oup.com/academic/product/superintelligence-9780199678112',
       },
     ],
     lastReviewed: '2026-09-04',
@@ -395,6 +401,7 @@ The model's honest summary: the people who bet on these questions think AGI is c
         title: 'Forecasting Existential Risks: Evidence from a Long-Run Forecasting Tournament',
         publisher: 'Forecasting Research Institute',
         year: 2023,
+        url: 'https://forecastingresearch.org/xpt',
       },
       {
         author: 'Metaculus community',
@@ -415,6 +422,7 @@ The model's honest summary: the people who bet on these questions think AGI is c
         title: 'Superforecasting: The Art and Science of Prediction',
         publisher: 'Crown',
         year: 2015,
+        url: 'https://www.penguinrandomhouse.com/books/227815/superforecasting-by-philip-e-tetlock-and-dan-gardner/',
       },
       {
         author: 'Grace, K. et al.',
@@ -751,6 +759,7 @@ ASI follows AGI only after the further problem of exceeding rather than matching
         title: 'Artificial Intelligence: A General Survey',
         publisher: 'Science Research Council (UK)',
         year: 1973,
+        url: 'https://www.chilton-computing.org.uk/inf/literature/reports/lighthill_report/p001.htm',
       },
       {
         author: 'Crevier, D.',

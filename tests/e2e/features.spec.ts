@@ -123,3 +123,11 @@ test('record text is not part of the first load', async ({ page }) => {
   await expect(page.getByTestId('home-record')).toBeVisible();
   expect(scripts.filter((u) => u.includes('/assets/data/'))).toEqual([]);
 });
+
+test('the sources page reports link coverage and filters citations', async ({ page }) => {
+  await page.goto('./sources');
+  await expect(page.getByTestId('link-coverage')).toContainText(/\d[\d,]* of \d[\d,]* citations/);
+  await page.getByTestId('source-filter').fill('Bardeen');
+  await expect(page.getByTestId('source-item').first()).toContainText(/Bardeen/);
+  expect(await page.getByTestId('source-item').count()).toBeLessThan(20);
+});

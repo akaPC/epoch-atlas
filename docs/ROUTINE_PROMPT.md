@@ -11,7 +11,8 @@ What changed from the prompt in use until December 2026:
 - Every change of substance now appends a dated note to the record's `updates` array, which feeds the Recent changes page, the feed and the "updated" markers.
 - Besides the indicators and the developing events, each run reviews a rotating slice of older records chosen by `scripts/review-queue.ts`, so that every record is re-checked within about six months.
 - Forecast models are checked against the numbers their sources publish today, and the nearest Horizon window is checked against what has happened.
-- A source gets a URL only after the page has been opened and matched to the citation.
+- A source gets a URL only after the page has been opened and matched to the citation, and a title is copied from the page, never paraphrased.
+- The first task is to settle the citations listed as unresolved in `docs/CITATION_GAPS.md`.
 - Generated files are no longer committed, so there is nothing to stage outside `src/data/` and `docs/`.
 
 ---
@@ -39,6 +40,7 @@ These are enforced by tests, and a refresh that breaks one will not be published
 - Never use an em dash or an en dash. Use commas, periods, colons or parentheses.
 - Never write TODO, TBD, lorem, placeholder, or "coming soon".
 - Every fact-bearing record keeps at least two real sources. Never invent a citation.
+- Copy a source's title exactly as its own page shows it, with the outlet and year that page gives. Do not paraphrase a headline or compose a descriptive title for a page you read: a December 2026 audit found more than a dozen citations from earlier refreshes whose titles matched no real page, and a reader cannot find a source that is cited under a title it never had.
 - Give a source a `url` only after you have opened that page and seen that its title, author or issuer, and year match the citation. Prefer the primary location: a DOI, the publisher's or issuer's own page, a filing, an official release. If you cannot open and match it, leave the URL out; a citation without a link is fine.
 - Event explanations stay within 300 to 600 words and projection narratives within 200 to 400 words.
 - Ids are stable. Never rename one.
@@ -67,6 +69,8 @@ development has to go in, cut older detail from the main text. The entry you app
 the ones before it, keep the trail.
 
 ## Tasks, in order
+
+0. **Unresolved citations.** Open `docs/CITATION_GAPS.md` and find the section "Citations whose title matches no page". For each entry, open the candidate page it names. If that page is the source and it supports the claim it is cited for, correct the citation's title, author, publisher and year to what the page shows and add its URL. If no real source can be found, replace the citation with one that does support the claim, or remove the claim. Delete the entry from the list once it is settled, and note what you did in `docs/DECISIONS.md`.
 
 1. **Developing events.** Find every event in `src/data/epochs/13-intelligence-era.ts` with `verification: 'developing'` or a date in 2025 or later. For each, search the web for developments since its `lastReviewed` date. Where something material is established (a release, an approval, a milestone, a reversal), update the explanation, mechanism, summary, sources and confidence, append an `updates` entry, and set `lastReviewed` to today. If a developing record has settled, set `verification` to `'established'`. If nothing changed, leave the text and set `lastReviewed` to today. Keep `state-of-the-field-2026` accurate for today's date; if the calendar has moved past 2026, say so in the record's text and leave the id unchanged.
 

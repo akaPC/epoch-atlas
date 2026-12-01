@@ -182,12 +182,14 @@ The Horizon's discontinuous branches assume this loop closes around the end of t
         title: 'The Coming Technological Singularity: How to Survive in the Post-Human Era',
         publisher: 'NASA Lewis Research Center, Vision-21 Symposium',
         year: 1993,
+        url: 'https://ntrs.nasa.gov/citations/19940022856',
       },
       {
         author: 'Bostrom, N.',
         title: 'Superintelligence: Paths, Dangers, Strategies',
         publisher: 'Oxford University Press',
         year: 2014,
+        url: 'https://global.oup.com/academic/product/superintelligence-9780199678112',
       },
       {
         author: 'Kokotajlo, D. et al.',
