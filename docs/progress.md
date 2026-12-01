@@ -33,7 +33,7 @@ A new session should read this file first, then `docs/ARCHITECTURE.md` and `docs
       `/changes` page, `/feed.xml`, updated markers, home page latest refresh panel. 40 e2e tests.
 - [x] M3 Real pages. 347 prerendered pages with their own head, hydration, sitemap, robots, preview
       image, Cloudflare 404 handling. 62 e2e tests. Lighthouse 100 on both measured pages.
-- [x] M4 Source quality. 211 verified links added (coverage 35 to 45 percent), 12 citations corrected,
+- [x] M4 Source quality. 211 verified links added and 12 dead links removed (coverage 35 to 44 percent), 12 citations corrected,
       15 unresolved citations listed in `docs/CITATION_GAPS.md`, link checker and weekly report workflow.
 - [x] M5 Refresh coverage. `npm run review-queue` (15 records a week, full pass in 23 weeks),
       `docs/ROUTINE_PROMPT.md` for the owner to paste, update histories on models and fields.

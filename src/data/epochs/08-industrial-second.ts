@@ -473,7 +473,7 @@ The four stroke engine burning gas was a stationary machine. Making it portable 
     domains: ['energy', 'transportation', 'manufacturing'],
     sources: [
       { author: 'C. Lyle Cummins', title: 'Internal Fire: The Internal-Combustion Engine 1673-1900', publisher: 'Carnot Press', year: 1976 },
-      { author: 'Lynwood Bryant', title: 'The Silent Otto', publisher: 'Technology and Culture', year: 1966, url: 'https://doi.org/10.2307/3101929' },
+      { author: 'Lynwood Bryant', title: 'The Silent Otto', publisher: 'Technology and Culture', year: 1966 },
       { author: 'Nikolaus A. Otto', title: 'Improvement in Gas-Motor Engines, US Patent 194,047', publisher: 'United States Patent Office', year: 1877 },
     ],
     lastReviewed: '2026-09-04',

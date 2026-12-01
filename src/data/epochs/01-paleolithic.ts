@@ -182,7 +182,7 @@ The importance of fire rests on several effects. Cooking gelatinizes starch and 
     domains: ['energy', 'materials'],
     sources: [
       { author: 'Francesco Berna and others', title: 'Microstratigraphic evidence of in situ fire in the Acheulean strata of Wonderwerk Cave, Northern Cape province, South Africa', publisher: 'Proceedings of the National Academy of Sciences', year: 2012, url: 'https://doi.org/10.1073/pnas.1117620109' },
-      { author: 'Naama Goren-Inbar and others', title: 'Evidence of hominin control of fire at Gesher Benot Ya\'aqov, Israel', publisher: 'Science', year: 2004, url: 'https://doi.org/10.1126/science.1098734' },
+      { author: 'Naama Goren-Inbar and others', title: 'Evidence of hominin control of fire at Gesher Benot Ya\'aqov, Israel', publisher: 'Science', year: 2004 },
       { author: 'Wil Roebroeks and Paola Villa', title: 'On the earliest evidence for habitual use of fire in Europe', publisher: 'Proceedings of the National Academy of Sciences', year: 2011, url: 'https://doi.org/10.1073/pnas.1018116108' },
       { author: 'Richard Wrangham', title: 'Catching Fire: How Cooking Made Us Human', publisher: 'Basic Books', year: 2009 },
     ],
@@ -318,7 +318,7 @@ Clothing altered the relation between body and climate. With fire it allowed a t
     sources: [
       { author: 'Emily Y. Hallett and others', title: 'A worked bone assemblage from 120,000-90,000 year old deposits at Contrebandiers Cave, Atlantic Coast, Morocco', publisher: 'iScience', year: 2021, url: 'https://doi.org/10.1016/j.isci.2021.102988' },
       { author: 'Melissa A. Toups, Andrew Kitchen, Jessica E. Light and David L. Reed', title: 'Origin of clothing lice indicates early clothing use by anatomically modern humans in Africa', publisher: 'Molecular Biology and Evolution', year: 2011, url: 'https://doi.org/10.1093/molbev/msq234' },
-      { author: 'Ian Gilligan', title: 'The prehistoric development of clothing: archaeological implications of a thermal model', publisher: 'Journal of Archaeological Method and Theory', year: 2010, url: 'https://doi.org/10.1007/s10816-010-9076-x' },
+      { author: 'Ian Gilligan', title: 'The prehistoric development of clothing: archaeological implications of a thermal model', publisher: 'Journal of Archaeological Method and Theory', year: 2010 },
     ],
     lastReviewed: '2026-09-04',
     confidence: 'medium',
@@ -455,7 +455,7 @@ Beyond clothing, sewing enabled tents of stitched hide, skin boats, bags and con
     sources: [
       { author: 'Francesco d\'Errico, Luc Doyon, Shuangquan Zhang, Malvina Baumann, Martina Lázničková-Galetová, Xing Gao, Fuyou Chen and Yue Zhang', title: 'The origin and evolution of sewing technologies in Eurasia and North America', publisher: 'Journal of Human Evolution', year: 2018, url: 'https://doi.org/10.1016/j.jhevol.2018.10.004' },
       { author: 'Ian Gilligan', title: 'Climate, Clothing, and Agriculture in Prehistory: Linking Evidence, Causes, and Effects', publisher: 'Cambridge University Press', year: 2019 },
-      { author: 'Ian Gilligan', title: 'The prehistoric development of clothing: archaeological implications of a thermal model', publisher: 'Journal of Archaeological Method and Theory', year: 2010, url: 'https://doi.org/10.1007/s10816-010-9076-x' },
+      { author: 'Ian Gilligan', title: 'The prehistoric development of clothing: archaeological implications of a thermal model', publisher: 'Journal of Archaeological Method and Theory', year: 2010 },
     ],
     lastReviewed: '2026-09-04',
     confidence: 'medium',

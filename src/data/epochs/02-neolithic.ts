@@ -239,7 +239,7 @@ Even in this narrower form the tokens mark something new. They store information
     domains: ['information', 'communication'],
     sources: [
       { author: 'Denise Schmandt-Besserat', title: 'Before Writing, Volume I: From Counting to Cuneiform', publisher: 'University of Texas Press', year: 1992 },
-      { author: 'Paul Zimansky', title: 'Review of Before Writing by Denise Schmandt-Besserat', publisher: 'Journal of Field Archaeology', year: 1993, url: 'https://doi.org/10.2307/530112' },
+      { author: 'Paul Zimansky', title: 'Review of Before Writing by Denise Schmandt-Besserat', publisher: 'Journal of Field Archaeology', year: 1993 },
       { author: 'Hans J. Nissen, Peter Damerow and Robert K. Englund', title: 'Archaic Bookkeeping: Early Writing and Techniques of Economic Administration in the Ancient Near East', publisher: 'University of Chicago Press', year: 1993 },
     ],
     lastReviewed: '2026-09-04',
@@ -304,8 +304,8 @@ Pottery also transformed archaeology and, in a sense, information. Fired clay su
     significanceJustification: 'Pottery gave settled societies storage, boiling and fermentation, and its kilns were the pyrotechnological base for metallurgy. It is the most abundant artefact in the archaeological record and the earliest mass-produced good.',
     domains: ['materials', 'manufacturing'],
     sources: [
-      { author: 'Olivier P. Nieuwenhuyse, Peter M. M. G. Akkermans and Johannes van der Plicht', title: 'Not so coarse, nor always plain: the earliest pottery of Syria', publisher: 'Antiquity', year: 2010, url: 'https://doi.org/10.1017/S0003598X0006622X' },
-      { author: 'Prudence M. Rice', title: 'On the Origins of Pottery', publisher: 'Journal of Archaeological Method and Theory', year: 1999, url: 'https://doi.org/10.1023/A:1021947001268' },
+      { author: 'Olivier P. Nieuwenhuyse, Peter M. M. G. Akkermans and Johannes van der Plicht', title: 'Not so coarse, nor always plain: the earliest pottery of Syria', publisher: 'Antiquity', year: 2010 },
+      { author: 'Prudence M. Rice', title: 'On the Origins of Pottery', publisher: 'Journal of Archaeological Method and Theory', year: 1999 },
       { author: 'Peter M. M. G. Akkermans and Glenn M. Schwartz', title: 'The Archaeology of Syria: From Complex Hunter-Gatherers to Early Urban Societies (c. 16,000-300 BC)', publisher: 'Cambridge University Press', year: 2003 },
     ],
     lastReviewed: '2026-09-04',
@@ -468,7 +468,7 @@ The African sequence is important for two reasons. It shows that mobile pastoral
     sources: [
       { author: 'Frank Winchell, Chris J. Stevens, Charlene Murphy, Louis Champion and Dorian Q. Fuller', title: 'Evidence for Sorghum Domestication in Fourth Millennium BC Eastern Sudan: Spikelet Morphology from Ceramic Impressions of the Butana Group', publisher: 'Current Anthropology', year: 2017 },
       { author: 'Fiona Marshall and Elisabeth Hildebrand', title: 'Cattle Before Crops: The Beginnings of Food Production in Africa', publisher: 'Journal of World Prehistory', year: 2002, url: 'https://doi.org/10.1023/A:1019954903395' },
-      { author: 'Fred Wendorf and Romuald Schild', title: 'Nabta Playa and Its Role in Northeastern African Prehistory', publisher: 'Journal of Anthropological Archaeology', year: 1998, url: 'https://doi.org/10.1006/jaar.1997.0319' },
+      { author: 'Fred Wendorf and Romuald Schild', title: 'Nabta Playa and Its Role in Northeastern African Prehistory', publisher: 'Journal of Anthropological Archaeology', year: 1998 },
       { author: 'Katie Manning, Ruth Pelling, Tom Higham, Jean-Luc Schwenniger and Dorian Q. Fuller', title: '4500-year old domesticated pearl millet (Pennisetum glaucum) from the Tilemsi Valley, Mali: new insights into an alternative cereal domestication pathway', publisher: 'Journal of Archaeological Science', year: 2011, url: 'https://doi.org/10.1016/j.jas.2010.09.007' },
     ],
     lastReviewed: '2026-09-04',
@@ -629,7 +629,7 @@ The consequences unfolded over centuries. Households with oxen could cultivate m
     domains: ['agriculture', 'energy'],
     sources: [
       { author: 'Andrew Sherratt', title: 'Plough and pastoralism: aspects of the secondary products revolution', publisher: 'Pattern of the Past: Studies in Honour of David Clarke, Cambridge University Press', year: 1981 },
-      { author: 'Haskel J. Greenfield', title: 'The Secondary Products Revolution: the past, the present and the future', publisher: 'World Archaeology', year: 2010, url: 'https://doi.org/10.1080/00438241003672971' },
+      { author: 'Haskel J. Greenfield', title: 'The Secondary Products Revolution: the past, the present and the future', publisher: 'World Archaeology', year: 2010 },
       { author: 'Amy Bogaard', title: 'Neolithic Farming in Central Europe: An Archaeobotanical Study of Crop Husbandry Practices', publisher: 'Routledge', year: 2004 },
     ],
     lastReviewed: '2026-09-04',

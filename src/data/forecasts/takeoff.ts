@@ -55,7 +55,6 @@ The result is a world that looks, decade by decade, like a very strong version o
         title: 'Takeoff speeds',
         publisher: 'AI Alignment Forum',
         year: 2018,
-        url: 'https://www.alignmentforum.org/posts/AfGILX9HtMTSHnJ3H/takeoff-speeds',
       },
       {
         author: 'Davidson, T.',

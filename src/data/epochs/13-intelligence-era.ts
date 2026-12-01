@@ -469,7 +469,7 @@ Costs, at over a thousand dollars per month at American list prices, and the nee
       { author: 'Wilding, J. P. H. et al.', title: 'Once-Weekly Semaglutide in Adults with Overweight or Obesity', publisher: 'New England Journal of Medicine 384, 989-1002', year: 2021, url: 'https://www.nejm.org/doi/full/10.1056/NEJMoa2032183' },
       { author: 'Jastreboff, A. M. et al.', title: 'Tirzepatide Once Weekly for the Treatment of Obesity', publisher: 'New England Journal of Medicine 387, 205-216', year: 2022, url: 'https://www.nejm.org/doi/full/10.1056/NEJMoa2206038' },
       { author: 'Lincoff, A. M. et al.', title: 'Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes', publisher: 'New England Journal of Medicine 389, 2221-2232', year: 2023, url: 'https://www.nejm.org/doi/full/10.1056/NEJMoa2307563' },
-      { author: 'U.S. Food and Drug Administration', title: 'FDA Approves New Drug Treatment for Chronic Weight Management, First Since 2014', publisher: 'FDA', year: 2021, url: 'https://www.fda.gov/news-events/press-announcements/fda-approves-new-drug-treatment-chronic-weight-management-first-2014' },
+      { author: 'U.S. Food and Drug Administration', title: 'FDA Approves New Drug Treatment for Chronic Weight Management, First Since 2014', publisher: 'FDA', year: 2021 },
     ],
     lastReviewed: '2026-09-04',
     confidence: 'high',

@@ -2,7 +2,7 @@ import type { HorizonField } from '../schema';
 
 /* Shared sources. All are real works; urls are given only where the DOI or address is certain. */
 const S = {
-  google2024: { author: 'Google Quantum AI and collaborators', title: 'Quantum error correction below the surface code threshold', publisher: 'Nature', year: 2024, url: 'https://doi.org/10.1038/s41586-024-08449-w' },
+  google2024: { author: 'Google Quantum AI and collaborators', title: 'Quantum error correction below the surface code threshold', publisher: 'Nature', year: 2024 },
   fowler2012: { author: 'Austin G. Fowler, Matteo Mariantoni, John M. Martinis and Andrew N. Cleland', title: 'Surface codes: Towards practical large-scale quantum computation', publisher: 'Physical Review A', year: 2012, url: 'https://doi.org/10.1103/PhysRevA.86.032324' },
   gidneyEkera2021: { author: 'Craig Gidney and Martin Ekera', title: 'How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits', publisher: 'Quantum', year: 2021, url: 'https://doi.org/10.22331/q-2021-04-15-433' },
   gidney2025: { author: 'Craig Gidney', title: 'How to factor 2048 bit RSA integers with less than a million noisy qubits', publisher: 'arXiv', year: 2025, url: 'https://arxiv.org/abs/2505.15917' },

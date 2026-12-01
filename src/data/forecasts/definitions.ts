@@ -390,7 +390,6 @@ export const definitions: Definition[] = [
         title: 'Takeoff speeds',
         publisher: 'AI Alignment Forum',
         year: 2018,
-        url: 'https://www.alignmentforum.org/posts/AfGILX9HtMTSHnJ3H/takeoff-speeds',
       },
       {
         author: 'Hanson, R. and Yudkowsky, E.',

@@ -24,6 +24,23 @@ Found on 2026-12-01 while adding links: each of these was searched for and its c
 
 Corrected on the same day, because the real page was opened and is plainly the cited source: the Bureau of Industry and Security guidance of 31 May 2026, OpenAI's Hugging Face incident post, the Idemitsu and Toyota release of October 2023, Nvidia's reinstatement release, the DeepSeek-V4 report title, a Quartz headline, a CnEVPost article that had been credited to CarNewsChina, and four publication years (Epoch AI 2024, Figure AI 2025, OpenAI's Stargate post 2025, IDTechEx 2025).
 
+## Links removed because they do not resolve
+
+The first run of the link checker on GitHub's runners (2026-12-01) found these twelve links dead: nine DOIs that the resolver does not have registered, which means they were written from memory at the first build, and three pages that return 404. The links were removed and the citations kept. To restore one, find the work's real DOI or current address, open it, and match it to the citation.
+
+- `https://doi.org/10.1006/jaar.1997.0319`
+- `https://doi.org/10.1007/s10816-010-9076-x`
+- `https://doi.org/10.1017/S0003598X0006622X`
+- `https://doi.org/10.1023/A:1021947001268`
+- `https://doi.org/10.1038/s41586-024-08449-w`
+- `https://doi.org/10.1080/00438241003672971`
+- `https://doi.org/10.1126/science.1098734`
+- `https://doi.org/10.2307/3101929`
+- `https://doi.org/10.2307/530112`
+- `https://spectrum.ieee.org/throwing-computing-into-reverse`
+- `https://www.alignmentforum.org/posts/AfGILX9HtMTSHnJ3H/takeoff-speeds`
+- `https://www.fda.gov/news-events/press-announcements/fda-approves-new-drug-treatment-chronic-weight-management-first-2014`
+
 ## Citations the authors flagged as less than fully verified
 
 These works are believed to exist, but the exact citation detail (journal volume, publisher wording, or URL) was written from memory and should be spot-checked. URLs were omitted wherever confidence was low, so no link resolves to an invented target.

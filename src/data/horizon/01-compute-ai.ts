@@ -239,7 +239,7 @@ For ordinary people the decade brings rapid material improvement wherever the ph
       confidenceJustification: 'The branch assumes a software-driven intelligence explosion whose occurrence, controllability, and effects are all uncertain. The physical constraints, fab timelines, and power limits are well grounded and bound what could happen regardless.',
       sources: [
         { author: 'Bostrom, N.', title: 'Superintelligence: Paths, Dangers, Strategies', publisher: 'Oxford University Press', year: 2014, url: 'https://global.oup.com/academic/product/superintelligence-9780199678112' },
-        { author: 'Frank, M. P.', title: 'Throwing computing into reverse', publisher: 'IEEE Spectrum', year: 2017, url: 'https://spectrum.ieee.org/throwing-computing-into-reverse' },
+        { author: 'Frank, M. P.', title: 'Throwing computing into reverse', publisher: 'IEEE Spectrum', year: 2017 },
       ],
     },
     /* ------------------------------------------------------------ */
@@ -363,7 +363,7 @@ Daily life for humans is materially abundant and politically contested. Most wor
       confidenceJustification: 'Thirty years after the branch\'s AGI and beyond its ASI date, projections rest on physical envelopes and analogy to earlier branches rather than on evidence. Thermodynamic and latency limits are firm and confine the range.',
       sources: [
         { author: 'Bennett, C. H.', title: 'Logical Reversibility of Computation', publisher: 'IBM Journal of Research and Development', year: 1973, url: 'https://doi.org/10.1147/rd.176.0525' },
-        { author: 'Frank, M. P.', title: 'Throwing computing into reverse', publisher: 'IEEE Spectrum', year: 2017, url: 'https://spectrum.ieee.org/throwing-computing-into-reverse' },
+        { author: 'Frank, M. P.', title: 'Throwing computing into reverse', publisher: 'IEEE Spectrum', year: 2017 },
       ],
     },
     {
