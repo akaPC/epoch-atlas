@@ -1,0 +1,38 @@
+# Improvement build: progress
+
+Started 2026-12-01. Six milestones, one branch each, merged to main when its checks pass.
+A new session should read this file first, then `docs/ARCHITECTURE.md` and `docs/DECISIONS.md`.
+
+## Baseline (measured 2026-12-01, commit 5f08441)
+
+- Entry chunk: 2,594 kB of JavaScript, 863 kB gzipped. All record text is bundled into it.
+- Search index: 2.0 MB, precached by the service worker on first visit.
+- Deep links are served through `404.html`, so GitHub Pages answers record URLs with status 404.
+- 704 of about 2,019 source entries carry a URL.
+- 345 records still say `lastReviewed: '2026-09-04'`.
+
+## Design decisions that span milestones
+
+- Content stays in the TypeScript modules under `src/data/`. Client code never imports
+  `src/data/index.ts` (the full aggregator, for scripts and tests only). It imports the small
+  generated metadata index (`src/data/meta.ts`) and loads full text on demand through
+  `src/data/load.ts` (one chunk per epoch and per field, emitted under `assets/data/`).
+- Generated files (`src/data/generated/*`, `public/search-index.json`) are not committed.
+  `npm run generate` writes them and runs before dev, typecheck, test and build.
+- Data loading uses Suspense resources so that the same components render on the server
+  (prerender, M3) and hydrate on the client.
+- Prerendered pages are written as `path.html` so both hosts answer `/path` with 200 and
+  no redirect. `shell.html` (empty root) is the service worker fallback and the 404 page.
+
+## Status
+
+- [ ] M1 Load performance (branch `m1-load-performance`)
+- [ ] M2 Change history
+- [ ] M3 Real pages (prerender)
+- [ ] M4 Source quality
+- [ ] M5 Refresh coverage
+- [ ] M6 Hardening
+
+## Open questions for the owner
+
+None yet.
