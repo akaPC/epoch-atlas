@@ -6,30 +6,17 @@ Written by `scripts/check-links.ts`. Findings as of 2026-12-01. The check runs e
 
 | Result | Links |
 | --- | --- |
-| Reachable | 538 |
-| Missing (404 or 410) | 12 |
-| Failed (server error, timeout or network error, after one retry) | 4 |
-| Refused the checker (cannot be judged automatically) | 63 |
-| Total distinct links | 617 |
+| Reachable | 541 |
+| Missing (404 or 410) | 0 |
+| Failed (server error, timeout or network error, after one retry) | 3 |
+| Refused the checker (cannot be judged automatically) | 61 |
+| Total distinct links | 605 |
 
 ## Missing
 
 The page is gone. Find the new location or an archived copy, or remove the link and keep the citation.
 
-| URL | Result | Cited by |
-| --- | --- | --- |
-| https://doi.org/10.1006/jaar.1997.0319 | DOI not registered | Cattle herding and the domestication of sorghum, pearl millet and yams in Africa |
-| https://doi.org/10.1007/s10816-010-9076-x | DOI not registered | Clothing from worked animal hides; Eyed sewing needle |
-| https://doi.org/10.1017/S0003598X0006622X | DOI not registered | Pottery becomes a household technology |
-| https://doi.org/10.1023/A:1021947001268 | DOI not registered | Pottery becomes a household technology |
-| https://doi.org/10.1038/s41586-024-08449-w | DOI not registered | Field: Quantum Technologies; Limit: Decoherence, gate error floors and the threshold theorem (Quantum Technologies); Quantum Technologies 2026-2030 slow (and 1 more) |
-| https://doi.org/10.1080/00438241003672971 | DOI not registered | The ox-drawn ard |
-| https://doi.org/10.1126/science.1098734 | DOI not registered | Controlled use of fire |
-| https://doi.org/10.2307/3101929 | DOI not registered | Otto builds the four stroke compressed charge engine |
-| https://doi.org/10.2307/530112 | DOI not registered | Clay accounting tokens |
-| https://spectrum.ieee.org/throwing-computing-into-reverse | 404 | Compute and AI 2030-2040 fast; Compute and AI 2060-2090 slow |
-| https://www.alignmentforum.org/posts/AfGILX9HtMTSHnJ3H/takeoff-speeds | 404 | Takeoff: Slow takeoff; Definition: Hard versus soft takeoff |
-| https://www.fda.gov/news-events/press-announcements/fda-approves-new-drug-treatment-chronic-weight-management-first-2014 | 404 | GLP-1 agonists become effective obesity drugs |
+None.
 
 ## Failed
 
@@ -40,7 +27,6 @@ Often temporary. Act only on entries that stay here for several weeks.
 | https://finance.yahoo.com/sectors/technology/articles/hyperscalers-hit-700-billion-2026-111243744.html | UND_ERR_HEADERS_OVERFLOW | Hyperscale AI datacenters and the compute build-out; Indicator: Frontier training compute and AI capital expenditure |
 | https://www.nrel.gov/pv/cell-efficiency | ENOTFOUND | Perovskite-silicon tandem cells pass 33 percent efficiency; Materials and Nanotechnology 2026-2030 slow |
 | https://www.nrel.gov/pv/cell-efficiency.html | ENOTFOUND | Field: Energy |
-| https://www.youtube.com/watch?v=4XpnKHJAok8 | UND_ERR_HEADERS_OVERFLOW | Linus Torvalds writes Git, and distributed version control takes over |
 
 ## Refused the checker
 
@@ -75,7 +61,6 @@ These sites turn away automated requests. The links usually work in a browser; s
 | https://www.datacenterdynamics.com/en/news/oracleopenai-drop-plans-to-expand-flagship-abilene-stargate-site-meta-in-talks-to-pick-up-crusoe-capacity-with-nvidias-help/ | 403 | Hyperscale AI datacenters and the compute build-out; State of the field, September 2026; Indicator: Energy and datacenter build-out |
 | https://www.gao.gov/products/gao-24-106256 | 403 | Field: Space and Launch; Space and Launch 2026-2030 slow; Space and Launch 2026-2030 moderate |
 | https://www.harpercollins.com/products/dealers-of-lightning-michael-a-hiltzik | 403 | Epoch: The microprocessor and personal computing era; Ethernet; The Xerox Alto and the graphical user interface |
-| https://www.harpercollins.com/products/just-for-fun-linus-torvaldsdavid-diamond | 403 | Linux |
 | https://www.iea.org/news/data-centre-electricity-use-surged-in-2025-even-with-tightening-bottlenecks-driving-a-scramble-for-solutions | 403 | Hyperscale AI datacenters and the compute build-out; Indicator: Energy and datacenter build-out |
 | https://www.iea.org/reports/energy-and-ai | 403 | Epoch: The intelligence era; Hyperscale AI datacenters and the compute build-out; State of the field, September 2026 (and 11 more) |
 | https://www.iea.org/reports/global-ev-outlook-2025 | 403 | Materials and Nanotechnology 2030-2040 slow; Field: Transportation; Transportation 2026-2030 slow (and 2 more) |
@@ -93,7 +78,6 @@ These sites turn away automated requests. The links usually work in a browser; s
 | https://www.nejm.org/doi/full/10.1056/NEJMoa2309676 | 403 | Casgevy: the first approved CRISPR therapy |
 | https://www.openphilanthropy.org/research/how-much-computational-power-does-it-take-to-match-the-human-brain/ | 403 | Model: Biological anchors |
 | https://www.openphilanthropy.org/research/some-background-on-our-views-regarding-advanced-artificial-intelligence/ | 403 | Definition: Transformative AI (TAI) |
-| https://www.openphilanthropy.org/research/what-a-compute-centric-framework-says-about-takeoff-speeds/ | 403 | Model: AI research acceleration model; Takeoff: Slow takeoff; Takeoff: Moderate takeoff (and 5 more) |
 | https://www.oreilly.com/library/view/revolution-in-the/0596007191/ | 403 | The Apple Macintosh |
 | https://www.oreilly.com/library/view/the-cathedral/0596001088/ | 403 | Linux |
 | https://www.reuters.com/technology/chatgpt-sets-record-fastest-growing-user-base-analyst-note-2023-02-01/ | 401 | ChatGPT released |
