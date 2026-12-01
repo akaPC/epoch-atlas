@@ -1,0 +1,50 @@
+name: Link check
+
+# Checks every source URL once a week and commits docs/LINK_REPORT.md when the findings
+# change. It never fails on a dead link: the report is for a person to act on.
+# Runs midweek so that it does not move main while the Monday refresh branch is open
+# (promote.yml only fast-forwards).
+
+on:
+  schedule:
+    - cron: '0 9 * * 3'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: link-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check links
+        run: npx tsx scripts/check-links.ts
+
+      - name: Commit the report if the findings changed
+        run: |
+          if git diff --quiet -- docs/LINK_REPORT.md && [ -z "$(git status --porcelain docs/LINK_REPORT.md)" ]; then
+            echo "No change in findings."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/LINK_REPORT.md
+          git commit -m "docs: update link report"
+          git push origin HEAD:main

@@ -4,6 +4,7 @@ import { SectionHeader } from '@/components/SectionHeader';
 import { Stat } from '@/components/Stat';
 import { useFocusLabel } from '@/app/state/FocusContext';
 import { readCitations } from '@/data/load';
+import { stats } from '@/data/stats';
 
 export default function SourcesPage() {
   useFocusLabel('ATLAS // SOURCES', 'Sources', 'Every citation in Epoch Atlas, deduplicated and sorted by author, with back-links to the records that use it.');
@@ -26,9 +27,14 @@ export default function SourcesPage() {
       <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label="DISTINCT SOURCES" value={citations.length} />
         <Stat label="CITATIONS" value={totalRefs} note="record to source links" />
-        <Stat label="WITH LINK" value={withUrl} note="DOI or stable URL" accent="amber" />
+        <Stat label="WITH LINK" value={withUrl} note={`${Math.round((withUrl / Math.max(1, citations.length)) * 100)}% of distinct sources`} accent="amber" />
         <Stat label="SHOWN" value={shown.length} accent="red" />
       </div>
+      <p className="mb-4 text-sm text-secondary" data-testid="link-coverage">
+        Link coverage: {stats.sourceEntriesWithUrl.toLocaleString('en-US')} of {stats.sourceEntries.toLocaleString('en-US')} citations in the records (
+        {Math.round((stats.sourceEntriesWithUrl / Math.max(1, stats.sourceEntries)) * 100)}%) carry a link. A link is added only after the page has been opened
+        and matched to the cited work, so books and older reports often have none. Every link is re-checked weekly.
+      </p>
       <div className="panel brackets mb-4 p-4">
         <label htmlFor="source-filter" className="index-label block pb-2">FILTER</label>
         <input id="source-filter" type="search" value={filter} onChange={(e) => setFilter(e.target.value)} className="field-input w-full" autoComplete="off" data-testid="source-filter" />
