@@ -11,6 +11,9 @@ import { WeightPanel } from './WeightPanel';
 import { useFocusLabel } from '@/app/state/FocusContext';
 import { useScenario } from '@/app/state/ScenarioContext';
 import { readForecasts } from '@/data/load';
+import { meta } from '@/data/meta';
+import { UpdatedMark } from '@/components/UpdatedMark';
+import { UpdateHistory } from '@/components/UpdateHistory';
 import { SCENARIO_LABELS, type Scenario } from '@/data/constants';
 import { defaultWeights, mixturePercentiles } from '@/lib/ensemble';
 import { formatArrivalYear, pad2 } from '@/lib/format';
@@ -276,15 +279,16 @@ function ThresholdView({ forecastModels: models, takeoffScenarios, leadingIndica
       </section>
 
       <section id="indicators" className="mt-12 scroll-mt-16">
-        <SectionHeader index="02.5" code="LEADING INDICATORS" title="What would change this estimate" accent="amber" subtitle="Observable signals, each with its status as of September 2026 and the direction it currently pushes the estimate." />
+        <SectionHeader index="02.5" code="LEADING INDICATORS" title="What would change this estimate" accent="amber" subtitle="Observable signals, each with its current status, the date it was last checked, and the direction it currently pushes the estimate." />
         <div className="space-y-3">
           {leadingIndicators.map((ind, i) => (
-            <details key={ind.id} className="panel brackets group p-4" data-testid="indicator">
+            <details key={ind.id} id={`indicator-${ind.id}`} className="panel brackets group scroll-mt-16 p-4" data-testid="indicator">
               <summary className="flex cursor-pointer list-none flex-wrap items-baseline gap-x-4 gap-y-1">
                 <span className="index-label">{pad2(i + 1)}</span>
                 <span className="text-lg font-semibold text-primary">{ind.name}</span>
                 <span className={`font-mono text-[0.66rem] tracking-[0.12em] ${dirClass[ind.direction]}`}>PUSHES {ind.direction.toUpperCase()}</span>
                 <span className="font-mono text-[0.62rem] tracking-[0.1em] text-secondary">AS OF {ind.asOf}</span>
+                <UpdatedMark date={ind.updates?.[ind.updates.length - 1]?.date} since={meta.recentSince} />
               </summary>
               <div className="mt-3 grid gap-4 border-t border-hairline pt-3 md:grid-cols-3">
                 <div>
@@ -296,10 +300,16 @@ function ThresholdView({ forecastModels: models, takeoffScenarios, leadingIndica
                   <p className="text-sm text-secondary">{ind.whyItMatters}</p>
                 </div>
                 <div>
-                  <div className="index-label index-label--red mb-1">STATUS, SEPTEMBER 2026</div>
+                  <div className="index-label index-label--red mb-1">STATUS AS OF {ind.asOf}</div>
                   <p className="text-sm text-secondary">{ind.status}</p>
                 </div>
               </div>
+              {ind.updates && ind.updates.length > 0 && (
+                <div className="mt-3 border-t border-hairline pt-3">
+                  <div className="index-label index-label--amber mb-2">WHAT EACH REFRESH CHANGED</div>
+                  <UpdateHistory updates={ind.updates} compact />
+                </div>
+              )}
               <div className="mt-3">
                 <SourceList sources={ind.sources} compact />
               </div>

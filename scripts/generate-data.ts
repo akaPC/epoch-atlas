@@ -4,13 +4,16 @@
  *   src/data/generated/stats.json    counts for the home and about pages
  *   src/data/generated/meta.ts       the metadata index (no long prose)
  *   src/data/generated/citations.ts  deduplicated sources for the Sources page
+ *   src/data/generated/changes.ts    every record update, for the Recent changes page
+ *   public/feed.xml                  Atom feed of the same updates
  *
  * None of these are committed. `npm run generate` runs before dev, typecheck, test and build.
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import * as atlas from '../src/data/index';
-import { deriveCitations, deriveMeta, deriveStats, type FullAtlas } from '../src/data/derive';
+import { deriveChanges, deriveCitations, deriveMeta, deriveStats, type FullAtlas } from '../src/data/derive';
+import { renderAtomFeed } from '../src/data/feed';
 
 const full: FullAtlas = {
   epochs: atlas.epochs,
@@ -35,10 +38,17 @@ function moduleFor(value: unknown, typeName: string, typeImport: string): string
 const stats = deriveStats(full);
 writeFileSync(resolve(out, 'stats.json'), JSON.stringify(stats, null, 2) + '\n');
 
-const meta = deriveMeta(full);
+/** The build date decides which records count as recently updated. Override for reproducible builds. */
+const today = process.env.ATLAS_TODAY ?? new Date().toISOString().slice(0, 10);
+
+const meta = deriveMeta(full, today);
 writeFileSync(resolve(out, 'meta.ts'), moduleFor(meta, 'AtlasMeta', '../meta-types'));
 
 const citations = deriveCitations(full);
 writeFileSync(resolve(out, 'citations.ts'), moduleFor(citations, 'Citation[]', '../meta-types'));
 
-console.log(`generated: stats, meta (${meta.events.length} events, ${meta.fields.length} fields), ${citations.length} citations`);
+const changes = deriveChanges(full);
+writeFileSync(resolve(out, 'changes.ts'), moduleFor(changes, 'ChangeEntry[]', '../meta-types'));
+writeFileSync(resolve(process.cwd(), 'public/feed.xml'), renderAtomFeed(changes));
+
+console.log(`generated: stats, meta (${meta.events.length} events, ${meta.fields.length} fields), ${citations.length} citations, ${changes.length} changes`);

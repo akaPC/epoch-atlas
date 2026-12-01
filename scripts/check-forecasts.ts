@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { ForecastModelSchema, DefinitionSchema, LeadingIndicatorSchema, FORBIDDEN_PATTERNS, wordCount } from '../src/data/schema';
+import { ForecastModelSchema, DefinitionSchema, LeadingIndicatorSchema, FORBIDDEN_PATTERNS, updateProblems, wordCount, type LeadingIndicator } from '../src/data/schema';
 
 const file = process.argv[2];
 if (!file) {
@@ -36,6 +36,9 @@ for (const m of (mod.forecastModels ?? []) as { id: string; reasoning: string; c
     if (!(p.p5 <= p.p25 && p.p25 <= p.p50 && p.p50 <= p.p75 && p.p75 <= p.p95)) problems.push(`${m.id}: ${k} percentiles not monotonic`);
   }
   if (m.asi.p50 < m.agi.p50) problems.push(`${m.id}: ASI median earlier than AGI median`);
+}
+for (const ind of (mod.leadingIndicators ?? []) as LeadingIndicator[]) {
+  for (const p of updateProblems(ind.updates, ind.asOf)) problems.push(`${ind.id}: ${p}`);
 }
 const text = readFileSync(resolve(process.cwd(), file), 'utf8');
 text.split('\n').forEach((l, i) => {

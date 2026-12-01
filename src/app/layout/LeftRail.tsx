@@ -17,6 +17,7 @@ const MOVEMENTS: Item[] = [
 const UTILITIES: Item[] = [
   { to: '/search', label: 'Search' },
   { to: '/sources', label: 'Sources' },
+  { to: '/changes', label: 'Changes' },
   { to: '/methodology', label: 'Methodology' },
   { to: '/about', label: 'About' },
 ];

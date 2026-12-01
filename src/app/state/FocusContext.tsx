@@ -20,7 +20,8 @@ export function useFocus(): FocusState {
 }
 
 /** Declare what the status bar should show while this page is mounted. */
-export function useFocusLabel(label: string, title?: string) {
+// The third argument becomes the page's meta description when pages are prerendered.
+export function useFocusLabel(label: string, title?: string, _description?: string) {
   const { setFocus } = useFocus();
   useEffect(() => {
     setFocus(label);

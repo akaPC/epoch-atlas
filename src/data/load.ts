@@ -7,7 +7,7 @@
  * They are not hooks, so they may be called after an early return.
  */
 import type { Convergence, Epoch, HorizonField, TechEvent, TechEventInput } from './schema';
-import type { Citation } from './meta-types';
+import type { ChangeEntry, Citation } from './meta-types';
 import { read } from '@/lib/resource';
 
 type EpochModule = { epoch: Epoch; events: TechEventInput[] };
@@ -51,6 +51,7 @@ const loadForecasts = () =>
   }));
 const loadConvergences = (): Promise<Convergence[]> => import('./horizon/convergences').then((m) => m.convergences);
 const loadCitations = (): Promise<Citation[]> => import('./generated/citations').then((m) => m.default);
+const loadChanges = (): Promise<ChangeEntry[]> => import('./generated/changes').then((m) => m.default);
 
 export const hasEpoch = (epochId: string) => epochLoaders.has(epochId);
 export const hasField = (fieldId: string) => fieldLoaders.has(fieldId);
@@ -60,3 +61,4 @@ export const readField = (fieldId: string): HorizonField => read(`field:${fieldI
 export const readForecasts = () => read('forecasts', loadForecasts);
 export const readConvergences = (): Convergence[] => read('convergences', loadConvergences);
 export const readCitations = (): Citation[] => read('citations', loadCitations);
+export const readChanges = (): ChangeEntry[] => read('changes', loadChanges);

@@ -22,7 +22,7 @@ function gitHash(): string {
 const base = process.env.ATLAS_BASE ?? '/epoch-atlas/';
 
 /** Modules that hold record text; each becomes an on-demand chunk (see src/data/load.ts). */
-const DATA_MODULE = /\/src\/data\/(epochs\/|horizon\/|forecasts\/|generated\/citations)/;
+const DATA_MODULE = /\/src\/data\/(epochs\/|horizon\/|forecasts\/|generated\/(citations|changes))/;
 
 /** Fonts used above the fold on every page. Preloading them removes the swap reflow. */
 const PRELOAD_FONTS = [/barlow-condensed-latin-600-normal-.*\.woff2$/, /ibm-plex-sans-latin-400-normal-.*\.woff2$/, /jetbrains-mono-latin-400-normal-.*\.woff2$/];

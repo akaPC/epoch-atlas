@@ -9,6 +9,9 @@ import { eventById, epochById, dependents, projectionsDependingOn, chainToPast }
 import { PRECISION_LABELS, pad2 } from '@/lib/format';
 import { SCENARIO_LABELS } from '@/data/constants';
 import { readEpoch } from '@/data/load';
+import { meta } from '@/data/meta';
+import { UpdatedMark } from '@/components/UpdatedMark';
+import { UpdateHistory } from '@/components/UpdateHistory';
 import NotFound from '@/pages/NotFound';
 
 function EventLink({ id }: { id: string }) {
@@ -65,6 +68,7 @@ export default function EventPage() {
             <span className="chip" aria-label={`Significance ${event.significance} of 10`}>
               SIG <span className="text-amber">{event.significance}</span>/10
             </span>
+            <UpdatedMark date={listed.updated} since={meta.recentSince} link />
           </div>
           <p className="mb-6 text-lg text-secondary">{event.summary}</p>
 
@@ -87,6 +91,13 @@ export default function EventPage() {
             </div>
             <Prose text={event.significanceJustification} className="mt-3 text-sm" />
           </section>
+
+          {event.updates && event.updates.length > 0 && (
+            <section className="mt-6 panel brackets brackets--amber p-5">
+              <div className="index-label index-label--amber">RECORD HISTORY <span aria-hidden="true">//</span> WHAT EACH REFRESH CHANGED</div>
+              <UpdateHistory updates={event.updates} />
+            </section>
+          )}
 
           {projections.length > 0 && (
             <section className="mt-6 panel brackets brackets--red p-5">

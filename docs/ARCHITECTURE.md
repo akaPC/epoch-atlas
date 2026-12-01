@@ -28,7 +28,9 @@ src/
     derive.ts     Pure derivations: metadata index, citation list, stats
     meta.ts       The metadata index the client reads synchronously (typed view of generated/meta.ts)
     load.ts       On-demand loaders for full records (one chunk per epoch and per field)
-    generated/    Written by `npm run generate`, not committed: stats.json, meta.ts, citations.ts
+    generated/    Written by `npm run generate`, not committed: stats.json, meta.ts, citations.ts, changes.ts
+    site.ts       Canonical origin and URL helper
+    feed.ts       Atom feed renderer
   lib/            Pure helpers: formatting, record lookups and graph traversal over the metadata index, ensemble math, Suspense resource cache, search
   pages/          Route components for the three movements and the reference pages
   styles/         Tokens and global CSS
@@ -47,6 +49,10 @@ docs/             Architecture, methodology, decisions, citation gaps, event id 
 4. Vite builds the app. The entry holds the shell and the home page only. Each route is a lazy chunk. Record text is never bundled with application code: `src/data/load.ts` imports each epoch file, each field file, the forecasts and the convergences with a dynamic `import()`, and Rollup emits them under `assets/data/`. `scripts/check-bundle.ts` fails the build if the home page's JavaScript exceeds 250 kB gzipped or if any application chunk grows past 700 kB, which would mean record text leaked into it.
 5. Lists, charts and cross-links read the metadata index through `src/lib/record.ts`. A page that shows a full record calls a `read*` function from `src/data/load.ts`, which suspends until the chunk arrives (`src/lib/resource.ts`); the shell's Suspense boundary shows the loading line and its error boundary handles a failed load. An ESLint rule keeps client code from importing the full aggregator or the schema's runtime. The ensemble is computed in the browser from model percentiles and the user's weights. The scenario selector lives in React context and is mirrored to `localStorage`.
 6. The service worker precaches the application shell (code, styles, Latin fonts, icons). Record text chunks, the search index and other font subsets are fetched on demand and kept by runtime caches, so any page that has been read stays readable offline, and a record that was never opened shows a clear message offline.
+
+## Change history
+
+Events and leading indicators carry an optional `updates` array: one dated note per refresh that changed the record, appended oldest first, each saying what changed in 10 to 80 words and naming any sources the change introduced. `updateProblems` in `src/data/constants.ts` holds the rules, and the per-file checkers and the quality gates both call it. `npm run generate` flattens the notes into `src/data/generated/changes.ts` (the Recent changes page at `/changes`), writes `public/feed.xml` (Atom, absolute links to the canonical host from `src/data/site.ts`), puts the latest refresh into `stats.json` for the home page, and records each event's latest update date in the metadata index. A record is marked "updated" when that date falls within 30 days of the build; the cutoff is computed once at generate time (`recentSince`, overridable with `ATLAS_TODAY`) so that a prerendered page and the browser agree. The "to November 2026" style labels come from `stats.presentLabel`, the month of the most recent review in the data, and are no longer hard-coded.
 
 ## Build pipeline (CI)
 

@@ -16,7 +16,7 @@ import {
   type TakeoffScenario,
   type TechEvent,
 } from './schema';
-import type { AtlasMeta, AtlasStats, Citation } from './meta-types';
+import type { AtlasMeta, AtlasStats, ChangeEntry, Citation } from './meta-types';
 
 export interface FullAtlas {
   epochs: Epoch[];
@@ -38,9 +38,29 @@ export function lede(text: string, budget = 420): string {
   return stop > 120 ? cut.slice(0, stop + 1) : `${cut.slice(0, cut.lastIndexOf(' '))}.`;
 }
 
-export function deriveMeta(a: FullAtlas): AtlasMeta {
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+/** ISO date `days` before `today` (UTC). */
+export function daysBefore(today: string, days: number): string {
+  const d = new Date(`${today}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - days);
+  return d.toISOString().slice(0, 10);
+}
+
+/** Every update to every record, newest first, then by title. */
+export function deriveChanges(a: FullAtlas): ChangeEntry[] {
+  const out: ChangeEntry[] = [];
+  for (const e of a.events)
+    for (const u of e.updates ?? []) out.push({ date: u.date, kind: 'event', id: e.id, title: e.title, route: `/record/events/${e.id}`, summary: u.summary });
+  for (const i of a.leadingIndicators)
+    for (const u of i.updates ?? []) out.push({ date: u.date, kind: 'indicator', id: i.id, title: i.name, route: `/threshold#indicator-${i.id}`, summary: u.summary });
+  return out.sort((x, y) => y.date.localeCompare(x.date) || x.kind.localeCompare(y.kind) || x.title.localeCompare(y.title));
+}
+
+export function deriveMeta(a: FullAtlas, today: string): AtlasMeta {
   const finalIndex = (f: HorizonField, s: Scenario) => f.capabilityIndex[s][f.capabilityIndex[s].length - 1]?.value ?? 0;
   return {
+    recentSince: daysBefore(today, 30),
     epochs: [...a.epochs]
       .sort((x, y) => x.index - y.index)
       .map((e) => ({
@@ -67,6 +87,7 @@ export function deriveMeta(a: FullAtlas): AtlasMeta {
         significance: e.significance,
         domains: e.domains,
         ...(e.verification === 'developing' ? { developing: true as const } : {}),
+        ...(e.updates?.length ? { updated: e.updates[e.updates.length - 1]!.date } : {}),
       })),
     fields: [...a.horizonFields]
       .sort((x, y) => x.index - y.index)
@@ -129,6 +150,10 @@ export function deriveCitations(a: FullAtlas): Citation[] {
 
 export function deriveStats(a: FullAtlas): AtlasStats {
   const entries = allSourceEntries(a);
+  const changes = deriveChanges(a);
+  const latestDate = changes[0]?.date;
+  const latest = changes.filter((c) => c.date === latestDate);
+  const reviewed = [...a.events.map((e) => e.lastReviewed), ...a.leadingIndicators.map((i) => i.asOf)].sort().pop() ?? '2026-09-04';
   return {
     epochs: a.epochs.length,
     events: a.events.length,
@@ -138,5 +163,7 @@ export function deriveStats(a: FullAtlas): AtlasStats {
     fields: a.horizonFields.length,
     sourceEntries: entries.length,
     sourceEntriesWithUrl: entries.filter((e) => e.source.url).length,
+    presentLabel: `${MONTHS[Number(reviewed.slice(5, 7)) - 1]} ${reviewed.slice(0, 4)}`,
+    latestRefresh: latestDate ? { date: latestDate, count: latest.length, items: latest.slice(0, 6).map(({ kind, title, route }) => ({ kind, title, route })) } : null,
   };
 }

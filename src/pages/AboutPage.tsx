@@ -3,7 +3,7 @@ import { SectionHeader } from '@/components/SectionHeader';
 import { Stat } from '@/components/Stat';
 import { useFocusLabel } from '@/app/state/FocusContext';
 import About from '@/content/about.mdx';
-import stats from '@/data/generated/stats.json';
+import { stats } from '@/data/stats';
 
 export default function AboutPage() {
   useFocusLabel('ATLAS // ABOUT', 'About');

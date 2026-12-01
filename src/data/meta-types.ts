@@ -19,6 +19,8 @@ export interface EventMeta {
   domains: Domain[];
   /** Present only while the historical record is still forming. */
   developing?: true;
+  /** Date of the latest entry in the record's update history, if it has one. */
+  updated?: string;
 }
 
 export interface EpochMeta {
@@ -69,6 +71,8 @@ export interface ConvergenceMeta {
 }
 
 export interface AtlasMeta {
+  /** Records updated on or after this date (30 days before the build) carry an "updated" marker. */
+  recentSince: string;
   epochs: EpochMeta[];
   events: EventMeta[];
   fields: FieldMeta[];
@@ -93,4 +97,20 @@ export interface AtlasStats {
   /** Source entries (not deduplicated) and how many of them carry a URL. */
   sourceEntries: number;
   sourceEntriesWithUrl: number;
+  /** Month of the most recent review in the atlas, for example "November 2026". */
+  presentLabel: string;
+  /** The most recent refresh that changed records, for the home page. */
+  latestRefresh: { date: string; count: number; items: { kind: ChangeKind; title: string; route: string }[] } | null;
+}
+
+export type ChangeKind = 'event' | 'indicator';
+
+/** One update to one record, flattened for the Recent changes page and the feed. */
+export interface ChangeEntry {
+  date: string;
+  kind: ChangeKind;
+  id: string;
+  title: string;
+  route: string;
+  summary: string;
 }

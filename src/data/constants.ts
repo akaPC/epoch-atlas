@@ -7,7 +7,6 @@
  */
 
 export const ATLAS_PRESENT_YEAR = 2026;
-export const ATLAS_PRESENT_LABEL = 'September 2026';
 
 export const DOMAINS = [
   'energy',
@@ -100,4 +99,22 @@ export function wordCount(text: string): number {
 export function sourceKey(s: { author: string; title: string; year: number; publisher?: string; url?: string }): string {
   const norm = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   return `${norm(s.author)}|${norm(s.title)}|${s.year}`;
+}
+
+/**
+ * Rules for a record's update history, shared by the authoring checkers and the quality
+ * gates. Entries are appended, oldest first, one per refresh that changed the record.
+ * `reviewed` is the record's lastReviewed (events) or asOf (indicators) date.
+ */
+export function updateProblems(updates: { date: string; summary: string }[] | undefined, reviewed: string): string[] {
+  const problems: string[] = [];
+  if (!updates) return problems;
+  updates.forEach((u, i) => {
+    const words = wordCount(u.summary);
+    if (words < 10 || words > 80) problems.push(`update ${u.date} summary is ${words} words (need 10 to 80)`);
+    if (i > 0 && u.date <= updates[i - 1]!.date) problems.push(`update ${u.date} is not later than the entry before it (append oldest first, one per date)`);
+  });
+  const last = updates[updates.length - 1];
+  if (last && last.date > reviewed) problems.push(`latest update ${last.date} is later than the review date ${reviewed}`);
+  return problems;
 }

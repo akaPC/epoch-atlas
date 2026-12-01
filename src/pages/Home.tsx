@@ -3,7 +3,7 @@ import { Hero } from '@/components/Hero';
 import { Card } from '@/components/Card';
 import { Stat } from '@/components/Stat';
 import { useFocusLabel } from '@/app/state/FocusContext';
-import stats from '@/data/generated/stats.json';
+import { stats } from '@/data/stats';
 
 export default function Home() {
   useFocusLabel('ATLAS // OVERVIEW');
@@ -13,7 +13,7 @@ export default function Home() {
         index="00"
         code="ATLAS"
         title="Human technological advancement, in three movements"
-        lede="Epoch Atlas is a reference work built like an operations console. The Record traces every major technological epoch from the first stone tools to September 2026. The Threshold forecasts when artificial general intelligence and superintelligence arrive, with the disagreement left visible. The Horizon projects fourteen fields across the next hundred years, branched by how fast the transition runs."
+        lede={`Epoch Atlas is a reference work built like an operations console. The Record traces every major technological epoch from the first stone tools to ${stats.presentLabel}. The Threshold forecasts when artificial general intelligence and superintelligence arrive, with the disagreement left visible. The Horizon projects fourteen fields across the next hundred years, branched by how fast the transition runs.`}
       >
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <Stat label="EPOCHS" value={stats.epochs} />
@@ -31,7 +31,7 @@ export default function Home() {
             prerequisites, its consequences, and its sources, so the atlas can draw the dependency chain from a
             chopper to a chip.
           </p>
-          <div className="mt-4 font-mono text-[0.65rem] tracking-[0.14em] text-cyan">3.3 MYA TO SEPTEMBER 2026</div>
+          <div className="mt-4 font-mono text-[0.65rem] tracking-[0.14em] text-cyan">3.3 MYA TO {stats.presentLabel.toUpperCase()}</div>
         </Card>
         <Card to="/threshold" label="02 // THE THRESHOLD" accent="amber" testId="home-threshold">
           <h2 className="text-2xl">The Threshold</h2>
@@ -50,6 +50,35 @@ export default function Home() {
           <div className="mt-4 font-mono text-[0.65rem] tracking-[0.14em] text-red">2026 TO 2126</div>
         </Card>
       </div>
+
+      {stats.latestRefresh && (
+        <section className="mt-8 panel brackets brackets--amber p-5" data-testid="latest-refresh">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div className="index-label index-label--amber">
+              LATEST REFRESH <span aria-hidden="true">//</span> <time dateTime={stats.latestRefresh.date}>{stats.latestRefresh.date}</time>
+            </div>
+            <Link to="/changes" className="btn">
+              All changes
+            </Link>
+          </div>
+          <p className="mt-2 text-sm text-secondary">
+            The atlas is re-checked against new sources every week. The latest refresh changed {stats.latestRefresh.count} record
+            {stats.latestRefresh.count === 1 ? '' : 's'}; each one carries a dated note saying what changed.
+          </p>
+          <ul className="mt-3 grid gap-x-6 md:grid-cols-2">
+            {stats.latestRefresh.items.map((item) => (
+              <li key={item.route}>
+                <Link to={item.route} className="group flex items-baseline gap-2 py-1 text-sm">
+                  <span className={`font-mono text-[0.6rem] tracking-[0.1em] ${item.kind === 'event' ? 'text-cyan' : 'text-amber'}`}>
+                    {item.kind === 'event' ? 'EVENT' : 'INDICATOR'}
+                  </span>
+                  <span className="text-primary group-hover:text-cyan">{item.title}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="mt-8 grid gap-4 md:grid-cols-2">
         <Card label="HOW TO READ THIS">

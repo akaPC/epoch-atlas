@@ -9,7 +9,7 @@ export function formatYear(year: number): string {
   return String(year);
 }
 
-/** Years before the atlas present (September 2026). Never below 1 so log scales work. */
+/** Years before the atlas present (mid 2026). Never below 1 so log scales work. */
 export function yearsBeforePresent(year: number): number {
   return Math.max(1, ATLAS_PRESENT_YEAR - year + 0.5);
 }

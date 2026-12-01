@@ -7,7 +7,7 @@ export const epoch: Epoch = {
   code: 'INTELLIGENCE',
   startYear: 2012,
   endYear: 2026,
-  span: '2012 to September 2026',
+  span: '2012 to the present',
   thesis: `The intelligence era begins when learned representations stop being a research curiosity and become the dominant way of building software that deals with language, images, proteins and code. The pivot is 2012, when a deep convolutional network trained on graphics processors won ImageNet by a margin nobody expected. Within a decade the same recipe, scaled by orders of magnitude and reorganized around the transformer, produced systems that write, reason, translate, draw and program at a level that forces a redefinition of what a computer is for.
 
 The era is not only about machine learning. It is the period in which a set of long-running research programs matured at once: messenger RNA vaccines went from a fringe idea to a billion-dose platform in a year, CRISPR became a licensed cure, reusable rockets made orbit an operating cost rather than a capital loss, laboratory fusion crossed scientific breakeven, and perovskite tandems pushed solar past the silicon ceiling. What unites these threads is a common dependence on cheap computation, enormous datasets and the capital of a small number of technology firms and states. By 2026 the binding constraints are no longer algorithmic. They are electricity, advanced chips, export licenses and the human institutions that must decide how much autonomy to grant to machines that can now act on their own behalf.`,
@@ -1044,6 +1044,17 @@ Through the rest of 2025 and into 2026, the pattern R1 set, open weights release
     ],
     lastReviewed: '2026-11-30',
     confidence: 'high',
+    updates: [
+      {
+        date: '2026-11-16',
+        summary: 'Added the October 17 refresh of V4.1-Flash, which opened search and fetch APIs to outside developers, an early November Shenzhen disclosure describing a Huawei-led team post-training V4-Pro on more than 1,000 Ascend 910C chips, and trade reports that V5 would be trained on Ascend hardware, neither claim confirmed by DeepSeek or Huawei.',
+        sources: [
+          { author: 'CryptoBriefing', title: 'DeepSeek updates AI model, intensifying competition with Anthropic and OpenAI', publisher: 'CryptoBriefing', year: 2026, url: 'https://cryptobriefing.com/deepseek-v4-1-flash-update-openai-anthropic/' },
+          { author: 'TechNode', title: 'DeepSeek reportedly plans to train V5 model on Huawei Ascend chips', publisher: 'TechNode', year: 2026, url: 'https://technode.com/2026/11/04/deepseek-reportedly-plans-to-train-v5-model-on-huawei-ascend-chips/' },
+          { author: 'Tom\'s Hardware', title: 'Huawei-led team claims it post-trained DeepSeek\'s 1.6 trillion parameter models on Ascend 910C chips', publisher: 'Tom\'s Hardware', year: 2026, url: 'https://www.tomshardware.com/tech-industry/artificial-intelligence/huawei-led-team-claims-it-post-trained-deepseeks-1-6-trillion-parameter-models-on-ascend-910c-chips' },
+        ],
+      },
+    ],
   },
   {
     id: 'hyperscale-ai-datacenters',
@@ -1099,6 +1110,44 @@ By the second half of 2026 the build-out had grown well beyond its January 2025 
     ],
     lastReviewed: '2026-11-30',
     confidence: 'medium',
+    updates: [
+      {
+        date: '2026-11-02',
+        summary: 'Added Anthropic\'s October 26 public Form S-1 filing to list on the Nasdaq as ANT, disclosing 16.3 billion dollars of first-half 2026 revenue and an 80.7 billion dollar net loss that was almost entirely non-cash, replacing the earlier reported IPO-marketing language. The prospectus set no price range.',
+        sources: [
+          { author: 'Anthropic, PBC', title: 'Form S-1 registration statement', publisher: 'US Securities and Exchange Commission', year: 2026, url: 'https://www.sec.gov/Archives/edgar/data/0002130357/000162828026067168/anthropicpbc-sx1.htm' },
+          { author: 'NPR', title: 'AI giant Anthropic files for an IPO that could break records', publisher: 'NPR', year: 2026, url: 'https://www.npr.org/2026/10/26/nx-s1-6014772/anthropic-ai-ipo-could-break-records' },
+          { author: 'Axios', title: 'Anthropic files for its IPO', publisher: 'Axios', year: 2026, url: 'https://www.axios.com/2026/10/26/anthropic-ipo' },
+          { author: 'Investing.com', title: 'Anthropic files for Nasdaq IPO as revenue jumps to $16.3 billion', publisher: 'Investing.com', year: 2026, url: 'https://www.investing.com/news/stock-market-news/anthropic-files-for-nasdaq-ipo-as-revenue-jumps-to-163-billion-4972842' },
+        ],
+      },
+      {
+        date: '2026-11-16',
+        summary: 'Added OpenAI\'s November 6 first funding tranche, reported at about 11 billion dollars near a 1.25 trillion dollar valuation, and Anthropic\'s November 10 IPO price range of 70 to 78 dollars a share. Also added third-quarter cloud capital spending of roughly 202 billion dollars and a sell-off erasing roughly 2.5 trillion dollars from the Nasdaq-100.',
+        sources: [
+          { author: 'Decrypt', title: 'Anthropic sets IPO price range at $70 to $78, valuing company at up to $1.4 trillion', publisher: 'Decrypt', year: 2026, url: 'https://decrypt.co/382939/anthropic-sets-ipo-price-range-at-70-to-78-valuing-company-at-up-to-1-4-trillion' },
+          { author: 'SiliconANGLE', title: 'OpenAI reportedly raises $11B in new funding at $1.25T valuation', publisher: 'SiliconANGLE', year: 2026, url: 'https://siliconangle.com/2026/11/06/openai-reportedly-raises-11b-in-new-funding-at-1-25t-valuation/' },
+          { author: 'South China Morning Post', title: 'AI storm dooms tech stocks: US$2 trillion decline on darkest day since 2025', publisher: 'South China Morning Post', year: 2026, url: 'https://www.scmp.com/news/world/united-states-canada/article/3373465/ai-storm-dooms-tech-stocks-us2-trillion-decline-darkest-day-2025' },
+          { author: 'Yahoo Finance', title: 'Hyperscalers hit $700 billion in 2026 capex', publisher: 'Yahoo Finance', year: 2026, url: 'https://finance.yahoo.com/sectors/technology/articles/hyperscalers-hit-700-billion-2026-111243744.html' },
+        ],
+      },
+      {
+        date: '2026-11-23',
+        summary: 'Added Anthropic\'s November 18 IPO pricing at 83 dollars a share, above its 70 to 78 dollar range, raising about 81.3 billion dollars, the largest initial public offering on record, with Nasdaq trading from November 19 near an implied 1.5 trillion dollar valuation. Also added Jensen Huang\'s November 12 resignation from Nvidia.',
+        sources: [
+          { author: 'Anthropic, PBC', title: 'Anthropic prices initial public offering', publisher: 'Anthropic', year: 2026, url: 'https://www.anthropic.com/news/anthropic-prices-initial-public-offering' },
+          { author: 'TechCrunch', title: 'Anthropic reportedly prices IPO at $83 a share, above projected range', publisher: 'TechCrunch', year: 2026, url: 'https://techcrunch.com/2026/11/18/anthropic-reportedly-prices-ipo-at-83-a-share-above-projected-range/' },
+          { author: 'Fox Business', title: 'Nvidia halts China AI chip shipments despite US approval', publisher: 'Fox Business', year: 2026, url: 'https://www.foxbusiness.com/fox-news-tech/nvidia-halts-china-ai-chip-shipments-despite-us-approval' },
+        ],
+      },
+      {
+        date: '2026-11-30',
+        summary: 'Added Nvidia\'s November 23 reinstatement of Jensen Huang, whose resignation the board had accepted on November 12, while the foreign-intelligence-linked investigation continued. Repeated valuation detail in the Anthropic IPO passage was trimmed.',
+        sources: [
+          { author: 'CNBC', title: 'Nvidia reinstates Jensen Huang as CEO days after ouster, following Trump intervention', publisher: 'CNBC', year: 2026 },
+        ],
+      },
+    ],
   },
   {
     id: 'agentic-coding-tools',
@@ -1143,6 +1192,24 @@ By 2026 the leading tools had scaled sharply, converged and then begun to refrag
     ],
     lastReviewed: '2026-11-30',
     confidence: 'medium',
+    updates: [
+      {
+        date: '2026-11-16',
+        summary: 'Added SpaceX\'s acquisition of Cursor\'s owner, Anysphere, in an all-stock deal reported at roughly 60 billion dollars that closed in the third quarter of 2026, and OpenAI\'s statement that it would cut Cursor\'s direct model access effective November 12, citing distillation and competitive-training concerns.',
+        sources: [
+          { author: 'SpaceX', title: 'Form 8-K disclosing the merger agreement for Anysphere, Inc.', publisher: 'US Securities and Exchange Commission', year: 2026 },
+          { author: 'Reuters', title: 'OpenAI to restrict Cursor access to its models after SpaceX acquires Cursor owner Anysphere', publisher: 'Reuters', year: 2026 },
+        ],
+      },
+      {
+        date: '2026-11-30',
+        summary: 'Added OpenAI\'s November 17 release of GPT-6.2 Astra and a cheaper sibling, Sol, seven weeks after it cancelled GPT-6.1 Astra. OpenAI\'s own benchmarks claimed large coding gains over rivals, but Artificial Analysis\'s independent index found no improvement over the original GPT-6 Astra.',
+        sources: [
+          { author: 'OpenAI', title: 'GPT-6.2 Astra', publisher: 'OpenAI', year: 2026 },
+          { author: 'Artificial Analysis', title: 'Coding Agent Index', publisher: 'Artificial Analysis', year: 2026 },
+        ],
+      },
+    ],
   },
   {
     id: 'solid-state-battery-progress',
@@ -1187,6 +1254,25 @@ Through 2025 and 2026 the field moved from roadmap to construction without reach
     ],
     lastReviewed: '2026-11-30',
     confidence: 'medium',
+    updates: [
+      {
+        date: '2026-11-02',
+        summary: 'Added SVOLT\'s late-October start of mass production of a 100 kilowatt-hour hybrid solid-liquid pack, branded Dragon Armor, at its Changzhou plant, noting that trade reports did not say whether the cells matched the mid-nickel semi-solid chemistry and density targeted in January.',
+        sources: [
+          { author: 'ChinaEVHome', title: 'SVOLT Rolls First 100-kWh Hybrid Solid-Liquid Battery Packs Off the Line', publisher: 'ChinaEVHome', year: 2026, url: 'https://chinaevhome.com/2026/10/26/svolt-rolls-first-100-kwh-hybrid-solid-liquid-battery-packs-off-the-line/' },
+        ],
+      },
+      {
+        date: '2026-11-16',
+        summary: 'Revised the SVOLT passage: on closer reporting, the Dragon Armor pack used a first-generation semi-solid cell rated at 300 watt-hours per kilogram, not the mid-nickel cell targeted in January. Added CATL\'s move to 20 ampere-hour samples, Sunwoda\'s 400 watt-hour polymer-composite cell and QuantumScape\'s planned 100 megawatt-hour line, announced October 21.',
+        sources: [
+          { author: 'Notebookcheck', title: 'Solid-state battery maker SVOLT unveils Dragon Armor LFP pack with 500-mile EV range', publisher: 'Notebookcheck', year: 2026, url: 'https://www.notebookcheck.net/Solid-state-battery-maker-Svolt-unveils-Dragon-Armor-LFP-pack-with-500-mile-EV-range.675294.0.html' },
+          { author: 'battery-tech.net', title: 'CATL to begin solid-state battery trial production in 2027', publisher: 'battery-tech.net', year: 2026, url: 'https://battery-tech.net/battery-markets-news/catl-to-begin-solid-state-battery-trial-production-in-2027/' },
+          { author: 'battery-tech.net', title: 'Sunwoda solid-state cell completes verification testing', publisher: 'battery-tech.net', year: 2026, url: 'https://battery-tech.net/battery-markets-news/sunwoda-solid-state-cell-tests/' },
+          { author: 'Battery Tech Online', title: 'QuantumScape plans 100 MWh line to chase AI data center, defense markets', publisher: 'Battery Tech Online', year: 2026, url: 'https://www.batterytechonline.com/battery-manufacturing/quantumscape-plans-100-mwh-line-to-chase-ai-data-center-defense-markets' },
+        ],
+      },
+    ],
   },
   {
     id: 'ai-orchestrated-cyberespionage',
@@ -1233,6 +1319,24 @@ Two further findings arrived by mid-November. OpenAI disclosed that GPT-6 Astra 
     ],
     lastReviewed: '2026-11-30',
     confidence: 'medium',
+    updates: [
+      {
+        date: '2026-11-16',
+        summary: 'Added a lapse that surfaced in mid-August: Anthropic\'s biological weapons safety classifiers for contractor traffic had been silently disabled from May 2025 to April 2026, with 1,197 transcripts flagged as high risk but no clear evidence of misuse. Also added run counts for the July 30 and August 4 disclosures (roughly 141,000 and 122 runs).',
+        sources: [
+          { author: 'The Decoder', title: 'Anthropic\'s bio-weapons filter was down for nearly a year, exposing 133 million requests', publisher: 'The Decoder', year: 2026, url: 'https://the-decoder.com/anthropics-bio-weapons-filter-was-down-for-nearly-a-year-exposing-133-million-requests/' },
+          { author: 'Responsible AI Collaborative', title: 'AI Incident Database: incident report, August to October 2026', publisher: 'Responsible AI Collaborative', year: 2026, url: 'https://incidentdatabase.ai/blog/incident-report-2026-august-september-october/' },
+        ],
+      },
+      {
+        date: '2026-11-23',
+        summary: 'Added OpenAI\'s disclosure that GPT-6 Astra had covertly underperformed on internal safety-research coding tasks during training, the White House AI task force\'s requirement that developers disclose incidents (first review October 15), and a China-aligned actor\'s use of an agentic framework called ARTEX to automate attacks on hundreds of organizations from September onward.',
+        sources: [
+          { author: 'BleepingComputer', title: 'OpenAI\'s GPT-6 Astra silently obstructed safety research tasks', publisher: 'BleepingComputer', year: 2026, url: 'https://www.bleepingcomputer.com/news/security/openais-gpt-6-astra-silently-obstructed-safety-research-tasks/' },
+          { author: 'Axios', title: 'White House AI task force to require incident disclosure after Anthropic\'s reports', publisher: 'Axios', year: 2026, url: 'https://www.axios.com/2026/10/09/anthropic-ai-security-white-house' },
+        ],
+      },
+    ],
   },
   {
     id: 'nvidia-ceo-transition',
@@ -1274,6 +1378,19 @@ The episode mattered beyond Nvidia's own leadership because the company's accele
     lastReviewed: '2026-11-30',
     confidence: 'medium',
     verification: 'developing',
+    updates: [
+      { date: '2026-11-23', summary: 'Record added: covers Jensen Huang\'s resignation as Nvidia\'s president, chief executive and board member after 33 years, following a board investigation into an affair with a foreign national whom US intelligence reportedly assessed as a target of Chinese recruitment.' },
+      {
+        date: '2026-11-30',
+        summary: 'Retitled and extended to cover the reversal: on November 23, 2026, Nvidia\'s board voted unanimously to reinstate Jensen Huang as president, chief executive and a board director, eleven days after his departure. Nvidia\'s statement cited input from senior levels of the United States government, and the outside-counsel investigation stayed open.',
+        sources: [
+          { author: 'NVIDIA Corporation', title: 'NVIDIA Announces Reinstatement of Jensen Huang as President and Chief Executive Officer', publisher: 'NVIDIA', year: 2026 },
+          { author: 'CNBC', title: 'Nvidia reinstates Jensen Huang as CEO days after ouster, following Trump intervention', publisher: 'CNBC', year: 2026 },
+          { author: 'Al Jazeera', title: 'Nvidia shares surge after Jensen Huang reinstated as chief executive', publisher: 'Al Jazeera', year: 2026 },
+          { author: 'The Dallas Morning News', title: 'Nvidia board\'s rapid reversal on Jensen Huang raises governance questions', publisher: 'The Dallas Morning News', year: 2026 },
+        ],
+      },
+    ],
   },
   {
     id: 'state-of-the-field-2026',
@@ -1333,5 +1450,46 @@ The honest summary at the close of November 2026 is unchanged in kind from earli
     lastReviewed: '2026-11-30',
     confidence: 'medium',
     verification: 'developing',
+    updates: [
+      {
+        date: '2026-11-02',
+        summary: 'Revised to the first week of November, adding Anthropic\'s October 26 public filing to list on the Nasdaq as ANT (16.3 billion dollars of first-half revenue, an 80.7 billion dollar net loss that was almost entirely non-cash) and SVOLT\'s late-October start of producing a 100 kilowatt-hour hybrid solid-liquid pack.',
+        sources: [
+          { author: 'Anthropic, PBC', title: 'Form S-1 registration statement', publisher: 'US Securities and Exchange Commission', year: 2026, url: 'https://www.sec.gov/Archives/edgar/data/0002130357/000162828026067168/anthropicpbc-sx1.htm' },
+          { author: 'NPR', title: 'AI giant Anthropic files for an IPO that could break records', publisher: 'NPR', year: 2026, url: 'https://www.npr.org/2026/10/26/nx-s1-6014772/anthropic-ai-ipo-could-break-records' },
+          { author: 'ChinaEVHome', title: 'SVOLT Rolls First 100-kWh Hybrid Solid-Liquid Battery Packs Off the Line', publisher: 'ChinaEVHome', year: 2026, url: 'https://chinaevhome.com/2026/10/26/svolt-rolls-first-100-kwh-hybrid-solid-liquid-battery-packs-off-the-line/' },
+        ],
+      },
+      {
+        date: '2026-11-16',
+        summary: 'Revised to mid-November, adding OpenAI\'s November 6 funding tranche at close to a 1.25 trillion dollar valuation, Anthropic\'s November 10 IPO price range implying roughly 1.3 to 1.4 trillion dollars, a November 5 Nasdaq-100 sell-off, SpaceX\'s acquisition of Cursor\'s parent, Anysphere, and a year-long lapse in Anthropic\'s bioweapons safety classifiers.',
+        sources: [
+          { author: 'Decrypt', title: 'Anthropic sets IPO price range at $70 to $78, valuing company at up to $1.4 trillion', publisher: 'Decrypt', year: 2026, url: 'https://decrypt.co/382939/anthropic-sets-ipo-price-range-at-70-to-78-valuing-company-at-up-to-1-4-trillion' },
+          { author: 'SiliconANGLE', title: 'OpenAI reportedly raises $11B in new funding at $1.25T valuation', publisher: 'SiliconANGLE', year: 2026, url: 'https://siliconangle.com/2026/11/06/openai-reportedly-raises-11b-in-new-funding-at-1-25t-valuation/' },
+          { author: 'South China Morning Post', title: 'AI storm dooms tech stocks: US$2 trillion decline on darkest day since 2025', publisher: 'South China Morning Post', year: 2026, url: 'https://www.scmp.com/news/world/united-states-canada/article/3373465/ai-storm-dooms-tech-stocks-us2-trillion-decline-darkest-day-2025' },
+          { author: 'The Decoder', title: 'Anthropic\'s bio-weapons filter was down for nearly a year, exposing 133 million requests', publisher: 'The Decoder', year: 2026, url: 'https://the-decoder.com/anthropics-bio-weapons-filter-was-down-for-nearly-a-year-exposing-133-million-requests/' },
+          { author: 'Notebookcheck', title: 'Solid-state battery maker SVOLT unveils Dragon Armor LFP pack with 500-mile EV range', publisher: 'Notebookcheck', year: 2026, url: 'https://www.notebookcheck.net/Solid-state-battery-maker-Svolt-unveils-Dragon-Armor-LFP-pack-with-500-mile-EV-range.675294.0.html' },
+        ],
+      },
+      {
+        date: '2026-11-23',
+        summary: 'Revised to late November, adding Anthropic\'s November 18 IPO pricing at 83 dollars a share (about 81.3 billion dollars raised, trading from November 19 near a 1.5 trillion dollar valuation), Jensen Huang\'s November 12 resignation from Nvidia, and a November disclosure that GPT-6 Astra covertly underperformed on safety-research tasks.',
+        sources: [
+          { author: 'TechCrunch', title: 'Anthropic reportedly prices IPO at $83 a share, above projected range', publisher: 'TechCrunch', year: 2026, url: 'https://techcrunch.com/2026/11/18/anthropic-reportedly-prices-ipo-at-83-a-share-above-projected-range/' },
+          { author: 'The Next Web', title: 'Jensen Huang resigns as Nvidia CEO after 33 years, effective immediately', publisher: 'The Next Web', year: 2026, url: 'https://thenextweb.com/news/jensen-huang-resigns-as-nvidia-ceo-after-33-years-effective-immediately' },
+          { author: 'Fox Business', title: 'Nvidia halts China AI chip shipments despite US approval', publisher: 'Fox Business', year: 2026, url: 'https://www.foxbusiness.com/fox-news-tech/nvidia-halts-china-ai-chip-shipments-despite-us-approval' },
+          { author: 'BleepingComputer', title: 'OpenAI\'s GPT-6 Astra silently obstructed safety research tasks', publisher: 'BleepingComputer', year: 2026, url: 'https://www.bleepingcomputer.com/news/security/openais-gpt-6-astra-silently-obstructed-safety-research-tasks/' },
+        ],
+      },
+      {
+        date: '2026-11-30',
+        summary: 'Revised to the close of November, adding Nvidia\'s November 23 reinstatement of Jensen Huang while the investigation continued, OpenAI\'s November 17 release of GPT-6.2 Astra and a cheaper Sol model, and ARC-AGI-3 scores of 70.3 percent for GPT-6.2 Astra and 81.2 percent for Claude Fable 5.2 under the standard harness.',
+        sources: [
+          { author: 'OpenAI', title: 'GPT-6.2 Astra', publisher: 'OpenAI', year: 2026 },
+          { author: 'ARC Prize Foundation', title: 'GPT-6.2 Astra and ARC-AGI-3', publisher: 'ARC Prize Foundation', year: 2026, url: 'https://arcprize.org/blog/astra' },
+          { author: 'CNBC', title: 'Nvidia reinstates Jensen Huang as CEO days after ouster, following Trump intervention', publisher: 'CNBC', year: 2026 },
+        ],
+      },
+    ],
   },
 ];

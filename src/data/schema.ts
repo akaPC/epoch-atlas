@@ -35,6 +35,20 @@ export const SourceSchema = z.object({
 });
 export type Source = z.infer<typeof SourceSchema>;
 
+/**
+ * One entry in a record's update history. A refresh that changes a record appends an
+ * entry saying what changed, so that trimming the main text to its word limit never
+ * erases the trail. Entries are ordered oldest first.
+ */
+export const UpdateSchema = z.object({
+  date: isoDate,
+  /** What this refresh added or changed, in one or two sentences (10 to 80 words). */
+  summary: z.string().min(1),
+  /** Sources introduced by this update, if any. They also appear in the record's own sources. */
+  sources: z.array(SourceSchema).optional(),
+});
+export type Update = z.infer<typeof UpdateSchema>;
+
 export const ConfidenceSchema = z.enum(['high', 'medium', 'low']);
 export type Confidence = z.infer<typeof ConfidenceSchema>;
 
@@ -86,6 +100,8 @@ export const TechEventSchema = z.object({
   confidence: ConfidenceSchema,
   /** "developing" marks records after mid-2026 where the historical record is still forming. */
   verification: z.enum(['established', 'developing']).default('established'),
+  /** History of material changes to this record, oldest first. */
+  updates: z.array(UpdateSchema).optional(),
 });
 export type TechEvent = z.infer<typeof TechEventSchema>;
 export type TechEventInput = z.input<typeof TechEventSchema>;
@@ -181,12 +197,14 @@ export const LeadingIndicatorSchema = z.object({
   name: z.string().min(1),
   description: z.string().min(1),
   whyItMatters: z.string().min(1),
-  /** Status as of September 2026. */
+  /** Current status, as of the `asOf` date. */
   status: z.string().min(1),
   /** Which way the current status pushes the estimate. */
   direction: z.enum(['earlier', 'later', 'mixed', 'unchanged']),
   asOf: isoDate,
   sources: z.array(SourceSchema),
+  /** History of material changes to the status, oldest first. */
+  updates: z.array(UpdateSchema).optional(),
 });
 export type LeadingIndicator = z.infer<typeof LeadingIndicatorSchema>;
 

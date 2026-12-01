@@ -15,6 +15,7 @@ const ROUTES = [
   ['./horizon/lifespan', 'You in 2076'],
   ['./search', 'Search'],
   ['./sources', 'Sources'],
+  ['./changes', 'Recent changes'],
   ['./methodology', 'Methodology'],
   ['./about', 'About'],
 ] as const;

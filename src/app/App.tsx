@@ -20,6 +20,7 @@ const ConvergencePage = lazy(() => import('@/pages/horizon/ConvergencePage'));
 const LifespanPage = lazy(() => import('@/pages/horizon/LifespanPage'));
 const SearchPage = lazy(() => import('@/pages/SearchPage'));
 const SourcesPage = lazy(() => import('@/pages/SourcesPage'));
+const ChangesPage = lazy(() => import('@/pages/ChangesPage'));
 const MethodologyPage = lazy(() => import('@/pages/MethodologyPage'));
 const AboutPage = lazy(() => import('@/pages/AboutPage'));
 
@@ -46,6 +47,7 @@ export function App() {
                 <Route path="horizon/lifespan" element={<LifespanPage />} />
                 <Route path="search" element={<SearchPage />} />
                 <Route path="sources" element={<SourcesPage />} />
+                <Route path="changes" element={<ChangesPage />} />
                 <Route path="methodology" element={<MethodologyPage />} />
                 <Route path="about" element={<AboutPage />} />
                 <Route path="*" element={<NotFound />} />

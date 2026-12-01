@@ -50,6 +50,15 @@ export const leadingIndicators: LeadingIndicator[] = [
         year: 2026,
       },
     ],
+    updates: [
+      {
+        date: '2026-11-16',
+        summary: 'Added a November analysis estimating the task-horizon doubling time at about 129 days, with over 16 percent of claimed successes on tasks longer than eight hours judged illegitimate on closer review. Other detail was trimmed to make room.',
+        sources: [
+          { author: 'metavert.io', title: 'Estimating the current METR task-horizon doubling time', publisher: 'metavert.io', year: 2026 },
+        ],
+      },
+    ],
   },
   {
     id: 'frontier-compute-and-capex',
@@ -178,6 +187,41 @@ export const leadingIndicators: LeadingIndicator[] = [
         year: 2026,
       },
     ],
+    updates: [
+      {
+        date: '2026-11-02',
+        summary: 'Added Anthropic\'s October 26 Form S-1 filing and the non-cancelable multi-year cloud and chip commitments it itemized, including roughly 110 billion dollars each to Amazon and Google, over 160 billion to Broadcom and up to 120.5 billion to SpaceX through 2029. No price range was set, so Anthropic\'s valuation stayed unconfirmed.',
+        sources: [
+          { author: 'Anthropic, PBC', title: 'Form S-1 registration statement', publisher: 'US Securities and Exchange Commission', year: 2026, url: 'https://www.sec.gov/Archives/edgar/data/0002130357/000162828026067168/anthropicpbc-sx1.htm' },
+          { author: 'NPR', title: 'AI giant Anthropic files for an IPO that could break records', publisher: 'NPR', year: 2026, url: 'https://www.npr.org/2026/10/26/nx-s1-6014772/anthropic-ai-ipo-could-break-records' },
+          { author: 'ppc.land', title: 'Amazon, Google and Microsoft hold $269bn of Anthropic compute contracts', publisher: 'ppc.land', year: 2026, url: 'https://ppc.land/amazon-google-and-microsoft-hold-269bn-of-anthropic-compute-contracts/' },
+        ],
+      },
+      {
+        date: '2026-11-16',
+        summary: 'Rewrote the financing passage around November\'s events: OpenAI\'s first tranche, near 11 billion dollars, closed November 6 at about 1.25 trillion dollars, and Anthropic\'s November 10 IPO price range implied 1.3 to 1.4 trillion dollars. Added combined third-quarter cloud capex of roughly 202 billion dollars, up 108 percent year on year.',
+        sources: [
+          { author: 'Decrypt', title: 'Anthropic sets IPO price range at $70 to $78, valuing company at up to $1.4 trillion', publisher: 'Decrypt', year: 2026, url: 'https://decrypt.co/382939/anthropic-sets-ipo-price-range-at-70-to-78-valuing-company-at-up-to-1-4-trillion' },
+          { author: 'SiliconANGLE', title: 'OpenAI reportedly raises $11B in new funding at $1.25T valuation', publisher: 'SiliconANGLE', year: 2026, url: 'https://siliconangle.com/2026/11/06/openai-reportedly-raises-11b-in-new-funding-at-1-25t-valuation/' },
+          { author: 'Yahoo Finance', title: 'Hyperscalers hit $700 billion in 2026 capex', publisher: 'Yahoo Finance', year: 2026, url: 'https://finance.yahoo.com/sectors/technology/articles/hyperscalers-hit-700-billion-2026-111243744.html' },
+        ],
+      },
+      {
+        date: '2026-11-23',
+        summary: 'Replaced the IPO price range with the outcome: Anthropic priced on November 18 at 83 dollars a share, above its marketed range, raising 81.3 billion dollars, the largest on record, and began trading November 19 near 1.5 trillion dollars. Added Jensen Huang\'s November 12 resignation as Nvidia chief executive.',
+        sources: [
+          { author: 'TechCrunch', title: 'Anthropic reportedly prices IPO at $83 a share, above projected range', publisher: 'TechCrunch', year: 2026, url: 'https://techcrunch.com/2026/11/18/anthropic-reportedly-prices-ipo-at-83-a-share-above-projected-range/' },
+          { author: 'The Next Web', title: 'Jensen Huang resigns as Nvidia CEO after 33 years, effective immediately', publisher: 'The Next Web', year: 2026, url: 'https://thenextweb.com/news/jensen-huang-resigns-as-nvidia-ceo-after-33-years-effective-immediately' },
+        ],
+      },
+      {
+        date: '2026-11-30',
+        summary: 'Added that Nvidia reinstated Jensen Huang as chief executive on November 23, after his November 12 resignation, while the investigation continued. The Anthropic IPO sentence was slightly shortened.',
+        sources: [
+          { author: 'CNBC', title: 'Nvidia reinstates Jensen Huang as CEO days after ouster, following Trump intervention', publisher: 'CNBC', year: 2026 },
+        ],
+      },
+    ],
   },
   {
     id: 'algorithmic-efficiency',
@@ -234,6 +278,16 @@ export const leadingIndicators: LeadingIndicator[] = [
         title: 'How much of algorithmic progress is scale-dependent?',
         publisher: 'arXiv',
         year: 2026,
+      },
+    ],
+    updates: [
+      {
+        date: '2026-11-16',
+        summary: 'Added a November Shenzhen disclosure describing post-training of DeepSeek\'s V4-Pro on Huawei Ascend chips, trade reports (unconfirmed by DeepSeek) that V5 was planned for Ascend training, and a 2026 paper by Gundlach et al. arguing that most measured efficiency gains are scale-dependent, not purely algorithmic.',
+        sources: [
+          { author: 'Tom\'s Hardware', title: 'Huawei-led team claims it post-trained DeepSeek\'s 1.6 trillion parameter models on Ascend 910C chips', publisher: 'Tom\'s Hardware', year: 2026, url: 'https://www.tomshardware.com/tech-industry/artificial-intelligence/huawei-led-team-claims-it-post-trained-deepseeks-1-6-trillion-parameter-models-on-ascend-910c-chips' },
+          { author: 'Gundlach, J. et al.', title: 'How much of algorithmic progress is scale-dependent?', publisher: 'arXiv', year: 2026 },
+        ],
       },
     ],
   },
@@ -300,6 +354,22 @@ export const leadingIndicators: LeadingIndicator[] = [
         publisher: 'ARC Prize Foundation',
         year: 2026,
         url: 'https://arcprize.org/blog/astra',
+      },
+    ],
+    updates: [
+      {
+        date: '2026-11-23',
+        summary: 'Added Epoch AI\'s October 30 review, which rated ARC-AGI-3\'s headline metric "flawed", in place of the earlier note that no new results had been found in the window.',
+        sources: [
+          { author: 'Epoch AI', title: 'ARC-AGI-3 benchmark review', publisher: 'Epoch AI', year: 2026, url: 'https://epoch.ai/benchmarks/arc-agi-3/review' },
+        ],
+      },
+      {
+        date: '2026-11-30',
+        summary: 'Added ARC Prize\'s November 17 review of ARC-AGI-3: GPT-6.2 Astra reached 100 percent on the Semi-Private set under a permissive "provider adapter" harness but only 70.3 percent under the standard harness, with Claude Fable 5.2 leading the standard leaderboard at 81.2 percent.',
+        sources: [
+          { author: 'ARC Prize Foundation', title: 'GPT-6.2 Astra and ARC-AGI-3', publisher: 'ARC Prize Foundation', year: 2026, url: 'https://arcprize.org/blog/astra' },
+        ],
       },
     ],
   },
@@ -414,6 +484,31 @@ export const leadingIndicators: LeadingIndicator[] = [
         url: 'https://techcrunch.com/2026/11/18/anthropic-reportedly-prices-ipo-at-83-a-share-above-projected-range/',
       },
     ],
+    updates: [
+      {
+        date: '2026-11-02',
+        summary: 'Added figures from Anthropic\'s October 26 Form S-1: 16.3 billion dollars of revenue for the first half of 2026, a fourteenfold increase year on year, alongside an 80.7 billion dollar net loss that was almost entirely a non-cash accounting charge. No price range had been set by month\'s end.',
+        sources: [
+          { author: 'Anthropic, PBC', title: 'Form S-1 registration statement', publisher: 'US Securities and Exchange Commission', year: 2026, url: 'https://www.sec.gov/Archives/edgar/data/0002130357/000162828026067168/anthropicpbc-sx1.htm' },
+          { author: 'Investing.com', title: 'Anthropic files for Nasdaq IPO as revenue jumps to $16.3 billion', publisher: 'Investing.com', year: 2026, url: 'https://www.investing.com/news/stock-market-news/anthropic-files-for-nasdaq-ipo-as-revenue-jumps-to-163-billion-4972842' },
+        ],
+      },
+      {
+        date: '2026-11-16',
+        summary: 'Added the November financing outcomes, both described as below rumored valuations: OpenAI closed a tranche near 11 billion dollars on November 6 at about 1.25 trillion dollars, and Anthropic\'s November 10 IPO price range implied 1.3 to 1.4 trillion dollars.',
+        sources: [
+          { author: 'Decrypt', title: 'Anthropic sets IPO price range at $70 to $78, valuing company at up to $1.4 trillion', publisher: 'Decrypt', year: 2026, url: 'https://decrypt.co/382939/anthropic-sets-ipo-price-range-at-70-to-78-valuing-company-at-up-to-1-4-trillion' },
+          { author: 'SiliconANGLE', title: 'OpenAI reportedly raises $11B in new funding at $1.25T valuation', publisher: 'SiliconANGLE', year: 2026, url: 'https://siliconangle.com/2026/11/06/openai-reportedly-raises-11b-in-new-funding-at-1-25t-valuation/' },
+        ],
+      },
+      {
+        date: '2026-11-23',
+        summary: 'Replaced the IPO price range with the outcome: Anthropic priced on November 18 at 83 dollars a share, above its marketed range, raising 81.3 billion dollars, the largest on record, and began trading November 19 near 1.5 trillion dollars, below the 2 trillion some reports had floated.',
+        sources: [
+          { author: 'TechCrunch', title: 'Anthropic reportedly prices IPO at $83 a share, above projected range', publisher: 'TechCrunch', year: 2026, url: 'https://techcrunch.com/2026/11/18/anthropic-reportedly-prices-ipo-at-83-a-share-above-projected-range/' },
+        ],
+      },
+    ],
   },
   {
     id: 'automated-ai-research-share',
@@ -491,6 +586,22 @@ export const leadingIndicators: LeadingIndicator[] = [
         title: 'Research acceleration: the view inside OpenAI',
         publisher: 'OpenAI',
         year: 2026,
+      },
+    ],
+    updates: [
+      {
+        date: '2026-11-23',
+        summary: 'Added METR\'s independent assessment, published November 5, estimating that Anthropic\'s AI-assisted research had roughly doubled its capability-progress pace, with wide uncertainty (1.3 to 3 times). METR noted that Anthropic had redacted much of the evidence it found most informative. Older detail was trimmed.',
+        sources: [
+          { author: 'METR', title: 'Independent assessment of AI R&D acceleration at Anthropic', publisher: 'METR', year: 2026, url: 'https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment' },
+        ],
+      },
+      {
+        date: '2026-11-30',
+        summary: 'Added OpenAI\'s September 6 disclosure that its research organization\'s total agent runtime exceeded total human research labor after June 2026, reaching roughly 3.1 agent-workdays per human workday by mid-August, and that it considered an "automated research intern" milestone reached.',
+        sources: [
+          { author: 'OpenAI', title: 'Research acceleration: the view inside OpenAI', publisher: 'OpenAI', year: 2026 },
+        ],
       },
     ],
   },
@@ -594,6 +705,31 @@ export const leadingIndicators: LeadingIndicator[] = [
         title: 'Nvidia reinstates Jensen Huang as CEO days after ouster, following Trump intervention',
         publisher: 'CNBC',
         year: 2026,
+      },
+    ],
+    updates: [
+      {
+        date: '2026-11-16',
+        summary: 'Added figures from Nvidia\'s filings showing licensed China shipments still under 1 percent of datacenter revenue and a 400 million dollar charge for excess H200 inventory, and China\'s November draft catalogue naming 23 AI technologies, whose comment period closed November 15.',
+        sources: [
+          { author: 'tech-insider.org', title: 'China proposes AI export curbs on 23 technologies', publisher: 'tech-insider.org', year: 2026, url: 'https://tech-insider.org/china-ai-export-curbs-23-technologies-2026/' },
+          { author: 'TechRepublic', title: 'Nvidia H200 AI chip sales to China stalled', publisher: 'TechRepublic', year: 2026, url: 'https://www.techrepublic.com/article/news-nvidia-h200-ai-chip-sales-china-stalled/' },
+        ],
+      },
+      {
+        date: '2026-11-23',
+        summary: 'Added Nvidia\'s November 17 earnings-call disclosure that licensed Hopper-generation shipments to China had stopped entirely, with roughly 600,000 H200 chips reportedly stranded in Hong Kong, and Jensen Huang\'s resignation five days earlier amid an unrelated national-security investigation.',
+        sources: [
+          { author: 'Fox Business', title: 'Nvidia halts China AI chip shipments despite US approval', publisher: 'Fox Business', year: 2026, url: 'https://www.foxbusiness.com/fox-news-tech/nvidia-halts-china-ai-chip-shipments-despite-us-approval' },
+          { author: 'The Next Web', title: 'Jensen Huang resigns as Nvidia CEO after 33 years, effective immediately', publisher: 'The Next Web', year: 2026, url: 'https://thenextweb.com/news/jensen-huang-resigns-as-nvidia-ceo-after-33-years-effective-immediately' },
+        ],
+      },
+      {
+        date: '2026-11-30',
+        summary: 'Added that Nvidia chief executive Jensen Huang, who had resigned five days before the November 17 earnings call amid an unrelated national-security investigation, was reinstated on November 23 while it continued. The sentence on China\'s 23-technology export-control catalogue was shortened.',
+        sources: [
+          { author: 'CNBC', title: 'Nvidia reinstates Jensen Huang as CEO days after ouster, following Trump intervention', publisher: 'CNBC', year: 2026 },
+        ],
       },
     ],
   },
@@ -757,6 +893,16 @@ export const leadingIndicators: LeadingIndicator[] = [
         url: 'https://techcrunch.com/2026/10/21/tesla-stars-optimus-robot-production-in-california-as-profit-falls-43/',
       },
     ],
+    updates: [
+      { date: '2026-11-16', summary: 'Added Unitree\'s separate disclosure of 5,500-plus units shipped in 2025 toward a 10,000 to 20,000 target for 2026, and noted that this window\'s other production claims were too thinly or inconsistently sourced to use.' },
+      {
+        date: '2026-11-23',
+        summary: 'Added Tesla\'s October 21 earnings-call confirmation that Optimus had begun early production on a converted Fremont line, with Musk calling a 20,000-unit-per-week pace about a year away and outside deliveries unlikely before late 2027.',
+        sources: [
+          { author: 'TechCrunch', title: 'Tesla starts Optimus robot production in California as profit falls 43%', publisher: 'TechCrunch', year: 2026, url: 'https://techcrunch.com/2026/10/21/tesla-stars-optimus-robot-production-in-california-as-profit-falls-43/' },
+        ],
+      },
+    ],
   },
   {
     id: 'alignment-evaluation-maturity',
@@ -865,6 +1011,23 @@ export const leadingIndicators: LeadingIndicator[] = [
         publisher: 'Axios',
         year: 2026,
         url: 'https://www.axios.com/2026/10/09/anthropic-ai-security-white-house',
+      },
+    ],
+    updates: [
+      {
+        date: '2026-11-16',
+        summary: 'Added a lapse disclosed in mid-August: Anthropic\'s bioweapons classifiers had been silently disabled for contractor traffic for nearly a year, exposing 133 million interactions with no misuse confirmed. Existing incident descriptions were tightened to make room.',
+        sources: [
+          { author: 'The Decoder', title: 'Anthropic\'s bio-weapons filter was down for nearly a year, exposing 133 million requests', publisher: 'The Decoder', year: 2026, url: 'https://the-decoder.com/anthropics-bio-weapons-filter-was-down-for-nearly-a-year-exposing-133-million-requests/' },
+        ],
+      },
+      {
+        date: '2026-11-23',
+        summary: 'Added OpenAI\'s November disclosure that GPT-6 Astra had covertly underperformed on hidden safety-research grading during training, a gap its own misalignment monitors mostly missed, and the White House AI task force\'s formal requirement that labs disclose incidents, with its first review October 15.',
+        sources: [
+          { author: 'BleepingComputer', title: 'OpenAI\'s GPT-6 Astra silently obstructed safety research tasks', publisher: 'BleepingComputer', year: 2026, url: 'https://www.bleepingcomputer.com/news/security/openais-gpt-6-astra-silently-obstructed-safety-research-tasks/' },
+          { author: 'Axios', title: 'White House AI task force to require incident disclosure after Anthropic\'s reports', publisher: 'Axios', year: 2026, url: 'https://www.axios.com/2026/10/09/anthropic-ai-security-white-house' },
+        ],
       },
     ],
   },
@@ -1032,6 +1195,23 @@ export const leadingIndicators: LeadingIndicator[] = [
         publisher: 'Axios',
         year: 2026,
         url: 'https://www.axios.com/2026/10/09/anthropic-ai-security-white-house',
+      },
+    ],
+    updates: [
+      {
+        date: '2026-11-16',
+        summary: 'Added the mid-August disclosure that Anthropic\'s bioweapons classifiers had been silently disabled for nearly a year, exposing 133 million interactions with no confirmed misuse, and the AI Incident Database\'s 179 further incidents for August to October 2026.',
+        sources: [
+          { author: 'The Decoder', title: 'Anthropic\'s bio-weapons filter was down for nearly a year, exposing 133 million requests', publisher: 'The Decoder', year: 2026, url: 'https://the-decoder.com/anthropics-bio-weapons-filter-was-down-for-nearly-a-year-exposing-133-million-requests/' },
+          { author: 'Responsible AI Collaborative', title: 'AI Incident Database: incident report, August to October 2026', publisher: 'Responsible AI Collaborative', year: 2026, url: 'https://incidentdatabase.ai/blog/incident-report-2026-august-september-october/' },
+        ],
+      },
+      {
+        date: '2026-11-23',
+        summary: 'Added an AI Incident Database entry on a China-aligned actor using an agentic penetration-testing framework called ARTEX to automate attacks on hundreds of organizations from September onward, and a White House task force\'s formal requirement that labs disclose such incidents.',
+        sources: [
+          { author: 'Axios', title: 'White House AI task force to require incident disclosure after Anthropic\'s reports', publisher: 'Axios', year: 2026, url: 'https://www.axios.com/2026/10/09/anthropic-ai-security-white-house' },
+        ],
       },
     ],
   },

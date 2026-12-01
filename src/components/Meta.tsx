@@ -22,7 +22,7 @@ export function MetaRow({
         </span>
       )}
       {verification === 'developing' && (
-        <span className="text-amber" title="Record still forming as of September 2026">
+        <span className="text-amber" title="The historical record for this entry is still forming">
           VERIFICATION: DEVELOPING
         </span>
       )}

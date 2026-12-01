@@ -18,7 +18,22 @@ export function Shell() {
   const location = useLocation();
 
   useEffect(() => {
-    if (!location.hash) window.scrollTo({ top: 0 });
+    if (!location.hash) {
+      window.scrollTo({ top: 0 });
+      return;
+    }
+    // The target may sit in a record that is still loading: look for it for a few seconds.
+    const id = decodeURIComponent(location.hash.slice(1));
+    let tries = 0;
+    const timer = window.setInterval(() => {
+      const el = document.getElementById(id);
+      if (el) {
+        if (el instanceof HTMLDetailsElement) el.open = true;
+        el.scrollIntoView();
+      }
+      if (el || ++tries > 30) window.clearInterval(timer);
+    }, 100);
+    return () => window.clearInterval(timer);
   }, [location.pathname, location.hash]);
 
   return (

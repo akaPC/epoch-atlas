@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { EpochSchema, TechEventSchema, FORBIDDEN_PATTERNS, wordCount, type TechEventInput, type Epoch } from '../src/data/schema';
+import { EpochSchema, TechEventSchema, FORBIDDEN_PATTERNS, updateProblems, wordCount, type TechEventInput, type Epoch } from '../src/data/schema';
 
 const file = process.argv[2];
 if (!file) {
@@ -37,6 +37,7 @@ for (const ev of mod.events) {
   const wc = wordCount(ev.explanation ?? '');
   if (wc < 300 || wc > 600) problems.push(`${ev.id}: explanation is ${wc} words (need 300 to 600)`);
   if ((ev.sources ?? []).length < 2) problems.push(`${ev.id}: needs at least 2 sources`);
+  for (const p of updateProblems(ev.updates, ev.lastReviewed)) problems.push(`${ev.id}: ${p}`);
   if (ev.date && (ev.date.year < mod.epoch.startYear || ev.date.year > mod.epoch.endYear)) problems.push(`${ev.id}: year ${ev.date.year} outside epoch range ${mod.epoch.startYear}..${mod.epoch.endYear}`);
   for (const p of ev.prerequisites ?? []) if (!registry.has(p) && !ids.has(p)) problems.push(`${ev.id}: prerequisite "${p}" not in registry or this file`);
   for (const c of ev.consequences ?? []) if (!registry.has(c) && !ids.has(c)) problems.push(`${ev.id}: consequence "${c}" not in registry or this file`);

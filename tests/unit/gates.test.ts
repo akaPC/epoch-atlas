@@ -29,8 +29,11 @@ import {
   WINDOWS,
   wordCount,
   sourceKey,
+  updateProblems,
   type Source,
 } from '@/data/schema';
+import { deriveChanges, deriveMeta, deriveStats } from '@/data/derive';
+import { renderAtomFeed } from '@/data/feed';
 
 const MIN_EVENTS: Record<string, number> = {
   paleolithic: 12,
@@ -227,6 +230,42 @@ function walk(dir: string, out: string[] = []): string[] {
   }
   return out;
 }
+
+describe('update history', () => {
+  const full = { epochs, events, forecastModels, takeoffScenarios, leadingIndicators, definitions, horizonFields, convergences };
+
+  it('every update history is ordered, dated no later than the review date, and 10 to 80 words per entry', () => {
+    const problems: string[] = [];
+    for (const e of events) for (const p of updateProblems(e.updates, e.lastReviewed)) problems.push(`event ${e.id}: ${p}`);
+    for (const i of leadingIndicators) for (const p of updateProblems(i.updates, i.asOf)) problems.push(`indicator ${i.id}: ${p}`);
+    expect(problems, problems.slice(0, 20).join('\n')).toEqual([]);
+  });
+  it('sources named in an update are also listed on the record', () => {
+    const missing: string[] = [];
+    const check = (id: string, sources: Source[], updates?: { date: string; sources?: Source[] }[]) => {
+      const keys = new Set(sources.map(sourceKey));
+      for (const u of updates ?? []) for (const s of u.sources ?? []) if (!keys.has(sourceKey(s))) missing.push(`${id} ${u.date}: ${s.title}`);
+    };
+    for (const e of events) check(e.id, e.sources, e.updates);
+    for (const i of leadingIndicators) check(i.id, i.sources, i.updates);
+    expect(missing, missing.slice(0, 20).join('\n')).toEqual([]);
+  });
+  it('the last four weekly refreshes are in the change log', () => {
+    const dates = new Set(deriveChanges(full).map((c) => c.date));
+    for (const d of ['2026-11-02', '2026-11-16', '2026-11-23', '2026-11-30']) expect(dates.has(d), d).toBe(true);
+  });
+  it('the change log, the metadata index and the feed agree', () => {
+    const changes = deriveChanges(full);
+    const meta = deriveMeta(full, '2026-12-01');
+    const stats = deriveStats(full);
+    expect(stats.latestRefresh?.date).toBe(changes[0]?.date);
+    for (const e of meta.events.filter((m) => m.updated)) expect(changes.some((c) => c.kind === 'event' && c.id === e.id && c.date === e.updated), e.id).toBe(true);
+    const feed = renderAtomFeed(changes);
+    expect(feed.startsWith('<?xml')).toBe(true);
+    expect((feed.match(/<entry>/g) ?? []).length).toBe(Math.min(60, changes.length));
+    expect(feed).not.toMatch(/&(?!amp;|lt;|gt;|quot;)/);
+  });
+});
 
 describe('integrity', () => {
   it('no forbidden strings in src/data or src/content', () => {

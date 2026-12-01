@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import type { EventMeta as TechEvent } from '@/data/meta-types';
 import { DomainChip } from './DomainChip';
+import { UpdatedMark } from './UpdatedMark';
+import { meta } from '@/data/meta';
 
 export function EventCard({ event, showEpoch = false }: { event: TechEvent; showEpoch?: boolean }) {
   return (
@@ -23,6 +25,7 @@ export function EventCard({ event, showEpoch = false }: { event: TechEvent; show
         {event.domains.map((d) => (
           <DomainChip key={d} domain={d} link={false} />
         ))}
+        <UpdatedMark date={event.updated} since={meta.recentSince} />
       </div>
     </Link>
   );
