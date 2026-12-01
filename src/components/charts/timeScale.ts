@@ -1,5 +1,5 @@
 import { scaleLog, scaleLinear } from 'd3';
-import { ATLAS_PRESENT_YEAR } from '@/data/schema';
+import { ATLAS_PRESENT_YEAR } from '@/data/constants';
 import { yearsBeforePresent } from '@/lib/format';
 
 /** Year where the timeline switches from logarithmic (deep past) to linear (recent). */

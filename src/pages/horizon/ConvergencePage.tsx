@@ -5,19 +5,20 @@ import { SourceList } from '@/components/SourceList';
 import { MetaRow, Prose } from '@/components/Meta';
 import { useFocusLabel } from '@/app/state/FocusContext';
 import { useScenario } from '@/app/state/ScenarioContext';
-import { convergences, horizonFields } from '@/data';
-import { SCENARIOS, SCENARIO_LABELS } from '@/data/schema';
+import { readConvergences } from '@/data/load';
+import { fieldMetaById } from '@/data/meta';
+import { SCENARIOS, SCENARIO_LABELS } from '@/data/constants';
 import { eventById } from '@/lib/record';
 import { pad2 } from '@/lib/format';
 
-const fieldName = (id: string) => horizonFields.find((f) => f.id === id)?.name ?? id;
+const fieldName = (id: string) => fieldMetaById.get(id)?.name ?? id;
 const DECADES = [2030, 2040, 2050, 2060, 2070, 2080, 2090, 2100, 2110, 2120];
 
 export default function ConvergencePage() {
   const { scenario, setScenario } = useScenario();
   const meta = SCENARIO_LABELS[scenario];
   useFocusLabel(`03 // CONVERGENCE // ${meta.branch.toUpperCase()}`, 'Convergence');
-  const sorted = [...convergences].sort((a, b) => a.decade[scenario] - b.decade[scenario]);
+  const sorted = [...readConvergences()].sort((a, b) => a.decade[scenario] - b.decade[scenario]);
 
   return (
     <>
@@ -116,13 +117,13 @@ export default function ConvergencePage() {
                 </div>
                 <div>
                   <div className="index-label mb-1">DEPENDS ON</div>
-                  <ul className="space-y-1 text-sm">
+                  <ul className="text-sm">
                     {c.dependencies.map((d) => {
                       const ev = eventById.get(d);
                       return (
                         <li key={d}>
                           {ev ? (
-                            <Link to={`/record/events/${ev.id}`} className="text-primary hover:text-cyan">
+                            <Link to={`/record/events/${ev.id}`} className="inline-block py-1 text-primary hover:text-cyan">
                               {ev.title} <span className="font-mono text-[0.6rem] text-cyan">{ev.date.display}</span>
                             </Link>
                           ) : (

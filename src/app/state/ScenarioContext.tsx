@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
-import { SCENARIOS, type Scenario } from '@/data/schema';
+import { SCENARIOS, type Scenario } from '@/data/constants';
 
 interface ScenarioState {
   scenario: Scenario;

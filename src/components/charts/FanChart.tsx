@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 import { scaleLinear, line as d3line, area as d3area, curveMonotoneX } from 'd3';
-import type { CapabilityPoint, Scenario } from '@/data/schema';
-import { SCENARIOS, SCENARIO_LABELS } from '@/data/schema';
+import type { Scenario } from '@/data/constants';
+import type { CapabilityPoint } from '@/data/schema';
+import { SCENARIOS, SCENARIO_LABELS } from '@/data/constants';
 import { useSize } from '@/lib/useSize';
 
 const HEIGHT = 300;

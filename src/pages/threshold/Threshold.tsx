@@ -10,23 +10,29 @@ import { ModelRanges } from '@/components/charts/ModelRanges';
 import { WeightPanel } from './WeightPanel';
 import { useFocusLabel } from '@/app/state/FocusContext';
 import { useScenario } from '@/app/state/ScenarioContext';
-import { forecastModels, takeoffScenarios, leadingIndicators, definitions } from '@/data';
-import { SCENARIO_LABELS, type Scenario } from '@/data/schema';
+import { readForecasts } from '@/data/load';
+import { SCENARIO_LABELS, type Scenario } from '@/data/constants';
 import { defaultWeights, mixturePercentiles } from '@/lib/ensemble';
 import { formatArrivalYear, pad2 } from '@/lib/format';
 
-const models = [...forecastModels].sort((a, b) => a.index - b.index);
 const scenarioOrder: Scenario[] = ['slow', 'moderate', 'fast'];
 const dirClass = { earlier: 'text-red', later: 'text-cyan', mixed: 'text-amber', unchanged: 'text-secondary' } as const;
 
 export default function Threshold() {
   useFocusLabel('02 // THE THRESHOLD', 'The Threshold');
+  // Suspends until the forecasts chunk has loaded; the view below receives it as props.
+  return <ThresholdView {...readForecasts()} />;
+}
+
+type Forecasts = ReturnType<typeof readForecasts>;
+
+function ThresholdView({ forecastModels: models, takeoffScenarios, leadingIndicators, definitions }: Forecasts) {
   const [weights, setWeights] = useState<Record<string, number>>(() => defaultWeights(models));
   const { scenario, setScenario } = useScenario();
-  const agi = useMemo(() => mixturePercentiles(models, weights, 'agi'), [weights]);
-  const asi = useMemo(() => mixturePercentiles(models, weights, 'asi'), [weights]);
+  const agi = useMemo(() => mixturePercentiles(models, weights, 'agi'), [models, weights]);
+  const asi = useMemo(() => mixturePercentiles(models, weights, 'asi'), [models, weights]);
   const onChange = useCallback((id: string, v: number) => setWeights((w) => ({ ...w, [id]: v })), []);
-  const onReset = useCallback(() => setWeights(defaultWeights(models)), []);
+  const onReset = useCallback(() => setWeights(defaultWeights(models)), [models]);
   const sorted = [...takeoffScenarios].sort((a, b) => scenarioOrder.indexOf(a.id) - scenarioOrder.indexOf(b.id));
 
   return (

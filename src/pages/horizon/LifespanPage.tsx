@@ -5,8 +5,9 @@ import { HorizonNav } from '@/components/HorizonNav';
 import { Stat } from '@/components/Stat';
 import { useFocusLabel } from '@/app/state/FocusContext';
 import { useScenario } from '@/app/state/ScenarioContext';
-import { horizonFields, convergences } from '@/data';
-import { SCENARIOS, SCENARIO_LABELS, WINDOWS, WINDOW_BOUNDS, type Scenario } from '@/data/schema';
+import { meta as atlas } from '@/data/meta';
+import { fieldsSorted } from '@/lib/record';
+import { SCENARIOS, SCENARIO_LABELS, WINDOWS, WINDOW_BOUNDS, type Scenario } from '@/data/constants';
 
 /**
  * Longevity branches: expected age at death for someone alive in 2026, by takeoff scenario.
@@ -49,7 +50,7 @@ export default function LifespanPage() {
       WINDOWS.map((w) => {
         const [start, end] = WINDOW_BOUNDS[w];
         const status = deathYear >= end ? 'full' : deathYear >= start ? 'partial' : 'beyond';
-        const items = horizonFields
+        const items = fieldsSorted
           .map((f) => ({ field: f, p: f.projections.find((x) => x.window === w && x.branch === scenario) }))
           .filter((x) => x.p);
         return { w, start, end, status, items };
@@ -57,7 +58,7 @@ export default function LifespanPage() {
     [deathYear, scenario],
   );
 
-  const conv = [...convergences].sort((a, b) => a.decade[scenario] - b.decade[scenario]);
+  const conv = [...atlas.convergences].sort((a, b) => a.decade[scenario] - b.decade[scenario]);
 
   return (
     <>

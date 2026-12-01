@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { SectionHeader } from '@/components/SectionHeader';
 import { HorizonNav } from '@/components/HorizonNav';
@@ -7,27 +7,28 @@ import { Bullets, MetaRow, Prose } from '@/components/Meta';
 import { FanChart } from '@/components/charts/FanChart';
 import { useFocusLabel } from '@/app/state/FocusContext';
 import { useScenario } from '@/app/state/ScenarioContext';
-import { horizonFields } from '@/data';
-import { SCENARIO_LABELS, WINDOWS, type Window } from '@/data/schema';
-import { eventById } from '@/lib/record';
+import { readField } from '@/data/load';
+import { fieldMetaById } from '@/data/meta';
+import { SCENARIO_LABELS, WINDOWS, type Window } from '@/data/constants';
+import { eventById, fieldsSorted as fields } from '@/lib/record';
 import { pad2 } from '@/lib/format';
 import NotFound from '@/pages/NotFound';
 
-const fields = [...horizonFields].sort((a, b) => a.index - b.index);
 const confClass = { high: 'text-cyan', medium: 'text-amber', low: 'text-red' } as const;
 
 export default function FieldPage() {
   const { fieldId = '' } = useParams();
   const [params, setParams] = useSearchParams();
-  const field = fields.find((f) => f.id === fieldId);
+  const listed = fieldMetaById.get(fieldId);
   const { scenario, setScenario } = useScenario();
   const meta = SCENARIO_LABELS[scenario];
   const urlWindow = (WINDOWS as readonly string[]).includes(params.get('window') ?? '') ? (params.get('window') as Window) : null;
   const [picked, setPicked] = useState<Window | null>(null);
   const window: Window = picked ?? urlWindow ?? '2030-2040';
-  useFocusLabel(field ? `03 // ${field.code} // ${window} // ${meta.branch.toUpperCase()}` : '03 // FIELD', field?.name);
-  const projection = useMemo(() => field?.projections.find((p) => p.window === window && p.branch === scenario), [field, window, scenario]);
-  if (!field) return <NotFound />;
+  useFocusLabel(listed ? `03 // ${listed.code} // ${window} // ${meta.branch.toUpperCase()}` : '03 // FIELD', listed?.name);
+  if (!listed) return <NotFound />;
+  const field = readField(listed.id);
+  const projection = field.projections.find((p) => p.window === window && p.branch === scenario);
   const prev = fields.find((f) => f.index === field.index - 1);
   const next = fields.find((f) => f.index === field.index + 1);
 
@@ -135,14 +136,14 @@ export default function FieldPage() {
                 </div>
                 <div>
                   <div className="index-label index-label--red mb-1">DEPENDENCY CHAIN INTO THE RECORD</div>
-                  <ol className="space-y-1">
+                  <ol>
                     {projection.dependencies.map((d, i) => {
                       const ev = eventById.get(d);
                       return (
-                        <li key={d} className="flex gap-2 text-sm">
+                        <li key={d} className="flex items-baseline gap-2 text-sm">
                           <span className="font-mono text-[0.62rem] text-secondary">{pad2(i + 1)}</span>
                           {ev ? (
-                            <Link to={`/record/events/${ev.id}`} className="text-primary hover:text-cyan">
+                            <Link to={`/record/events/${ev.id}`} className="py-1 text-primary hover:text-cyan">
                               {ev.title} <span className="font-mono text-[0.6rem] text-cyan">{ev.date.display}</span>
                             </Link>
                           ) : (

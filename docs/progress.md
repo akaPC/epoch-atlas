@@ -26,7 +26,9 @@ A new session should read this file first, then `docs/ARCHITECTURE.md` and `docs
 
 ## Status
 
-- [ ] M1 Load performance (branch `m1-load-performance`)
+- [x] M1 Load performance. Entry JavaScript 863 kB to 61 kB gzipped; precache 6 MB to 0.9 MB;
+      Lighthouse 100 on the home page and on an event page (which scored 81/96/90 before the
+      font, touch target and link text fixes). 34 e2e tests, including offline reading.
 - [ ] M2 Change history
 - [ ] M3 Real pages (prerender)
 - [ ] M4 Source quality

@@ -6,7 +6,7 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 
 export default tseslint.config(
-  { ignores: ['dist', 'dev-dist', 'node_modules', 'playwright-report', 'test-results', '.lighthouseci', 'docs'] },
+  { ignores: ['dist', 'dev-dist', 'node_modules', 'playwright-report', 'test-results', '.lighthouseci', 'docs', 'src/data/generated'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
@@ -27,6 +27,24 @@ export default tseslint.config(
       'react-refresh/only-export-components': 'off',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
       '@typescript-eslint/consistent-type-imports': 'error',
+    },
+  },
+  {
+    // The client must not pull the full dataset or the validation library into its bundle.
+    // Lists and links read src/data/meta.ts; full records load through src/data/load.ts.
+    files: ['src/app/**', 'src/components/**', 'src/lib/**', 'src/pages/**', 'src/main.tsx'],
+    rules: {
+      '@typescript-eslint/no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            { name: '@/data', message: 'Use @/data/meta and @/data/load in client code.' },
+            { name: '@/data/index', message: 'Use @/data/meta and @/data/load in client code.' },
+            { name: '@/data/derive', message: 'Build-time only.' },
+            { name: '@/data/schema', message: 'Import runtime values from @/data/constants; the schema is types only here.', allowTypeImports: true },
+          ],
+        },
+      ],
     },
   },
   {

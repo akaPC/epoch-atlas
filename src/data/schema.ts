@@ -13,42 +13,11 @@
  * - No string anywhere may contain an em dash character. Use periods, commas, colons or parentheses.
  */
 import { z } from 'zod';
+import { DOMAINS, HORIZON_FIELD_IDS, PRECISIONS, SCENARIOS, WINDOWS } from './constants';
 
-export const ATLAS_PRESENT_YEAR = 2026;
-export const ATLAS_PRESENT_LABEL = 'September 2026';
+export * from './constants';
 
-/* ------------------------------------------------------------------ */
-/* Domains                                                             */
-/* ------------------------------------------------------------------ */
 
-export const DOMAINS = [
-  'energy',
-  'materials',
-  'information',
-  'computation',
-  'biology-medicine',
-  'transportation',
-  'agriculture',
-  'weapons-security',
-  'communication',
-  'space',
-  'manufacturing',
-] as const;
-export type Domain = (typeof DOMAINS)[number];
-
-export const DOMAIN_LABELS: Record<Domain, string> = {
-  energy: 'Energy',
-  materials: 'Materials',
-  information: 'Information',
-  computation: 'Computation',
-  'biology-medicine': 'Biology and Medicine',
-  transportation: 'Transportation',
-  agriculture: 'Agriculture',
-  'weapons-security': 'Weapons and Security',
-  communication: 'Communication',
-  space: 'Space',
-  manufacturing: 'Manufacturing',
-};
 
 /* ------------------------------------------------------------------ */
 /* Shared primitives                                                   */
@@ -69,9 +38,7 @@ export type Source = z.infer<typeof SourceSchema>;
 export const ConfidenceSchema = z.enum(['high', 'medium', 'low']);
 export type Confidence = z.infer<typeof ConfidenceSchema>;
 
-export const PRECISIONS = ['exact', 'year', 'decade', 'century', 'millennium', 'estimated'] as const;
 export const PrecisionSchema = z.enum(PRECISIONS);
-export type Precision = z.infer<typeof PrecisionSchema>;
 
 /* ------------------------------------------------------------------ */
 /* The Record: epochs and events                                       */
@@ -151,8 +118,6 @@ export type Epoch = z.infer<typeof EpochSchema>;
 /* The Threshold: forecasts                                            */
 /* ------------------------------------------------------------------ */
 
-/** Arrival year percentiles. Values above NEVER_YEAR are rendered as "beyond 2200 or never". */
-export const NEVER_YEAR = 2200;
 export const PercentilesSchema = z.object({
   p5: z.number(),
   p25: z.number(),
@@ -192,15 +157,8 @@ export const ForecastModelSchema = z.object({
 });
 export type ForecastModel = z.infer<typeof ForecastModelSchema>;
 
-export const SCENARIOS = ['slow', 'moderate', 'fast'] as const;
 export const ScenarioSchema = z.enum(SCENARIOS);
-export type Scenario = z.infer<typeof ScenarioSchema>;
 
-export const SCENARIO_LABELS: Record<Scenario, { name: string; branch: string; accent: 'cyan' | 'amber' | 'red' }> = {
-  slow: { name: 'Slow takeoff', branch: 'Baseline', accent: 'cyan' },
-  moderate: { name: 'Moderate takeoff', branch: 'Accelerated', accent: 'amber' },
-  fast: { name: 'Fast takeoff', branch: 'Discontinuous', accent: 'red' },
-};
 
 export const TakeoffScenarioSchema = z.object({
   id: ScenarioSchema,
@@ -250,35 +208,9 @@ export type Definition = z.infer<typeof DefinitionSchema>;
 /* The Horizon: projections                                            */
 /* ------------------------------------------------------------------ */
 
-export const HORIZON_FIELD_IDS = [
-  'compute-ai',
-  'energy',
-  'biotech-longevity',
-  'medicine-neurotech',
-  'materials-nano',
-  'space-launch',
-  'robotics-manufacturing',
-  'transportation',
-  'agriculture-food',
-  'communication-networks',
-  'climate-engineering',
-  'quantum',
-  'weapons-security',
-  'governance-economy',
-] as const;
-export type HorizonFieldId = (typeof HORIZON_FIELD_IDS)[number];
 
-export const WINDOWS = ['2026-2030', '2030-2040', '2040-2060', '2060-2090', '2090-2126'] as const;
 export const WindowSchema = z.enum(WINDOWS);
-export type Window = z.infer<typeof WindowSchema>;
 
-export const WINDOW_BOUNDS: Record<Window, [number, number]> = {
-  '2026-2030': [2026, 2030],
-  '2030-2040': [2030, 2040],
-  '2040-2060': [2040, 2060],
-  '2060-2090': [2060, 2090],
-  '2090-2126': [2090, 2126],
-};
 
 export const ProjectionSchema = z.object({
   fieldId: z.enum(HORIZON_FIELD_IDS),
@@ -345,27 +277,3 @@ export const ConvergenceSchema = z.object({
   lastReviewed: isoDate,
 });
 export type Convergence = z.infer<typeof ConvergenceSchema>;
-
-/* ------------------------------------------------------------------ */
-/* Forbidden strings                                                   */
-/* ------------------------------------------------------------------ */
-
-export const FORBIDDEN_PATTERNS: { label: string; pattern: RegExp }[] = [
-  { label: 'TODO', pattern: /\bTODO\b/ },
-  { label: 'lorem', pattern: /lorem/i },
-  { label: 'placeholder', pattern: /placeholder/i },
-  { label: 'coming soon', pattern: /coming soon/i },
-  { label: 'TBD', pattern: /\bTBD\b/ },
-  { label: 'em dash', pattern: /—/ },
-];
-
-/** Count words the way the quality gates do. */
-export function wordCount(text: string): number {
-  return text.trim().split(/\s+/).filter(Boolean).length;
-}
-
-/** Normalized key used to deduplicate sources across the atlas. */
-export function sourceKey(s: Source): string {
-  const norm = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-  return `${norm(s.author)}|${norm(s.title)}|${s.year}`;
-}

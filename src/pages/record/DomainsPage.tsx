@@ -3,7 +3,7 @@ import { SectionHeader } from '@/components/SectionHeader';
 import { RecordNav } from '@/components/RecordNav';
 import { EventCard } from '@/components/EventCard';
 import { useFocusLabel } from '@/app/state/FocusContext';
-import { DOMAINS, DOMAIN_LABELS, type Domain } from '@/data/schema';
+import { DOMAINS, DOMAIN_LABELS, type Domain } from '@/data/constants';
 import { epochsSorted, eventsForDomain, eventsSorted, epochAccent } from '@/lib/record';
 import { pad2 } from '@/lib/format';
 

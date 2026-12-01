@@ -7,7 +7,8 @@ import { MetaRow, Prose } from '@/components/Meta';
 import { useFocusLabel } from '@/app/state/FocusContext';
 import { eventById, epochById, dependents, projectionsDependingOn, chainToPast } from '@/lib/record';
 import { PRECISION_LABELS, pad2 } from '@/lib/format';
-import { SCENARIO_LABELS } from '@/data/schema';
+import { SCENARIO_LABELS } from '@/data/constants';
+import { readEpoch } from '@/data/load';
 import NotFound from '@/pages/NotFound';
 
 function EventLink({ id }: { id: string }) {
@@ -23,10 +24,12 @@ function EventLink({ id }: { id: string }) {
 
 export default function EventPage() {
   const { eventId = '' } = useParams();
-  const event = eventById.get(eventId);
-  const epoch = event ? epochById.get(event.epochId) : undefined;
-  useFocusLabel(epoch ? `${pad2(epoch.index)} // ${epoch.code} // ${event?.date.display.toUpperCase()}` : 'RECORD // EVENT', event?.title);
-  if (!event || !epoch) return <NotFound />;
+  const listed = eventById.get(eventId);
+  const epoch = listed ? epochById.get(listed.epochId) : undefined;
+  useFocusLabel(epoch ? `${pad2(epoch.index)} // ${epoch.code} // ${listed?.date.display.toUpperCase()}` : 'RECORD // EVENT', listed?.title);
+  if (!listed || !epoch) return <NotFound />;
+  const event = readEpoch(listed.epochId).events.find((e) => e.id === listed.id);
+  if (!event) return <NotFound />;
 
   const enabledBy = event.prerequisites;
   const enables = Array.from(new Set([...event.consequences, ...dependents(event.id).map((d) => d.id)]));
@@ -88,10 +91,10 @@ export default function EventPage() {
           {projections.length > 0 && (
             <section className="mt-6 panel brackets brackets--red p-5">
               <div className="index-label index-label--red">CARRIED FORWARD <span aria-hidden="true">//</span> HORIZON PROJECTIONS THAT DEPEND ON THIS EVENT</div>
-              <ul className="mt-3 space-y-1">
+              <ul className="mt-3">
                 {projections.slice(0, 12).map(({ field, projection }) => (
                   <li key={`${field.id}-${projection.window}-${projection.branch}`}>
-                    <Link to={`/horizon/fields/${field.id}?window=${projection.window}`} className="group flex flex-wrap items-baseline gap-2 text-sm">
+                    <Link to={`/horizon/fields/${field.id}?window=${projection.window}`} className="group flex flex-wrap items-baseline gap-2 py-1 text-sm">
                       <span className="font-mono text-[0.66rem] tracking-[0.1em] text-red">{projection.window} <span aria-hidden="true">//</span> {SCENARIO_LABELS[projection.branch].branch.toUpperCase()}</span>
                       <span className="text-primary group-hover:text-red">{field.name}: {projection.headline}</span>
                     </Link>
@@ -126,11 +129,11 @@ export default function EventPage() {
           {chain.length > 2 && (
             <div className="panel brackets p-4">
               <div className="index-label mb-2">CHAIN TO THE DEEP PAST <span aria-hidden="true">//</span> {chain.length} STEPS</div>
-              <ol className="space-y-1 text-xs">
+              <ol className="text-xs">
                 {chain.map((c, i) => (
-                  <li key={c.id} className="flex gap-2">
+                  <li key={c.id} className="flex items-baseline gap-2">
                     <span className="font-mono text-[0.62rem] text-secondary">{pad2(i + 1)}</span>
-                    <Link to={`/record/events/${c.id}`} className="text-secondary hover:text-cyan">
+                    <Link to={`/record/events/${c.id}`} className="py-1 text-secondary hover:text-cyan">
                       {c.title} <span className="font-mono text-[0.6rem] text-cyan">{c.date.display}</span>
                     </Link>
                   </li>

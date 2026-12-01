@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { select, drag } from 'd3';
-import type { Domain, Epoch, TechEvent } from '@/data/schema';
-import { DOMAINS, DOMAIN_LABELS } from '@/data/schema';
+import type { Domain } from '@/data/constants';
+import type { EpochMeta as Epoch, EventMeta as TechEvent } from '@/data/meta-types';
+import { DOMAINS, DOMAIN_LABELS } from '@/data/constants';
 import { useSize } from '@/lib/useSize';
 import { formatYear } from '@/lib/format';
 import { epochAccent } from '@/lib/record';

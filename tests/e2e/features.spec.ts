@@ -71,3 +71,34 @@ test('mobile layout exposes navigation through the menu button', async ({ page }
   await page.getByRole('button', { name: 'Menu' }).click();
   await expect(page.locator('#primary-nav').getByRole('link', { name: /The Horizon/ })).toBeVisible();
 });
+
+test('a record that has been read stays readable offline', async ({ page, context }) => {
+  await page.goto('./record/events/transistor');
+  await expect(page.getByTestId('event-explanation')).toBeVisible();
+  // Wait for the service worker to take control, then read the record once more so its
+  // text chunk passes through the runtime cache.
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+  });
+  await page.reload();
+  await expect(page.getByTestId('event-explanation')).toBeVisible();
+  await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.getByTestId('event-explanation')).toContainText(/transistor/i);
+  // A record that was never opened cannot be shown offline, and says so instead of hanging.
+  await page.goto('./horizon/fields/quantum');
+  await expect(page.getByTestId('load-error')).toBeVisible();
+  await context.setOffline(false);
+});
+
+test('record text is not part of the first load', async ({ page }) => {
+  const scripts: string[] = [];
+  page.on('response', (r) => {
+    if (r.url().endsWith('.js')) scripts.push(r.url());
+  });
+  await page.goto('./');
+  await expect(page.getByTestId('home-record')).toBeVisible();
+  expect(scripts.filter((u) => u.includes('/assets/data/'))).toEqual([]);
+});

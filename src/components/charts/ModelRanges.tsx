@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { scaleLinear } from 'd3';
 import type { ForecastModel, Percentiles } from '@/data/schema';
-import { NEVER_YEAR } from '@/data/schema';
+import { NEVER_YEAR } from '@/data/constants';
 import { useSize } from '@/lib/useSize';
 
 const X0 = 2025, X1 = 2130;

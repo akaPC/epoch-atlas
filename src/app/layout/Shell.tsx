@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { LeftRail } from './LeftRail';
 import { StatusBar } from './StatusBar';
 import { SearchPalette } from '@/components/SearchPalette';
+import { ErrorBoundary } from '@/components/ErrorBoundary';
 
 function RouteLoading() {
   return (
@@ -33,9 +34,11 @@ export function Shell() {
         tabIndex={-1}
       >
         <div className="fade-in mx-auto w-full max-w-[1400px] px-4 py-6 sm:px-6 lg:px-8" key={location.pathname}>
-          <Suspense fallback={<RouteLoading />}>
-            <Outlet />
-          </Suspense>
+          <ErrorBoundary>
+            <Suspense fallback={<RouteLoading />}>
+              <Outlet />
+            </Suspense>
+          </ErrorBoundary>
         </div>
       </main>
       <SearchPalette />

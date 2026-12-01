@@ -22,7 +22,7 @@
   --hairline: rgba(34, 211, 238, 0.08);
   --hairline-strong: rgba(34, 211, 238, 0.18);
 
-  --font-display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+  --font-display: 'Barlow Condensed', 'Barlow Condensed Fallback', 'Arial Narrow', sans-serif;
   --font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 

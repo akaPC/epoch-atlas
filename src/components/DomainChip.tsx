@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { DOMAIN_LABELS, type Domain } from '@/data/schema';
+import { DOMAIN_LABELS, type Domain } from '@/data/constants';
 
 export function DomainChip({ domain, link = true }: { domain: Domain; link?: boolean }) {
   const label = DOMAIN_LABELS[domain];
@@ -7,6 +7,7 @@ export function DomainChip({ domain, link = true }: { domain: Domain; link?: boo
   return (
     <Link to={`/record/domains/${domain}`} className="chip">
       {label}
+      <span className="sr-only"> domain lens</span>
     </Link>
   );
 }

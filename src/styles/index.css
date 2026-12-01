@@ -8,6 +8,21 @@
 @import '@fontsource/jetbrains-mono/500.css';
 @import './tokens.css';
 
+/*
+ * Width-matched fallback for the condensed display face. Headings are set in Barlow
+ * Condensed; until it arrives the fallback is scaled so lines break in the same places
+ * and nothing below the heading moves.
+ */
+@font-face {
+  font-family: 'Barlow Condensed Fallback';
+  src: local('Arial Narrow'), local('ArialNarrow');
+}
+@font-face {
+  font-family: 'Barlow Condensed Fallback';
+  src: local('Arial');
+  size-adjust: 79%;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

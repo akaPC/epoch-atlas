@@ -19,16 +19,20 @@ src/
   components/     Hand-built UI: cards, headers, chips, meta rows, charts/
   content/        MDX prose (methodology, about)
   data/
-    schema.ts     Zod contract for all record types, domain and scenario constants, forbidden patterns
+    constants.ts  Domain, scenario and window constants, forbidden patterns, word count. No dependencies
+    schema.ts     Zod contract for all record types (re-exports constants). Types only on the client
     epochs/       13 epoch files, each exporting { epoch, events }
     forecasts/    models, takeoff scenarios, definitions, leading indicators
     horizon/      14 field files, each exporting { field }, plus convergences
-    generated/    stats.json written by the validator (build input for the home page)
-    index.ts      Aggregator that normalizes and re-exports everything
-  lib/            Pure helpers: formatting, record lookups and graph traversal, ensemble math, sources, search
+    index.ts      Full aggregator. For scripts and tests only; the client never imports it
+    derive.ts     Pure derivations: metadata index, citation list, stats
+    meta.ts       The metadata index the client reads synchronously (typed view of generated/meta.ts)
+    load.ts       On-demand loaders for full records (one chunk per epoch and per field)
+    generated/    Written by `npm run generate`, not committed: stats.json, meta.ts, citations.ts
+  lib/            Pure helpers: formatting, record lookups and graph traversal over the metadata index, ensemble math, Suspense resource cache, search
   pages/          Route components for the three movements and the reference pages
   styles/         Tokens and global CSS
-scripts/          Build-time validation, search-index build, per-file authoring checkers
+scripts/          Build-time validation, data and search-index generation, bundle budget, per-file authoring checkers
 tests/unit        Schema and quality-gate tests
 tests/e2e         Route smoke, feature, and axe tests
 tests/screenshots Screenshot and icon generation
@@ -38,15 +42,15 @@ docs/             Architecture, methodology, decisions, citation gaps, event id 
 ## Data flow
 
 1. Content authors write typed records in `src/data/**`. Each file is checked while authoring with `scripts/check-epoch.ts`, `scripts/check-field.ts` or `scripts/check-forecasts.ts`.
-2. `src/data/index.ts` aggregates the files and applies schema defaults.
-3. `npm run validate` (`scripts/validate-data.ts`) parses every record with its Zod schema, fails the build on any invalid record, and writes `src/data/generated/stats.json`. `scripts/build-search-index.ts` then writes `public/search-index.json`.
-4. Vite builds the app. Route modules are lazy-loaded so the home page does not ship the data bundle. The data bundle is one chunk shared by the Record, Threshold and Horizon routes.
-5. Pages read from `src/data` through `src/lib/*` helpers. The ensemble is computed in the browser from model percentiles and the user's weights. The scenario selector lives in React context and is mirrored to `localStorage`.
-6. The service worker precaches every asset including the search index, so the atlas works offline after first load.
+2. `src/data/index.ts` aggregates the files and applies schema defaults. Only scripts and tests import it.
+3. `npm run generate` writes the files the client imports: `src/data/generated/meta.ts` (the metadata index: ids, titles, dates, summaries, dependency links, projection headlines, and no long prose), `citations.ts`, `stats.json`, and `public/search-index.json`. None are committed; the command runs before `dev`, `typecheck`, `test` and `build`. `npm run validate` first parses every record with its Zod schema and fails the build on any invalid record.
+4. Vite builds the app. The entry holds the shell and the home page only. Each route is a lazy chunk. Record text is never bundled with application code: `src/data/load.ts` imports each epoch file, each field file, the forecasts and the convergences with a dynamic `import()`, and Rollup emits them under `assets/data/`. `scripts/check-bundle.ts` fails the build if the home page's JavaScript exceeds 250 kB gzipped or if any application chunk grows past 700 kB, which would mean record text leaked into it.
+5. Lists, charts and cross-links read the metadata index through `src/lib/record.ts`. A page that shows a full record calls a `read*` function from `src/data/load.ts`, which suspends until the chunk arrives (`src/lib/resource.ts`); the shell's Suspense boundary shows the loading line and its error boundary handles a failed load. An ESLint rule keeps client code from importing the full aggregator or the schema's runtime. The ensemble is computed in the browser from model percentiles and the user's weights. The scenario selector lives in React context and is mirrored to `localStorage`.
+6. The service worker precaches the application shell (code, styles, Latin fonts, icons). Record text chunks, the search index and other font subsets are fetched on demand and kept by runtime caches, so any page that has been read stays readable offline, and a record that was never opened shows a clear message offline.
 
 ## Build pipeline (CI)
 
-On every push to `main`: `npm ci`, install Chromium, `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build`, `npm run e2e` (against `vite preview`), `lhci autorun`, upload `dist/` as a Pages artifact, deploy. `dist/404.html` is a copy of `index.html` so deep links resolve on GitHub Pages. A second build with `ATLAS_BASE=/` is uploaded and deployed to Cloudflare Workers by the `deploy-cloudflare` job when credentials are present; Workers' `not_found_handling: single-page-application` serves deep links there. The base path flows from `ATLAS_BASE` into Vite's `base`, the router basename (`import.meta.env.BASE_URL`), the PWA manifest and the service worker fallback.
+On every push to `main`: `npm ci`, install Chromium, `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build`, `npm run e2e` (against `vite preview`), `lhci autorun` (home page and one event page), upload `dist/` as a Pages artifact, deploy. `dist/404.html` is a copy of `index.html` so deep links resolve on GitHub Pages. A second build with `ATLAS_BASE=/` is uploaded and deployed to Cloudflare Workers by the `deploy-cloudflare` job when credentials are present; Workers' `not_found_handling: single-page-application` serves deep links there. The base path flows from `ATLAS_BASE` into Vite's `base`, the router basename (`import.meta.env.BASE_URL`), the PWA manifest and the service worker fallback.
 
 ### Weekly refresh promotion
 

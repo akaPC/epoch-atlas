@@ -7,13 +7,15 @@ import { Bullets, MetaRow, Prose } from '@/components/Meta';
 import { useFocusLabel } from '@/app/state/FocusContext';
 import { epochById, epochsSorted, eventsForEpoch, epochAccent } from '@/lib/record';
 import { pad2 } from '@/lib/format';
+import { readEpoch } from '@/data/load';
 import NotFound from '@/pages/NotFound';
 
 export default function EpochPage() {
   const { epochId = '' } = useParams();
-  const epoch = epochById.get(epochId);
-  useFocusLabel(epoch ? `${pad2(epoch.index)} // ${epoch.code}` : 'RECORD // EPOCH', epoch?.name);
-  if (!epoch) return <NotFound />;
+  const listed = epochById.get(epochId);
+  useFocusLabel(listed ? `${pad2(listed.index)} // ${listed.code}` : 'RECORD // EPOCH', listed?.name);
+  if (!listed) return <NotFound />;
+  const { epoch } = readEpoch(listed.id);
   const evs = eventsForEpoch(epoch.id);
   const prev = epochsSorted.find((e) => e.index === epoch.index - 1);
   const next = epochsSorted.find((e) => e.index === epoch.index + 1);

@@ -3,7 +3,7 @@ module.exports = {
     collect: {
       startServerCommand: 'npm run preview -- --port 4175 --strictPort',
       startServerReadyPattern: 'Local',
-      url: ['http://localhost:4175/epoch-atlas/'],
+      url: ['http://localhost:4175/epoch-atlas/', 'http://localhost:4175/epoch-atlas/record/events/transistor'],
       numberOfRuns: 2,
       settings: {
         preset: 'desktop',

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { scaleLog, line as d3line } from 'd3';
-import type { TechEvent } from '@/data/schema';
+import type { EventMeta as TechEvent } from '@/data/meta-types';
 import { useSize } from '@/lib/useSize';
 import { formatYear, formatInterval } from '@/lib/format';
 import { makeTimeScale, TICK_YEARS } from './timeScale';

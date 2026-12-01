@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import type { TechEvent } from '@/data/schema';
+import type { EventMeta as TechEvent } from '@/data/meta-types';
 import { DomainChip } from './DomainChip';
 
 export function EventCard({ event, showEpoch = false }: { event: TechEvent; showEpoch?: boolean }) {

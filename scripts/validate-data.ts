@@ -1,9 +1,7 @@
 /**
- * Build-time validation. Fails the build on any invalid record and writes
- * src/data/generated/stats.json for the home page.
+ * Build-time validation. Fails the build on any invalid record.
+ * The generated files are written by scripts/generate-data.ts.
  */
-import { writeFileSync, mkdirSync } from 'node:fs';
-import { resolve } from 'node:path';
 import {
   EpochSchema,
   TechEventSchema,
@@ -13,8 +11,6 @@ import {
   TakeoffScenarioSchema,
   LeadingIndicatorSchema,
   DefinitionSchema,
-  sourceKey,
-  type Source,
 } from '../src/data/schema';
 import {
   epochs,
@@ -48,31 +44,6 @@ check('leading indicators', LeadingIndicatorSchema, leadingIndicators, (s) => s.
 check('definitions', DefinitionSchema, definitions, (s) => s.id);
 check('horizon fields', HorizonFieldSchema, horizonFields, (f) => f.id);
 check('convergences', ConvergenceSchema, convergences, (c) => c.id);
-
-const allSources: Source[] = [
-  ...epochs.flatMap((e) => e.sources),
-  ...events.flatMap((e) => e.sources),
-  ...forecastModels.flatMap((m) => m.sources),
-  ...takeoffScenarios.flatMap((s) => s.sources),
-  ...leadingIndicators.flatMap((s) => s.sources),
-  ...definitions.flatMap((s) => s.sources),
-  ...horizonFields.flatMap((f) => [...f.sources, ...f.physicalLimits.flatMap((p) => p.sources), ...f.projections.flatMap((p) => p.sources)]),
-  ...convergences.flatMap((c) => c.sources),
-];
-const distinct = new Set(allSources.map(sourceKey));
-
-const stats = {
-  epochs: epochs.length,
-  events: events.length,
-  forecastModels: forecastModels.length,
-  projections: horizonFields.reduce((n, f) => n + f.projections.length, 0),
-  sources: distinct.size,
-  fields: horizonFields.length,
-};
-const out = resolve(process.cwd(), 'src/data/generated');
-mkdirSync(out, { recursive: true });
-writeFileSync(resolve(out, 'stats.json'), JSON.stringify(stats, null, 2) + '\n');
-console.log('stats', stats);
 
 if (failures > 0) {
   console.error(`${failures} invalid record(s)`);

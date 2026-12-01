@@ -18,7 +18,7 @@ export default {
         hairline: 'var(--hairline)',
       },
       fontFamily: {
-        display: ['"Barlow Condensed"', 'Impact', 'sans-serif'],
+        display: ['"Barlow Condensed"', '"Barlow Condensed Fallback"', 'sans-serif'],
         body: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },

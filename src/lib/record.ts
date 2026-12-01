@@ -1,21 +1,29 @@
-import { epochs, events, horizonFields } from '@/data';
-import type { Domain, Epoch, TechEvent, Projection, HorizonField } from '@/data/schema';
+/**
+ * Queries over the metadata index. Everything here is synchronous and works without
+ * loading any full record.
+ */
+import { meta, epochMetaById, eventMetaById } from '@/data/meta';
+import type { EpochMeta, EventMeta, FieldMeta, ProjectionMeta } from '@/data/meta-types';
+import type { Domain } from '@/data/constants';
 
-export const epochsSorted: Epoch[] = [...epochs].sort((a, b) => a.index - b.index);
-export const eventsSorted: TechEvent[] = [...events].sort((a, b) => a.date.year - b.date.year || a.title.localeCompare(b.title));
-export const eventById: Map<string, TechEvent> = new Map(events.map((e) => [e.id, e]));
-export const epochById: Map<string, Epoch> = new Map(epochs.map((e) => [e.id, e]));
+/** Sorted by epoch index. */
+export const epochsSorted: EpochMeta[] = meta.epochs;
+/** Sorted by year, then title. */
+export const eventsSorted: EventMeta[] = meta.events;
+export const eventById: Map<string, EventMeta> = eventMetaById;
+export const epochById: Map<string, EpochMeta> = epochMetaById;
+export const fieldsSorted: FieldMeta[] = meta.fields;
 
-export function eventsForEpoch(epochId: string): TechEvent[] {
+export function eventsForEpoch(epochId: string): EventMeta[] {
   return eventsSorted.filter((e) => e.epochId === epochId);
 }
 
-export function eventsForDomain(domain: Domain): TechEvent[] {
+export function eventsForDomain(domain: Domain): EventMeta[] {
   return eventsSorted.filter((e) => e.domains.includes(domain));
 }
 
 /** Events that list the given event as a prerequisite (derived, in case a record omitted the consequence). */
-export function dependents(eventId: string): TechEvent[] {
+export function dependents(eventId: string): EventMeta[] {
   return eventsSorted.filter((e) => e.prerequisites.includes(eventId));
 }
 
@@ -45,17 +53,17 @@ export function descendants(eventId: string): Set<string> {
 }
 
 /** Projections across all fields that depend on this event. */
-export function projectionsDependingOn(eventId: string): { field: HorizonField; projection: Projection }[] {
-  const out: { field: HorizonField; projection: Projection }[] = [];
-  for (const field of horizonFields)
+export function projectionsDependingOn(eventId: string): { field: FieldMeta; projection: ProjectionMeta }[] {
+  const out: { field: FieldMeta; projection: ProjectionMeta }[] = [];
+  for (const field of fieldsSorted)
     for (const projection of field.projections)
       if (projection.dependencies.includes(eventId)) out.push({ field, projection });
   return out;
 }
 
 /** Follow the chain of first prerequisites back to the deep past. */
-export function chainToPast(eventId: string, max = 40): TechEvent[] {
-  const out: TechEvent[] = [];
+export function chainToPast(eventId: string, max = 40): EventMeta[] {
+  const out: EventMeta[] = [];
   const seen = new Set<string>();
   let cur = eventById.get(eventId);
   while (cur && !seen.has(cur.id) && out.length < max) {
@@ -63,7 +71,7 @@ export function chainToPast(eventId: string, max = 40): TechEvent[] {
     seen.add(cur.id);
     const next = cur.prerequisites
       .map((p) => eventById.get(p))
-      .filter((e): e is TechEvent => Boolean(e))
+      .filter((e): e is EventMeta => Boolean(e))
       .sort((a, b) => b.date.year - a.date.year)[0];
     cur = next;
   }

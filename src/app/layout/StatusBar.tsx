@@ -1,7 +1,7 @@
 import { useFocus } from '@/app/state/FocusContext';
 import { useScenario } from '@/app/state/ScenarioContext';
 import { useSearch } from '@/app/state/SearchContext';
-import { SCENARIOS, SCENARIO_LABELS } from '@/data/schema';
+import { SCENARIOS, SCENARIO_LABELS } from '@/data/constants';
 import { UtcClock } from './UtcClock';
 
 interface Props {

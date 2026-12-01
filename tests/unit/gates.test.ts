@@ -232,7 +232,7 @@ describe('integrity', () => {
   it('no forbidden strings in src/data or src/content', () => {
     const root = resolve(process.cwd());
     const files = [...walk(join(root, 'src/data')), ...walk(join(root, 'src/content'))].filter(
-      (f) => !f.endsWith('schema.ts') && !f.includes('/generated/'),
+      (f) => !f.endsWith('schema.ts') && !f.endsWith('constants.ts') && !f.includes('/generated/'),
     );
     const hits: string[] = [];
     for (const f of files) {

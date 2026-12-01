@@ -1,4 +1,4 @@
-import { ATLAS_PRESENT_YEAR, NEVER_YEAR, type Precision } from '@/data/schema';
+import { ATLAS_PRESENT_YEAR, NEVER_YEAR, type Precision } from '@/data/constants';
 
 /** Human readable year: "3.3 Mya", "12,000 BCE", "1947". */
 export function formatYear(year: number): string {

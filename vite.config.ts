@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import mdx from '@mdx-js/rollup';
 import { VitePWA } from 'vite-plugin-pwa';
@@ -21,6 +21,31 @@ function gitHash(): string {
  */
 const base = process.env.ATLAS_BASE ?? '/epoch-atlas/';
 
+/** Modules that hold record text; each becomes an on-demand chunk (see src/data/load.ts). */
+const DATA_MODULE = /\/src\/data\/(epochs\/|horizon\/|forecasts\/|generated\/citations)/;
+
+/** Fonts used above the fold on every page. Preloading them removes the swap reflow. */
+const PRELOAD_FONTS = [/barlow-condensed-latin-600-normal-.*\.woff2$/, /ibm-plex-sans-latin-400-normal-.*\.woff2$/, /jetbrains-mono-latin-400-normal-.*\.woff2$/];
+
+function preloadFonts(): Plugin {
+  return {
+    name: 'atlas-preload-fonts',
+    transformIndexHtml: {
+      order: 'post',
+      handler(_html, ctx) {
+        if (!ctx.bundle) return [];
+        return Object.keys(ctx.bundle)
+          .filter((file) => PRELOAD_FONTS.some((re) => re.test(file)))
+          .map((file) => ({
+            tag: 'link',
+            attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: `${base}${file}`, crossorigin: '' },
+            injectTo: 'head' as const,
+          }));
+      },
+    },
+  };
+}
+
 export default defineConfig({
   base,
   define: {
@@ -33,6 +58,7 @@ export default defineConfig({
   plugins: [
     { enforce: 'pre', ...mdx({ providerImportSource: '@mdx-js/react' }) },
     react({ include: /\.(mdx|js|jsx|ts|tsx)$/ }),
+    preloadFonts(),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'robots.txt'],
@@ -53,18 +79,45 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,woff2,svg,png,webmanifest,json}'],
-        maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
+        // Precache the application shell only: code, styles, the Latin fonts and icons.
+        // Record text (assets/data) and the search index are fetched on demand and kept
+        // by the runtime caches below, so a page that has been read stays readable offline.
+        globPatterns: ['**/*.{js,css,svg,png,webmanifest}', 'index.html', 'assets/*-latin-[0-9][0-9][0-9]-normal-*.woff2'],
+        globIgnores: ['assets/data/**', 'search-index.json'],
         navigateFallback: `${base}index.html`,
+        navigateFallbackDenylist: [/\.[a-z0-9]+$/i],
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.includes('/assets/data/'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'atlas-data', expiration: { maxEntries: 120 } },
+          },
+          {
+            urlPattern: ({ url }) => url.pathname.endsWith('/search-index.json'),
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'atlas-search', expiration: { maxEntries: 2 } },
+          },
+          {
+            urlPattern: ({ url }) => /\/assets\/.*\.woff2?$/.test(url.pathname),
+            handler: 'CacheFirst',
+            options: { cacheName: 'atlas-fonts', expiration: { maxEntries: 40 } },
+          },
+        ],
       },
     }),
   ],
   build: {
     target: 'es2022',
     sourcemap: false,
-    chunkSizeWarningLimit: 1500,
+    chunkSizeWarningLimit: 700,
     rollupOptions: {
       output: {
+        // Record text chunks go under assets/data/ so the service worker can tell them
+        // apart from application code.
+        chunkFileNames: (chunk) => {
+          const id = chunk.facadeModuleId ?? chunk.moduleIds[chunk.moduleIds.length - 1] ?? '';
+          return DATA_MODULE.test(id) ? 'assets/data/[name]-[hash].js' : 'assets/[name]-[hash].js';
+        },
         manualChunks: {
           vendor: ['react', 'react-dom', 'react-router-dom'],
           d3: ['d3'],

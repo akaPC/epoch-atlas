@@ -3,11 +3,11 @@ import { Link } from 'react-router-dom';
 import { SectionHeader } from '@/components/SectionHeader';
 import { Stat } from '@/components/Stat';
 import { useFocusLabel } from '@/app/state/FocusContext';
-import { collectCitations } from '@/lib/sources';
+import { readCitations } from '@/data/load';
 
 export default function SourcesPage() {
   useFocusLabel('ATLAS // SOURCES', 'Sources');
-  const citations = useMemo(() => collectCitations(), []);
+  const citations = readCitations();
   const [filter, setFilter] = useState('');
   const [letter, setLetter] = useState<string>('');
   const letters = useMemo(() => Array.from(new Set(citations.map((c) => c.source.author[0]?.toUpperCase() ?? '#'))).sort(), [citations]);

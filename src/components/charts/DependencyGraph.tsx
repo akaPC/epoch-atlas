@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { forceSimulation, forceLink, forceManyBody, forceX, forceY, forceCollide, select, zoom, zoomIdentity, type SimulationNodeDatum, type SimulationLinkDatum } from 'd3';
-import type { Epoch, TechEvent } from '@/data/schema';
+import type { EpochMeta as Epoch, EventMeta as TechEvent } from '@/data/meta-types';
 import { useSize } from '@/lib/useSize';
 import { ancestors, descendants, epochAccent } from '@/lib/record';
 import { makeTimeScale } from './timeScale';

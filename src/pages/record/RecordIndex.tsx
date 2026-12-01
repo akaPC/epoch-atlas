@@ -47,7 +47,7 @@ export default function RecordIndex() {
                 </div>
                 <h2 className="mt-2 text-2xl leading-tight">{ep.name}</h2>
                 <div className="mt-1 font-mono text-[0.66rem] tracking-[0.12em] text-secondary">{ep.span}</div>
-                <p className="mt-3 line-clamp-4 text-sm text-secondary">{ep.thesis}</p>
+                <p className="mt-3 line-clamp-4 text-sm text-secondary">{ep.thesisLede}</p>
               </Link>
             );
           })}
