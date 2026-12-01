@@ -42,8 +42,9 @@ A new session should read this file first, then `docs/ARCHITECTURE.md` and `docs
 
 ## For the owner
 
-- Paste `docs/ROUTINE_PROMPT.md` (everything below the line) into the weekly routine. Until then the
-  routine keeps working but writes no `updates` entries and does not use the review queue.
+- Done 2026-12-01: `docs/ROUTINE_PROMPT.md` was applied to the weekly routine at the owner's request.
+  Its first run with the new prompt is Monday 2026-12-07; check that it writes `updates` entries, uses
+  the review queue and settles the unresolved citations.
 - Add the `CLOUDFLARE_API_TOKEN` repo secret so CI can deploy the mirror.
-- Fifteen citations match no real page (`docs/CITATION_GAPS.md`, first section). The new routine prompt
-  settles them; until it is pasted they stay as they are.
+- Fifteen citations match no real page (`docs/CITATION_GAPS.md`, first section). The routine's
+  first task each week is to settle them.

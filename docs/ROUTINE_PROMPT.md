@@ -1,10 +1,10 @@
 # Weekly refresh: routine prompt
 
 This is the prompt for the cloud routine "Epoch Atlas weekly content refresh"
-(`trig_01Xpdu2b2yaGNVXQ3yTWhMqf`, Mondays 06:00 America/Chicago). The routine itself is
-edited by the owner at <https://claude.ai/code/routines/trig_01Xpdu2b2yaGNVXQ3yTWhMqf>:
-paste everything below the line into the routine's prompt. Keep this file and the routine
-in step when either changes.
+(`trig_01Xpdu2b2yaGNVXQ3yTWhMqf`, Mondays 06:00 America/Chicago). Everything below the
+line is the routine's prompt, and it was applied to the routine on 2026-12-01. Manage the
+routine at <https://claude.ai/code/routines/trig_01Xpdu2b2yaGNVXQ3yTWhMqf>. Keep this file
+and the routine in step when either changes.
 
 What changed from the prompt in use until December 2026:
 
