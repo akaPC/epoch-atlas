@@ -36,9 +36,9 @@ jobs:
             exit 1
           fi
           changed=$(git diff --name-only origin/main...HEAD)
-          outside=$(echo "$changed" | grep -vE '^(src/data/|docs/|public/search-index\.json$)' || true)
+          outside=$(echo "$changed" | grep -vE '^(src/data/|docs/)' || true)
           if [ -n "$outside" ]; then
-            echo "::error::$GITHUB_REF_NAME changes files outside src/data, docs and public/search-index.json; merge it by hand."
+            echo "::error::$GITHUB_REF_NAME changes files outside src/data and docs; merge it by hand."
             echo "$outside"
             exit 1
           fi

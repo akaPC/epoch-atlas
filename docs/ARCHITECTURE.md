@@ -75,7 +75,12 @@ On every push to `main`: `npm ci`, install Chromium, `npm run lint`, `npm run ty
 
 ### Weekly refresh promotion
 
-The weekly content-refresh routine never pushes to `main`. It pushes its commit to a branch named `refresh/YYYY-MM-DD`, and `.github/workflows/promote.yml` takes it from there: it checks that the branch is a fast-forward of `main` and changes only `src/data/`, `docs/` or `public/search-index.json`, reruns lint, typecheck, the unit tests, the build, the e2e suite and Lighthouse on GitHub's runner, fast-forwards `main`, starts the deploy workflow with a `workflow_dispatch` event, and deletes the branch. A branch that fails any check stays in place for the owner to merge by hand. A refresh whose gates could not be made to pass goes to `refresh-failed/YYYY-MM-DD`, which nothing promotes.
+The weekly content-refresh routine never pushes to `main`. It pushes its commit to a branch named `refresh/YYYY-MM-DD`, and `.github/workflows/promote.yml` takes it from there: it checks that the branch is a fast-forward of `main` and changes only `src/data/` or `docs/`, reruns lint, typecheck, the unit tests, the build, the e2e suite and Lighthouse on GitHub's runner, fast-forwards `main`, starts the deploy workflow with a `workflow_dispatch` event, and deletes the branch. A branch that fails any check stays in place for the owner to merge by hand. A refresh whose gates could not be made to pass goes to `refresh-failed/YYYY-MM-DD`, which nothing promotes.
+
+### Scheduled checks
+
+- `link-check.yml` (Wednesdays): runs `scripts/check-links.ts` over every source URL and commits `docs/LINK_REPORT.md` when the findings change. It never fails on a dead link.
+- `mirror-check.yml` (daily): compares the search index served by GitHub Pages and by the Cloudflare mirror and keeps one issue labelled `mirror-drift` open while they differ.
 
 ## Design system
 

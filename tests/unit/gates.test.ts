@@ -302,6 +302,7 @@ describe('integrity', () => {
     const files = [...walk(join(root, 'src/data')), ...walk(join(root, 'src/content'))].filter(
       (f) => !f.endsWith('schema.ts') && !f.endsWith('constants.ts') && !f.includes('/generated/'),
     );
+    expect(files.length).toBeGreaterThan(30);
     const hits: string[] = [];
     for (const f of files) {
       const lines = readFileSync(f, 'utf8').split('\n');
@@ -311,6 +312,21 @@ describe('integrity', () => {
       });
     }
     expect(hits, hits.slice(0, 20).join('\n')).toEqual([]);
+  });
+  it('no em dash or en dash anywhere in the interface, the scripts or the docs', () => {
+    const root = resolve(process.cwd());
+    const dash = /[\u2013\u2014]/;
+    const files = [...walk(join(root, 'src')), ...walk(join(root, 'scripts')), ...walk(join(root, 'docs'))].filter((f) => !f.includes('/generated/'));
+    files.push(join(root, 'README.md'), join(root, 'CONTRIBUTING.md'), join(root, 'index.html'));
+    const hits: string[] = [];
+    for (const f of files) readFileSync(f, 'utf8').split('\n').forEach((line, i) => dash.test(line) && hits.push(`${f.replace(root, '')}:${i + 1}`));
+    expect(hits, hits.slice(0, 20).join('\n')).toEqual([]);
+  });
+  it('every data file name matches the id of the record it holds', () => {
+    // src/data/load.ts and the prerenderer find a record's chunk by stripping the numeric prefix.
+    const names = (dir: string) => readdirSync(join(process.cwd(), 'src/data', dir)).filter((f) => /^\d+-/.test(f)).map((f) => f.replace(/^\d+-/, '').replace(/\.ts$/, '')).sort();
+    expect(names('epochs')).toEqual(epochs.map((e) => e.id).sort());
+    expect(names('horizon')).toEqual(horizonFields.map((f) => f.id).sort());
   });
   it('no more than 3 percent of fact-bearing records have empty sources', () => {
     const records: { id: string; sources: Source[] }[] = [

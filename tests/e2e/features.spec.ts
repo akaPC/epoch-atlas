@@ -12,6 +12,27 @@ test('search palette opens with the keyboard and finds the transistor', async ({
   await expect(page).toHaveURL(/\/record\/events\/transistor/);
 });
 
+test('the search shortcut works the instant the page has loaded', async ({ page }) => {
+  // The listener is registered when the entry module runs, not when React mounts, so a
+  // key pressed at the load event is never lost. Both modifier keys open the palette.
+  for (const key of ['Control+k', 'Meta+k']) {
+    await page.goto('./record/events/transistor', { waitUntil: 'load' });
+    await page.keyboard.press(key);
+    await expect(page.getByTestId('search-palette')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('search-palette')).toHaveCount(0);
+  }
+});
+
+test('the chosen scenario survives a reload of a prerendered page', async ({ page }) => {
+  await page.goto('./horizon/fields/energy');
+  await page.getByTestId('scenario-fast').click();
+  await expect(page.getByTestId('projection')).toHaveAttribute('data-branch', 'fast');
+  await page.reload();
+  await expect(page.locator('#root')).toHaveAttribute('data-mode', 'hydrated');
+  await expect(page.getByTestId('projection')).toHaveAttribute('data-branch', 'fast');
+});
+
 test('search page finds events by fuzzy query', async ({ page }) => {
   await page.goto('./search?q=transistr');
   await expect(page.getByTestId('search-hit').first()).toContainText(/transistor/i, { timeout: 15000 });

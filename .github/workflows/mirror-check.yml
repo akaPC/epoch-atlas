@@ -1,0 +1,79 @@
+name: Mirror check
+
+# The Cloudflare mirror is deployed by CI only when the CLOUDFLARE_API_TOKEN secret is
+# set; otherwise it is deployed by hand and falls behind after each weekly refresh.
+# This compares the two hosts once a day and keeps one issue open while they differ.
+
+on:
+  schedule:
+    - cron: '0 15 * * *'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+concurrency:
+  group: mirror-check
+  cancel-in-progress: true
+
+env:
+  CANONICAL: https://akapc.github.io/epoch-atlas
+  MIRROR: https://epoch-atlas.optivmike.workers.dev
+  LABEL: mirror-drift
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Compare the search index on both hosts
+        id: compare
+        run: |
+          # The search index is built from every record and does not depend on the base
+          # path, so identical content gives an identical file on both hosts.
+          hash() { curl -fsSL --max-time 60 --retry 2 "$1/search-index.json" | sha256sum | cut -d' ' -f1; }
+          canonical=$(hash "$CANONICAL") || canonical=unreachable
+          mirror=$(hash "$MIRROR") || mirror=unreachable
+          echo "canonical=$canonical" >> "$GITHUB_OUTPUT"
+          echo "mirror=$mirror" >> "$GITHUB_OUTPUT"
+          if [ "$canonical" = "unreachable" ]; then
+            echo "The canonical host did not answer; nothing to compare."
+            echo "state=unknown" >> "$GITHUB_OUTPUT"
+          elif [ "$canonical" = "$mirror" ]; then
+            echo "state=in-sync" >> "$GITHUB_OUTPUT"
+          else
+            echo "state=drifted" >> "$GITHUB_OUTPUT"
+          fi
+          echo "canonical $canonical"
+          echo "mirror    $mirror"
+
+      - name: Open or close the drift issue
+        if: steps.compare.outputs.state != 'unknown'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          STATE: ${{ steps.compare.outputs.state }}
+          CANONICAL_HASH: ${{ steps.compare.outputs.canonical }}
+          MIRROR_HASH: ${{ steps.compare.outputs.mirror }}
+        run: |
+          gh label create "$LABEL" --color D93F0B --description "The Cloudflare mirror differs from GitHub Pages" --force
+          open=$(gh issue list --label "$LABEL" --state open --json number --jq '.[0].number // empty')
+          if [ "$STATE" = "drifted" ] && [ -z "$open" ]; then
+            {
+              echo "The Cloudflare mirror ($MIRROR) is not serving the same content as GitHub Pages ($CANONICAL)."
+              echo
+              echo "| Host | search-index.json sha256 |"
+              echo "| --- | --- |"
+              echo "| GitHub Pages | \`$CANONICAL_HASH\` |"
+              echo "| Cloudflare | \`$MIRROR_HASH\` |"
+              echo
+              echo "To bring it up to date, run \`npm run deploy:cf\` from a checkout of \`main\`, or add the \`CLOUDFLARE_API_TOKEN\` repository secret so that every deploy updates both hosts."
+              echo
+              echo "This issue closes itself when the two hosts match again."
+            } > body.md
+            gh issue create --title "Cloudflare mirror is out of date" --label "$LABEL" --body-file body.md
+          elif [ "$STATE" = "in-sync" ] && [ -n "$open" ]; then
+            gh issue close "$open" --comment "The two hosts match again."
+          else
+            echo "Nothing to do (state: $STATE, open issue: ${open:-none})."
+          fi

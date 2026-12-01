@@ -36,7 +36,8 @@ A new session should read this file first, then `docs/ARCHITECTURE.md` and `docs
 - [ ] M4 Source quality
 - [x] M5 Refresh coverage. `npm run review-queue` (15 records a week, full pass in 23 weeks),
       `docs/ROUTINE_PROMPT.md` for the owner to paste, update histories on models and fields.
-- [ ] M6 Hardening
+- [x] M6 Hardening. Search shortcut registered before mount (flaky test fixed at its cause), en dash
+      gate, file name gate, mirror drift workflow, axe on eight pages. 67 e2e tests, 38 unit tests.
 
 ## For the owner
 

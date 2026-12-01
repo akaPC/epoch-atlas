@@ -87,7 +87,8 @@ export const FORBIDDEN_PATTERNS: { label: string; pattern: RegExp }[] = [
   { label: 'placeholder', pattern: /placeholder/i },
   { label: 'coming soon', pattern: /coming soon/i },
   { label: 'TBD', pattern: /\bTBD\b/ },
-  { label: 'em dash', pattern: /—/ },
+  { label: 'em dash', pattern: /\u2014/ },
+  { label: 'en dash', pattern: /\u2013/ },
 ];
 
 /** Count words the way the quality gates do. */

@@ -1,4 +1,5 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useContext, useMemo, useSyncExternalStore, type ReactNode } from 'react';
+import { searchStore } from './searchStore';
 
 interface SearchState {
   open: boolean;
@@ -9,20 +10,8 @@ interface SearchState {
 const SearchContext = createContext<SearchState | null>(null);
 
 export function SearchProvider({ children }: { children: ReactNode }) {
-  const [open, setOpen] = useState(false);
-  const toggle = useCallback(() => setOpen((v) => !v), []);
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        toggle();
-      }
-      if (e.key === 'Escape') setOpen(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [toggle]);
-  const value = useMemo(() => ({ open, setOpen, toggle }), [open, toggle]);
+  const open = useSyncExternalStore(searchStore.subscribe, searchStore.isOpen, searchStore.isOpenOnServer);
+  const value = useMemo(() => ({ open, setOpen: searchStore.setOpen, toggle: searchStore.toggle }), [open]);
   return <SearchContext.Provider value={value}>{children}</SearchContext.Provider>;
 }
 
