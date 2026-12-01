@@ -65,7 +65,7 @@ export const leadingIndicators: LeadingIndicator[] = [
     name: 'Frontier training compute and AI capital expenditure',
     description: `Track the estimated training compute (in FLOP) of the largest known runs, the year-over-year growth rate of that frontier, and the capital expenditure of hyperscalers and AI labs on chips, datacenters and power. Epoch AI's models database provides compute estimates; company earnings disclosures and guidance provide capex. Watch whether the roughly four to five times per year growth in frontier compute persists and whether spending is financed by revenue or by debt.`,
     whyItMatters: `Compute scaling has been the most reliable driver of capability since 2012, and every timeline model in this atlas treats its continuation as an input. The frontier growth rate determines how many effective orders of magnitude arrive before hardware and energy constraints bind. Capex is the leading indicator of compute two to three years out, and a financing retrenchment would show up here first.`,
-    status: `Epoch AI's tracking puts frontier training compute growth at roughly four to five times per year through 2026, decelerating toward three to four times by 2028. The four largest cloud companies' combined third-quarter capex reached roughly 202 billion dollars, up 108 percent year on year, with 2026 guidance raised again. Financing resolved in November: OpenAI closed a first tranche near 11 billion dollars on November 6 at about 1.25 trillion dollars, short of September's target, and Anthropic priced its initial public offering on November 18 above its marketed range, raising 81.3 billion dollars, the largest on record, and began trading November 19 near 1.5 trillion dollars. Nvidia, the build-out's chip supplier, lost chief executive Jensen Huang to resignation on November 12 amid an unrelated investigation, then reinstated him on November 23 while that investigation continued.`,
+    status: `Epoch AI's tracking puts frontier training compute growth at roughly four to five times per year through 2026, decelerating toward three to four times by 2028. The four largest cloud companies' combined third-quarter capex reached roughly 202 billion dollars, up 108 percent year on year, with 2026 guidance raised again. Financing resolved in November: OpenAI closed a first tranche near 11 billion dollars on November 6 at about 1.25 trillion dollars, short of September's target, and Anthropic priced its initial public offering on November 18 above its marketed range, raising 81.3 billion dollars, the largest on record, and began trading November 19 near 1.5 trillion dollars. Nvidia, the build-out's chip supplier, lost chief executive Jensen Huang to resignation on November 12 during a board investigation, then reinstated him on November 23 while that investigation continued.`,
     direction: 'earlier',
     asOf: '2026-11-30',
     sources: [
@@ -182,10 +182,11 @@ export const leadingIndicators: LeadingIndicator[] = [
         url: 'https://thenextweb.com/news/jensen-huang-resigns-as-nvidia-ceo-after-33-years-effective-immediately',
       },
       {
-        author: 'CNBC',
-        title: 'Nvidia reinstates Jensen Huang as CEO days after ouster, following Trump intervention',
+        author: 'Capoot, A. and Mody, S.',
+        title: 'Jensen Huang reinstated as Nvidia CEO. Stock skyrockets 31%',
         publisher: 'CNBC',
         year: 2026,
+        url: 'https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html',
       },
     ],
     updates: [
@@ -219,7 +220,7 @@ export const leadingIndicators: LeadingIndicator[] = [
         date: '2026-11-30',
         summary: 'Added that Nvidia reinstated Jensen Huang as chief executive on November 23, after his November 12 resignation, while the investigation continued. The Anthropic IPO sentence was slightly shortened.',
         sources: [
-          { author: 'CNBC', title: 'Nvidia reinstates Jensen Huang as CEO days after ouster, following Trump intervention', publisher: 'CNBC', year: 2026 },
+          { author: 'Capoot, A. and Mody, S.', title: 'Jensen Huang reinstated as Nvidia CEO. Stock skyrockets 31%', publisher: 'CNBC', year: 2026, url: 'https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html' },
         ],
       },
     ],
@@ -617,7 +618,7 @@ export const leadingIndicators: LeadingIndicator[] = [
     name: 'Export controls and compute governance',
     description: `Track US Bureau of Industry and Security rules on advanced chips and semiconductor equipment (the October 2022 and October 2023 rules and their successors), their enforcement and evasion, and compute-based regulatory thresholds such as the EU AI Act's 10^25 FLOP presumption of systemic risk. Watch the gap between the leading US and Chinese frontier models and whether reporting requirements for large training runs exist and are enforced.`,
     whyItMatters: `Compute is the one input to AI that is physical, concentrated and countable, so it is the lever governance has. Controls that widen the gap between leaders and followers change race dynamics and the number of actors who could close a self-improvement loop; controls that slip do the reverse. Compute reporting is also the precondition for any coordinated slowdown in a fast takeoff.`,
-    status: `The Biden administration's AI Diffusion Rule was rescinded before taking effect. Trump's December 2025 approval of H200-class chip sales to China took rule form on January 13, 2026: case-by-case review, a reported 25 percent fee and a 50 percent cap on Chinese-bound H200 output. Despite that approval, Nvidia disclosed on its November 17 earnings call that licensed Hopper-generation shipments to China had stopped entirely, with roughly 600,000 H200 chips reportedly stranded in Hong Kong; chief executive Jensen Huang, the industry's most vocal advocate for China access, resigned five days earlier amid an unrelated national-security investigation and was reinstated November 23 while it continued. A May 31, 2026 rule separately required a licence for advanced semiconductors, naming Blackwell, Rubin and MI350x. China's 23-technology export-control catalogue had its comment period close November 15 with no final rule issued.`,
+    status: `The Biden administration's AI Diffusion Rule was rescinded before taking effect. Trump's December 2025 approval of H200-class chip sales to China took rule form on January 13, 2026: case-by-case review, a reported 25 percent fee and a 50 percent cap on Chinese-bound H200 output. Despite that approval, Nvidia disclosed on its November 17 earnings call that licensed Hopper-generation shipments to China had stopped entirely, with roughly 600,000 H200 chips reportedly stranded in Hong Kong; chief executive Jensen Huang, the industry's most vocal advocate for China access, resigned five days earlier while a board investigation was open and was reinstated November 23 while it continued. A May 31, 2026 rule separately required a licence for advanced semiconductors, naming Blackwell, Rubin and MI350x. China's 23-technology export-control catalogue had its comment period close November 15 with no final rule issued.`,
     direction: 'mixed',
     asOf: '2026-11-30',
     sources: [
@@ -713,10 +714,11 @@ export const leadingIndicators: LeadingIndicator[] = [
         url: 'https://thenextweb.com/news/jensen-huang-resigns-as-nvidia-ceo-after-33-years-effective-immediately',
       },
       {
-        author: 'CNBC',
-        title: 'Nvidia reinstates Jensen Huang as CEO days after ouster, following Trump intervention',
+        author: 'Capoot, A. and Mody, S.',
+        title: 'Jensen Huang reinstated as Nvidia CEO. Stock skyrockets 31%',
         publisher: 'CNBC',
         year: 2026,
+        url: 'https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html',
       },
     ],
     updates: [
@@ -730,7 +732,7 @@ export const leadingIndicators: LeadingIndicator[] = [
       },
       {
         date: '2026-11-23',
-        summary: 'Added Nvidia\'s November 17 earnings-call disclosure that licensed Hopper-generation shipments to China had stopped entirely, with roughly 600,000 H200 chips reportedly stranded in Hong Kong, and Jensen Huang\'s resignation five days earlier amid an unrelated national-security investigation.',
+        summary: 'Added Nvidia\'s November 17 earnings-call disclosure that licensed Hopper-generation shipments to China had stopped entirely, with roughly 600,000 H200 chips reportedly stranded in Hong Kong, and Jensen Huang\'s resignation five days earlier, while a board investigation was open.',
         sources: [
           { author: 'Fox Business', title: 'Nvidia halts China AI chip shipments despite US approval', publisher: 'Fox Business', year: 2026, url: 'https://www.foxbusiness.com/fox-news-tech/nvidia-halts-china-ai-chip-shipments-despite-us-approval' },
           { author: 'The Next Web', title: 'Jensen Huang resigns as Nvidia CEO after 33 years, effective immediately', publisher: 'The Next Web', year: 2026, url: 'https://thenextweb.com/news/jensen-huang-resigns-as-nvidia-ceo-after-33-years-effective-immediately' },
@@ -738,9 +740,9 @@ export const leadingIndicators: LeadingIndicator[] = [
       },
       {
         date: '2026-11-30',
-        summary: 'Added that Nvidia chief executive Jensen Huang, who had resigned five days before the November 17 earnings call amid an unrelated national-security investigation, was reinstated on November 23 while it continued. The sentence on China\'s 23-technology export-control catalogue was shortened.',
+        summary: 'Added that Nvidia chief executive Jensen Huang, who had resigned five days before the November 17 earnings call while a board investigation was open, was reinstated on November 23 while it continued. The sentence on China\'s 23-technology export-control catalogue was shortened.',
         sources: [
-          { author: 'CNBC', title: 'Nvidia reinstates Jensen Huang as CEO days after ouster, following Trump intervention', publisher: 'CNBC', year: 2026 },
+          { author: 'Capoot, A. and Mody, S.', title: 'Jensen Huang reinstated as Nvidia CEO. Stock skyrockets 31%', publisher: 'CNBC', year: 2026, url: 'https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html' },
         ],
       },
     ],

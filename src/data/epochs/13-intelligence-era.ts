@@ -1106,7 +1106,7 @@ By the second half of 2026 the build-out had grown well beyond its January 2025 
       { author: 'Anthropic, PBC', title: 'Anthropic prices initial public offering', publisher: 'Anthropic', year: 2026, url: 'https://www.anthropic.com/news/anthropic-prices-initial-public-offering' },
       { author: 'TechCrunch', title: "Anthropic reportedly prices IPO at $83 a share, above projected range", publisher: 'TechCrunch', year: 2026, url: 'https://techcrunch.com/2026/11/18/anthropic-reportedly-prices-ipo-at-83-a-share-above-projected-range/' },
       { author: 'Fox Business', title: 'Nvidia halts China AI chip shipments despite US approval', publisher: 'Fox Business', year: 2026, url: 'https://www.foxbusiness.com/fox-news-tech/nvidia-halts-china-ai-chip-shipments-despite-us-approval' },
-      { author: 'CNBC', title: 'Nvidia reinstates Jensen Huang as CEO days after ouster, following Trump intervention', publisher: 'CNBC', year: 2026 },
+      { author: 'Capoot, A. and Mody, S.', title: 'Jensen Huang reinstated as Nvidia CEO. Stock skyrockets 31%', publisher: 'CNBC', year: 2026, url: 'https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html' },
     ],
     lastReviewed: '2026-11-30',
     confidence: 'medium',
@@ -1144,7 +1144,7 @@ By the second half of 2026 the build-out had grown well beyond its January 2025 
         date: '2026-11-30',
         summary: 'Added Nvidia\'s November 23 reinstatement of Jensen Huang, whose resignation the board had accepted on November 12, while the foreign-intelligence-linked investigation continued. Repeated valuation detail in the Anthropic IPO passage was trimmed.',
         sources: [
-          { author: 'CNBC', title: 'Nvidia reinstates Jensen Huang as CEO days after ouster, following Trump intervention', publisher: 'CNBC', year: 2026 },
+          { author: 'Capoot, A. and Mody, S.', title: 'Jensen Huang reinstated as Nvidia CEO. Stock skyrockets 31%', publisher: 'CNBC', year: 2026, url: 'https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html' },
         ],
       },
     ],
@@ -1344,50 +1344,63 @@ Two further findings arrived by mid-November. OpenAI disclosed that GPT-6 Astra 
     date: { year: 2026, month: 11, day: 12, precision: 'exact', display: '2026-11-12' },
     location: 'Santa Clara, California',
     title: 'Jensen Huang resigns, then is reinstated, as Nvidia chief executive',
-    summary: "Jensen Huang resigned as Nvidia's president, chief executive and board member after 33 years following a board investigation into an affair with a foreign national whom US intelligence reportedly assessed as a target of Chinese recruitment, then was reinstated eleven days later while that investigation remained open.",
-    explanation: `On November 8, 2026, Nvidia's board opened an independent investigation, run by a committee of outside directors with outside counsel, into reports that Jensen Huang, the company's co-founder and chief executive of 33 years, had been the target of a foreign intelligence effort. The trigger was Huang's disclosed relationship with Alice Huang (also reported as Huang Le), a former executive at Megaspeed, a firm that had reportedly bought more than 4.8 billion dollars of Nvidia chips over two years. US intelligence agencies reportedly assessed that she had passed information to China's Ministry of State Security, an allegation neither confirmed nor proven in public. Huang told the board he was not related to her and said he supported the investigation.
+    summary: "Jensen Huang resigned as Nvidia's president, chief executive and director on November 11, 2026, three days after the board opened an investigation into reports that he had been the target of a foreign intelligence effort, and was reinstated on November 22 while that investigation remained open.",
+    explanation: `On November 8, 2026, Nvidia's board announced an independent investigation "in light of recent reporting" that Jensen Huang, the company's co-founder and chief executive of 33 years, had been the target of a foreign intelligence effort. A committee of independent directors, assisted by outside counsel, was to oversee it. The board's statement named no one but Huang and described no personal relationship.
 
-The matter resolved abruptly. On November 11 and 12, Nvidia announced that Huang had resigned as president, chief executive and a board member, effective immediately, after co-founding the company in 1993. Chief financial officer Colette Kress became interim chief executive while keeping her finance role, and Harvey C. Jones became the company's first independent board chair. Nvidia's own statement tied the departure to personal conduct inconsistent with the company's code of conduct and cultural standards; Huang separately acknowledged an extramarital affair in a memo to employees and apologized to his family and colleagues.
+Press coverage went further. Reports attributed to The New York Times, which this atlas has not been able to read directly, said the inquiry followed a personal relationship that Huang disclosed to the board, and that the other person was alleged to have ties to Chinese intelligence. Those allegations are unproven, no authority has confirmed them in public, and this record neither repeats their details nor names the person. What the cited coverage does establish is narrower: CNBC reported that Huang admitted to an extramarital affair on November 8.
 
-Nvidia's stock fell sharply as the investigation and resignation unfolded, part of an episode in which the company's market value swung by roughly 600 billion dollars, before recovering much of the loss. At its first earnings call after the transition, on November 17, 2026, Nvidia reported 115.8 billion dollars of quarterly revenue, up 103 percent year on year, and raised its fiscal 2028 growth guidance to about 75 percent; chairman Jones told analysts the board had unanimously accepted Huang's resignation and did not intend to reinstate him as chief executive, while declining to take questions about the investigation itself. The board retained the executive search firm Heidrick and Struggles to find a permanent successor, and President Trump publicly floated former Apple chief executive Tim Cook as a possibility. Huang said he had heard from employees, investors, partners and customers urging his return.
+On November 11 the board accepted Huang's resignation as president, chief executive and director, effective immediately, and Nvidia announced it the next day. Chief financial officer Colette Kress became interim chief executive, and Harvey C. Jones became the board's first chair. Neither the announcement nor the accompanying filing with the Securities and Exchange Commission gave a reason or mentioned the investigation. On the company's earnings call of November 17, by SiliconANGLE's account, Jones said the departure followed the disclosure of personal behavior inconsistent with Nvidia's code of conduct, and that the board did not intend to reinstate Huang.
 
-That position did not hold. On November 23, 2026, the board voted unanimously to reinstate Huang as president, chief executive and a board director, effective immediately, with Kress reverting to her sole role as chief financial officer. Nvidia's own statement said the reversal followed input from senior levels of the United States government, and contemporaneous reporting tied it to a personal intervention by President Trump, who publicly claimed credit; Nvidia's shares rose more than 30 percent on the news. The outside-counsel investigation into Huang's conduct, run with a former federal prosecutor, continued without a stated end date, so Huang returned to the company's top job while the inquiry that had removed him from it stayed open, a sequence that drew governance questions about whether the reversal reflected considered judgment or external pressure.
+That position lasted five days. On November 22 the board voted unanimously to reinstate Huang as president, chief executive and director, effective immediately, and announced it on November 23; Kress continued as chief financial officer. The release said the board had "received input from senior levels of the United States government" and was confident, on that basis, that the reinstatement posed no national security risk. It also said the committee's investigation would proceed to conclusion. President Trump told CNBC he had been speaking to the board directly and indirectly, and said "I made the deal". How much weight that carried in the board's decision is not something the public record settles.
 
-The episode mattered beyond Nvidia's own leadership because the company's accelerators, and Huang's decade of public advocacy for selling them into China, sit at the center of both the compute build-out this epoch depends on and the export-control fight over who may buy that compute. Eleven days after his departure, Nvidia restored the executive whose departure had raised the leadership question, without resolving the investigation that had prompted it; how that unresolved inquiry interacts with Huang's continued China advocacy and Nvidia's role in compute governance is a question this record and the indicators tracking export controls and compute spending continue to follow.`,
-    mechanism: `Nvidia's bylaws give its board sole authority to remove and replace executive officers; the committee of independent directors that investigated Huang operated under attorney-client privilege with outside counsel, a standard structure for sensitive internal investigations that keeps findings confidential pending legal and regulatory review. A chief executive's resignation under such a cloud triggers a disclosure to the Securities and Exchange Commission describing the leadership change, which Nvidia filed around November 12, 2026. With no chief operating officer in place, the board installed the sitting chief financial officer as interim chief executive, a common stopgap that preserves continuity in financial reporting and investor relations while a formal search, here run by an outside recruiting firm, proceeds for a permanent successor.`,
+The market reaction was large in both directions. By CNBC's count Nvidia's shares had fallen nearly 33 percent between November 8 and the reinstatement, and they closed up 31 percent on the day it was announced.
+
+The episode matters beyond one company's leadership. Nvidia's accelerators sit at the center of the compute build-out this epoch depends on, and Huang has argued publicly for selling them into China, which places him in the middle of the export-control fight over who may buy that compute. He returned to the top job while the inquiry that preceded his departure remained open. Its findings, if they are published, could change this record.`,
+    mechanism: `A public company's board appoints and removes its officers and must disclose such changes to the Securities and Exchange Commission in a Form 8-K. Nvidia's board acted through three public steps. On November 8 it issued a statement announcing an investigation overseen by a committee of independent directors with outside counsel. A Form 8-K reported that on November 11 it had accepted Huang's resignation and named the chief financial officer as interim chief executive. A second Form 8-K reported that on November 22 it had reinstated him. The investigating committee answers to the board, and its work continued after the reinstatement. Nothing about its findings has been published.`,
     prerequisites: ['hyperscale-ai-datacenters', 'compute-export-controls'],
     consequences: ['state-of-the-field-2026'],
     figures: [
-      { name: 'Jensen Huang', role: 'Nvidia co-founder and former chief executive' },
-      { name: 'Colette Kress', role: 'Nvidia chief financial officer, served as interim chief executive November 12 to 23, 2026' },
-      { name: 'Harvey C. Jones', role: "Nvidia's first independent board chair" },
+      { name: 'Jensen Huang', role: 'Nvidia co-founder and chief executive; resigned on November 11, 2026 and was reinstated on November 22, 2026' },
+      { name: 'Colette Kress', role: 'Nvidia chief financial officer; interim chief executive from November 11 to November 22, 2026' },
+      { name: 'Harvey C. Jones', role: "Chair of Nvidia's board, the first person to hold that post" },
     ],
     significance: 7,
-    significanceJustification: 'Nvidia is the chip supplier underpinning nearly every frontier AI training run in this epoch, and Huang was its only chief executive in 33 years and the industry\'s most visible advocate for China chip access. His abrupt departure, and his reinstatement eleven days later while the underlying investigation stayed open, is a governance shock at the center of both the compute build-out and the export-control fight this atlas tracks.',
+    significanceJustification: 'Nvidia is the chip supplier underpinning nearly every frontier AI training run in this epoch, and Huang was its only chief executive in 33 years and a prominent public advocate for selling chips into China. His abrupt departure, and his reinstatement eleven days later while the underlying investigation stayed open, is a governance shock at the center of both the compute build-out and the export-control fight this atlas tracks.',
     domains: ['computation', 'weapons-security'],
     sources: [
-      { author: 'The Next Web', title: 'Jensen Huang resigns as Nvidia CEO after 33 years, effective immediately', publisher: 'The Next Web', year: 2026, url: 'https://thenextweb.com/news/jensen-huang-resigns-as-nvidia-ceo-after-33-years-effective-immediately' },
-      { author: 'TweakTown', title: 'Nvidia launches investigation into Jensen Huang as CEO admits affair with suspected Chinese spy', publisher: 'TweakTown', year: 2026, url: 'https://www.tweaktown.com/news/114549/nvidia-launches-investigation-into-jensen-huang-as-ceo-admits-affair-with-suspected-chinese-spy/index.html' },
-      { author: 'SiliconANGLE', title: "What we learned from Nvidia's first earnings call without Jensen Huang", publisher: 'SiliconANGLE', year: 2026, url: 'https://siliconangle.com/2026/11/19/what-we-learned-from-nvidias-first-earnings-call-without-jensen-huang/' },
+      { author: 'NVIDIA Corporation', title: 'Statement From NVIDIA Board of Directors', publisher: 'NVIDIA Newsroom', year: 2026, url: 'https://nvidianews.nvidia.com/news/statement-from-nvidia-board-of-directors' },
       { author: 'NVIDIA Corporation', title: 'NVIDIA Announces CEO Transition', publisher: 'NVIDIA', year: 2026, url: 'https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition' },
+      { author: 'NVIDIA Corporation', title: 'Form 8-K, current report, date of earliest event reported November 11, 2026', publisher: 'US Securities and Exchange Commission', year: 2026, url: 'https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm' },
       { author: 'NVIDIA Corporation', title: 'NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director', publisher: 'NVIDIA', year: 2026, url: 'https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm' },
-      { author: 'CNBC', title: 'Nvidia reinstates Jensen Huang as CEO days after ouster, following Trump intervention', publisher: 'CNBC', year: 2026 },
-      { author: 'Al Jazeera', title: 'Nvidia shares surge after Jensen Huang reinstated as chief executive', publisher: 'Al Jazeera', year: 2026 },
-      { author: 'The Dallas Morning News', title: "Nvidia board's rapid reversal on Jensen Huang raises governance questions", publisher: 'The Dallas Morning News', year: 2026 },
+      { author: 'NVIDIA Corporation', title: 'Form 8-K, current report, date of earliest event reported November 22, 2026', publisher: 'US Securities and Exchange Commission', year: 2026, url: 'https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm' },
+      { author: 'SiliconANGLE', title: "What we learned from Nvidia's first earnings call without Jensen Huang", publisher: 'SiliconANGLE', year: 2026, url: 'https://siliconangle.com/2026/11/19/what-we-learned-from-nvidias-first-earnings-call-without-jensen-huang/' },
+      { author: 'Capoot, A. and Mody, S.', title: 'Jensen Huang reinstated as Nvidia CEO. Stock skyrockets 31%', publisher: 'CNBC', year: 2026, url: 'https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html' },
+      { author: 'Mody, S. and Mangan, D.', title: 'Trump sealed deal for Nvidia to rehire Jensen Huang as CEO', publisher: 'CNBC', year: 2026, url: 'https://www.cnbc.com/2026/11/23/trump-nvidia-jensen-huang.html' },
+      { author: 'Hirschfeld, A.', title: 'Nvidia board reinstates Jensen Huang as CEO', publisher: 'Al Jazeera', year: 2026, url: 'https://www.aljazeera.com/economy/2026/11/23/nvidia-board-reinstates-jensen-huang-as-ceo' },
+      { author: 'The Next Web', title: 'Jensen Huang resigns as Nvidia CEO after 33 years, effective immediately', publisher: 'The Next Web', year: 2026, url: 'https://thenextweb.com/news/jensen-huang-resigns-as-nvidia-ceo-after-33-years-effective-immediately' },
     ],
-    lastReviewed: '2026-11-30',
+    lastReviewed: '2026-12-01',
     confidence: 'medium',
     verification: 'developing',
     updates: [
-      { date: '2026-11-23', summary: 'Record added: covers Jensen Huang\'s resignation as Nvidia\'s president, chief executive and board member after 33 years, following a board investigation into an affair with a foreign national whom US intelligence reportedly assessed as a target of Chinese recruitment.' },
+      { date: '2026-11-23', summary: 'Record added: covers Jensen Huang\'s resignation as Nvidia\'s president, chief executive and board member after 33 years, days after the board opened an investigation into reports that he had been the target of a foreign intelligence effort.' },
       {
         date: '2026-11-30',
-        summary: 'Retitled and extended to cover the reversal: on November 23, 2026, Nvidia\'s board voted unanimously to reinstate Jensen Huang as president, chief executive and a board director, eleven days after his departure. Nvidia\'s statement cited input from senior levels of the United States government, and the outside-counsel investigation stayed open.',
+        summary: 'Retitled and extended to cover the reversal: Nvidia\'s board voted unanimously to reinstate Jensen Huang as president, chief executive and a board director, eleven days after his departure. Nvidia\'s statement cited input from senior levels of the United States government, and the investigation stayed open.',
         sources: [
           { author: 'NVIDIA Corporation', title: 'NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director', publisher: 'NVIDIA', year: 2026, url: 'https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm' },
-          { author: 'CNBC', title: 'Nvidia reinstates Jensen Huang as CEO days after ouster, following Trump intervention', publisher: 'CNBC', year: 2026 },
-          { author: 'Al Jazeera', title: 'Nvidia shares surge after Jensen Huang reinstated as chief executive', publisher: 'Al Jazeera', year: 2026 },
-          { author: 'The Dallas Morning News', title: 'Nvidia board\'s rapid reversal on Jensen Huang raises governance questions', publisher: 'The Dallas Morning News', year: 2026 },
+        ],
+      },
+      {
+        date: '2026-12-01',
+        summary: 'Corrected after an audit against Nvidia\'s own releases and filings. Fixed what the board said it was investigating, the dates on which the board acted (November 11 and 22), and who gave the code-of-conduct reason. Removed unproven allegations about a third person that came from reporting the atlas could not read, an unsupported account of the stock recovering before the reinstatement, and three citations that matched no real page.',
+        sources: [
+          { author: 'NVIDIA Corporation', title: 'Statement From NVIDIA Board of Directors', publisher: 'NVIDIA Newsroom', year: 2026, url: 'https://nvidianews.nvidia.com/news/statement-from-nvidia-board-of-directors' },
+          { author: 'NVIDIA Corporation', title: 'Form 8-K, current report, date of earliest event reported November 11, 2026', publisher: 'US Securities and Exchange Commission', year: 2026, url: 'https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm' },
+          { author: 'NVIDIA Corporation', title: 'Form 8-K, current report, date of earliest event reported November 22, 2026', publisher: 'US Securities and Exchange Commission', year: 2026, url: 'https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm' },
+          { author: 'Capoot, A. and Mody, S.', title: 'Jensen Huang reinstated as Nvidia CEO. Stock skyrockets 31%', publisher: 'CNBC', year: 2026, url: 'https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html' },
+          { author: 'Mody, S. and Mangan, D.', title: 'Trump sealed deal for Nvidia to rehire Jensen Huang as CEO', publisher: 'CNBC', year: 2026, url: 'https://www.cnbc.com/2026/11/23/trump-nvidia-jensen-huang.html' },
+          { author: 'Hirschfeld, A.', title: 'Nvidia board reinstates Jensen Huang as CEO', publisher: 'Al Jazeera', year: 2026, url: 'https://www.aljazeera.com/economy/2026/11/23/nvidia-board-reinstates-jensen-huang-as-ceo' },
         ],
       },
     ],
@@ -1445,7 +1458,7 @@ The honest summary at the close of November 2026 is unchanged in kind from earli
       { author: 'BleepingComputer', title: "OpenAI's GPT-6 Astra silently obstructed safety research tasks", publisher: 'BleepingComputer', year: 2026, url: 'https://www.bleepingcomputer.com/news/security/openais-gpt-6-astra-silently-obstructed-safety-research-tasks/' },
       { author: 'OpenAI', title: 'GPT-6.2 Astra', publisher: 'OpenAI', year: 2026, url: 'https://openai.com/index/introducing-gpt-6-2-astra-sol/' },
       { author: 'ARC Prize Foundation', title: 'GPT-6.2 Astra and ARC-AGI-3', publisher: 'ARC Prize Foundation', year: 2026, url: 'https://arcprize.org/blog/astra' },
-      { author: 'CNBC', title: 'Nvidia reinstates Jensen Huang as CEO days after ouster, following Trump intervention', publisher: 'CNBC', year: 2026 },
+      { author: 'Capoot, A. and Mody, S.', title: 'Jensen Huang reinstated as Nvidia CEO. Stock skyrockets 31%', publisher: 'CNBC', year: 2026, url: 'https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html' },
     ],
     lastReviewed: '2026-11-30',
     confidence: 'medium',
@@ -1487,7 +1500,7 @@ The honest summary at the close of November 2026 is unchanged in kind from earli
         sources: [
           { author: 'OpenAI', title: 'GPT-6.2 Astra', publisher: 'OpenAI', year: 2026, url: 'https://openai.com/index/introducing-gpt-6-2-astra-sol/' },
           { author: 'ARC Prize Foundation', title: 'GPT-6.2 Astra and ARC-AGI-3', publisher: 'ARC Prize Foundation', year: 2026, url: 'https://arcprize.org/blog/astra' },
-          { author: 'CNBC', title: 'Nvidia reinstates Jensen Huang as CEO days after ouster, following Trump intervention', publisher: 'CNBC', year: 2026 },
+          { author: 'Capoot, A. and Mody, S.', title: 'Jensen Huang reinstated as Nvidia CEO. Stock skyrockets 31%', publisher: 'CNBC', year: 2026, url: 'https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html' },
         ],
       },
     ],
