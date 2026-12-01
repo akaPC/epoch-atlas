@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
-import { useFocusLabel } from '@/app/state/FocusContext';
+import { useFocusLabel, useNotFound } from '@/app/state/FocusContext';
 
 export default function NotFound() {
   useFocusLabel('ATLAS // NO RECORD', 'Not found');
+  useNotFound();
   return (
     <div className="panel brackets brackets--red p-8">
       <div className="index-label index-label--red">404 // NO RECORD AT THIS ADDRESS</div>

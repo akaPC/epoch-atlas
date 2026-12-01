@@ -27,7 +27,7 @@ const KIND_COLOR: Record<string, string> = {
 };
 
 export default function SearchPage() {
-  useFocusLabel('ATLAS // SEARCH', 'Search');
+  useFocusLabel('ATLAS // SEARCH', 'Search', 'Full-text search across every event, epoch, forecast model, definition, indicator, field, projection and convergence in Epoch Atlas.');
   const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
   const urlQuery = params.get('q') ?? '';

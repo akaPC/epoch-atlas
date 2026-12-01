@@ -4,9 +4,10 @@ import { Card } from '@/components/Card';
 import { Stat } from '@/components/Stat';
 import { useFocusLabel } from '@/app/state/FocusContext';
 import { stats } from '@/data/stats';
+import { SITE_DESCRIPTION } from '@/data/site';
 
 export default function Home() {
-  useFocusLabel('ATLAS // OVERVIEW');
+  useFocusLabel('ATLAS // OVERVIEW', undefined, SITE_DESCRIPTION);
   return (
     <>
       <Hero

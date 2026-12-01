@@ -22,7 +22,7 @@ const scenarioOrder: Scenario[] = ['slow', 'moderate', 'fast'];
 const dirClass = { earlier: 'text-red', later: 'text-cyan', mixed: 'text-amber', unchanged: 'text-secondary' } as const;
 
 export default function Threshold() {
-  useFocusLabel('02 // THE THRESHOLD', 'The Threshold');
+  useFocusLabel('02 // THE THRESHOLD', 'The Threshold', 'Eight forecast models for AGI and ASI arrival, an ensemble with editable weights, three takeoff scenarios, and the leading indicators that would move the estimate.');
   // Suspends until the forecasts chunk has loaded; the view below receives it as props.
   return <ThresholdView {...readForecasts()} />;
 }

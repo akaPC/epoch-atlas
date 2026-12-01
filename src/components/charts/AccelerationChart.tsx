@@ -41,7 +41,7 @@ export function AccelerationChart({ points }: { points: IntervalPoint[] }) {
 
   return (
     <div ref={ref} className="w-full">
-      <svg width={width} height={HEIGHT} role="img" aria-label="Interval between high-significance events over time, both axes logarithmic" className="block">
+      <svg style={{ visibility: size.width ? 'visible' : 'hidden' }} width={width} height={HEIGHT} role="img" aria-label="Interval between high-significance events over time, both axes logarithmic" className="block">
         <g transform={`translate(${M.left},${M.top})`}>
           {yTicks.map((t) => (
             <g key={t} transform={`translate(0,${y(t)})`}>

@@ -172,7 +172,7 @@ export function DependencyGraph({ epochs, events, initialSelected }: { epochs: E
         </span>
       </div>
       <div ref={ref} className="w-full overflow-hidden">
-        <svg ref={svgRef} width={width} height={HEIGHT} role="img" aria-label="Force-directed dependency graph of technological events" className="block">
+        <svg style={{ visibility: size.width ? 'visible' : 'hidden' }} ref={svgRef} width={width} height={HEIGHT} role="img" aria-label="Force-directed dependency graph of technological events" className="block">
           <g ref={gRef} />
         </svg>
       </div>

@@ -31,9 +31,9 @@ for (const [route, title] of ROUTES) {
   });
 }
 
-test('deep link survives via 404 fallback', async ({ page }) => {
+test('a deep link is served as its own page', async ({ page }) => {
   const res = await page.goto('./record/events/oldowan-tools');
-  expect(res?.status()).toBeLessThan(500);
+  expect(res?.status()).toBe(200);
   await expect(page.locator('main h1').first()).toContainText(/Oldowan/i);
 });
 

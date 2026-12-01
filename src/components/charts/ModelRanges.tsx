@@ -33,7 +33,7 @@ export function ModelRanges({ models, weights, ensemble, kind }: { models: Forec
 
   return (
     <div ref={ref} className="w-full">
-      <svg width={width} height={height} role="img" aria-label={`Per-model ${kind.toUpperCase()} arrival percentiles`} className="block">
+      <svg style={{ visibility: size.width ? 'visible' : 'hidden' }} width={width} height={height} role="img" aria-label={`Per-model ${kind.toUpperCase()} arrival percentiles`} className="block">
         <g transform={`translate(${M.left},${M.top})`}>
           {[2030, 2050, 2075, 2100, 2125].map((t) => (
             <g key={t} transform={`translate(${x(t)},0)`}>

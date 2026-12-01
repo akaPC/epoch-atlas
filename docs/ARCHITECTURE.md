@@ -56,7 +56,18 @@ Events and leading indicators carry an optional `updates` array: one dated note 
 
 ## Build pipeline (CI)
 
-On every push to `main`: `npm ci`, install Chromium, `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build`, `npm run e2e` (against `vite preview`), `lhci autorun` (home page and one event page), upload `dist/` as a Pages artifact, deploy. `dist/404.html` is a copy of `index.html` so deep links resolve on GitHub Pages. A second build with `ATLAS_BASE=/` is uploaded and deployed to Cloudflare Workers by the `deploy-cloudflare` job when credentials are present; Workers' `not_found_handling: single-page-application` serves deep links there. The base path flows from `ATLAS_BASE` into Vite's `base`, the router basename (`import.meta.env.BASE_URL`), the PWA manifest and the service worker fallback.
+On every push to `main`: `npm ci`, install Chromium, `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build`, `npm run e2e` (against `vite preview`, so the tests exercise the prerendered pages and their hydration), `lhci autorun` (home page and one event page), upload `dist/` as a Pages artifact, deploy. A second build with `ATLAS_BASE=/` is uploaded and deployed to Cloudflare Workers by the `deploy-cloudflare` job when credentials are present. The base path flows from `ATLAS_BASE` into Vite's `base`, the router basename (`import.meta.env.BASE_URL`), the PWA manifest and the service worker fallback.
+
+## Prerendering
+
+`npm run build` runs three steps after validation: the client build into `dist/`, a server build of `src/entry-server.tsx` into `dist-ssr/`, and `scripts/prerender.ts`.
+
+- The server entry renders one route with React's streaming renderer and waits for everything it suspends on (the lazy route component and the record chunks) before emitting HTML. Pages declare their title and description through `useFocusLabel`; while prerendering those go to a head collector (`HeadContext`), and in the browser the same hook updates the title, description, canonical link and Open Graph tags after each navigation.
+- The prerender script lists every route from the data (home, the Record views, 13 epochs, every event, 11 domain lenses, the Threshold, the Horizon views, 14 fields, changes, methodology, about), renders each one, fills the head, adds `modulepreload` hints for the page's own chunks (looked up in Vite's build manifest), and writes `dist/<route>.html`. GitHub Pages, Cloudflare and `vite preview` all answer `/<route>` with that file and status 200. A route that is also a folder of other pages (`/record`, `/horizon`, `/record/domains`) is written as `<route>/index.html` as well. `/sources` and `/search` get their head only and render in the browser. The build fails if a listed route renders the not-found panel or declares no title or description.
+- It also writes `shell.html` (the app with an empty root), `404.html` (the same shell; both hosts serve it with status 404 for unknown addresses, and the app then shows its not-found panel) and `sitemap.xml`. Canonical links, the sitemap and the feed always point at the GitHub Pages host (`src/data/site.ts`), on the mirror too.
+- `src/main.tsx` hydrates when the page was prerendered for exactly the current path and there is no query string; otherwise it renders from scratch. The first client render must therefore match the server: the scenario starts at its default and the stored choice is applied in an effect, the clock is empty until mounted, and charts stay hidden until their container has been measured.
+- The service worker precaches the shell and serves `shell.html` for navigations, so repeat visits render in the browser from cached code. Prerendered pages are for first visits, crawlers and link previews.
+- `public/og.png` is the one social preview image, drawn by `npm run og` (`scripts/og-image.mjs`) and committed.
 
 ### Weekly refresh promotion
 

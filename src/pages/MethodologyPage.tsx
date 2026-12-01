@@ -3,7 +3,7 @@ import { useFocusLabel } from '@/app/state/FocusContext';
 import Methodology from '@/content/methodology.mdx';
 
 export default function MethodologyPage() {
-  useFocusLabel('ATLAS // METHODOLOGY', 'Methodology');
+  useFocusLabel('ATLAS // METHODOLOGY', 'Methodology', 'How Epoch Atlas is built: the standards for historical records, the forecasting approach and its known failure modes, and how projections are bounded.');
   return (
     <>
       <SectionHeader as="h1" index="//" code="METHODOLOGY" title="How the atlas is built, and where it fails" subtitle="The forecasting approach, its known failure modes, the historical track record of forecasting, and a standing invitation to disagree." />

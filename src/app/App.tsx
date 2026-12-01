@@ -24,38 +24,47 @@ const ChangesPage = lazy(() => import('@/pages/ChangesPage'));
 const MethodologyPage = lazy(() => import('@/pages/MethodologyPage'));
 const AboutPage = lazy(() => import('@/pages/AboutPage'));
 
+/** Providers and routes, without a router: the browser and the prerenderer each supply their own. */
+export function AppRoutes() {
+  return (
+    <ScenarioProvider>
+      <FocusProvider>
+        <SearchProvider>
+          <Routes>
+            <Route element={<Shell />}>
+              <Route index element={<Home />} />
+              <Route path="record" element={<RecordIndex />} />
+              <Route path="record/epochs/:epochId" element={<EpochPage />} />
+              <Route path="record/events/:eventId" element={<EventPage />} />
+              <Route path="record/graph" element={<GraphPage />} />
+              <Route path="record/domains" element={<DomainsPage />} />
+              <Route path="record/domains/:domain" element={<DomainsPage />} />
+              <Route path="record/acceleration" element={<AccelerationPage />} />
+              <Route path="threshold" element={<Threshold />} />
+              <Route path="horizon" element={<HorizonIndex />} />
+              <Route path="horizon/fields/:fieldId" element={<FieldPage />} />
+              <Route path="horizon/convergence" element={<ConvergencePage />} />
+              <Route path="horizon/lifespan" element={<LifespanPage />} />
+              <Route path="search" element={<SearchPage />} />
+              <Route path="sources" element={<SourcesPage />} />
+              <Route path="changes" element={<ChangesPage />} />
+              <Route path="methodology" element={<MethodologyPage />} />
+              <Route path="about" element={<AboutPage />} />
+              <Route path="*" element={<NotFound />} />
+            </Route>
+          </Routes>
+        </SearchProvider>
+      </FocusProvider>
+    </ScenarioProvider>
+  );
+}
+
+export const ROUTER_BASENAME = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 export function App() {
   return (
-    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-      <ScenarioProvider>
-        <FocusProvider>
-          <SearchProvider>
-            <Routes>
-              <Route element={<Shell />}>
-                <Route index element={<Home />} />
-                <Route path="record" element={<RecordIndex />} />
-                <Route path="record/epochs/:epochId" element={<EpochPage />} />
-                <Route path="record/events/:eventId" element={<EventPage />} />
-                <Route path="record/graph" element={<GraphPage />} />
-                <Route path="record/domains" element={<DomainsPage />} />
-                <Route path="record/domains/:domain" element={<DomainsPage />} />
-                <Route path="record/acceleration" element={<AccelerationPage />} />
-                <Route path="threshold" element={<Threshold />} />
-                <Route path="horizon" element={<HorizonIndex />} />
-                <Route path="horizon/fields/:fieldId" element={<FieldPage />} />
-                <Route path="horizon/convergence" element={<ConvergencePage />} />
-                <Route path="horizon/lifespan" element={<LifespanPage />} />
-                <Route path="search" element={<SearchPage />} />
-                <Route path="sources" element={<SourcesPage />} />
-                <Route path="changes" element={<ChangesPage />} />
-                <Route path="methodology" element={<MethodologyPage />} />
-                <Route path="about" element={<AboutPage />} />
-                <Route path="*" element={<NotFound />} />
-              </Route>
-            </Routes>
-          </SearchProvider>
-        </FocusProvider>
-      </ScenarioProvider>
+    <BrowserRouter basename={ROUTER_BASENAME}>
+      <AppRoutes />
     </BrowserRouter>
   );
 }

@@ -29,7 +29,7 @@ export function FanChart({ data, active, onActivate, label }: Props) {
 
   return (
     <div ref={ref} className="w-full">
-      <svg width={width} height={HEIGHT} role="img" aria-label={`${label} capability index 2026 to 2126 under slow, moderate and fast takeoff, with confidence bands`} className="block">
+      <svg style={{ visibility: size.width ? 'visible' : 'hidden' }} width={width} height={HEIGHT} role="img" aria-label={`${label} capability index 2026 to 2126 under slow, moderate and fast takeoff, with confidence bands`} className="block">
         <g transform={`translate(${M.left},${M.top})`}>
           {[0, 25, 50, 75, 100].map((t) => (
             <g key={t} transform={`translate(0,${y(t)})`}>

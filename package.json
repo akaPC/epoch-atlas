@@ -10,7 +10,7 @@
     "predev": "npm run generate",
     "dev": "vite",
     "validate": "tsx scripts/validate-data.ts && npm run generate",
-    "build": "npm run validate && vite build && cp dist/index.html dist/404.html && tsx scripts/check-bundle.ts",
+    "build": "npm run validate && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && tsx scripts/prerender.ts && tsx scripts/check-bundle.ts",
     "preview": "vite preview",
     "build:cf": "ATLAS_BASE=/ npm run build",
     "deploy:cf": "npm run build:cf && wrangler deploy",
@@ -22,7 +22,8 @@
     "e2e": "playwright test",
     "screenshots": "playwright test --config playwright.screenshots.config.ts",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "og": "node scripts/og-image.mjs"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.3.0",

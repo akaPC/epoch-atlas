@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { SCENARIOS, type Scenario } from '@/data/constants';
 
 interface ScenarioState {
@@ -9,18 +9,27 @@ interface ScenarioState {
 const ScenarioContext = createContext<ScenarioState | null>(null);
 const STORAGE_KEY = 'epoch-atlas:scenario';
 
-function readInitial(): Scenario {
+const DEFAULT_SCENARIO: Scenario = 'moderate';
+
+function readStored(): Scenario | null {
   try {
     const v = window.localStorage.getItem(STORAGE_KEY);
     if (v && (SCENARIOS as readonly string[]).includes(v)) return v as Scenario;
   } catch {
     /* storage unavailable */
   }
-  return 'moderate';
+  return null;
 }
 
 export function ScenarioProvider({ children }: { children: ReactNode }) {
-  const [scenario, setState] = useState<Scenario>(readInitial);
+  // Prerendered pages are built with the default scenario, so the first client render must
+  // match it. The stored choice is applied right after hydration.
+  const [scenario, setState] = useState<Scenario>(DEFAULT_SCENARIO);
+  useEffect(() => {
+    const stored = readStored();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reading browser storage after hydration
+    if (stored && stored !== DEFAULT_SCENARIO) setState(stored);
+  }, []);
   const setScenario = useCallback((s: Scenario) => {
     setState(s);
     try {

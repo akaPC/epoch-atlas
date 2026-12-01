@@ -6,7 +6,7 @@ import About from '@/content/about.mdx';
 import { stats } from '@/data/stats';
 
 export default function AboutPage() {
-  useFocusLabel('ATLAS // ABOUT', 'About');
+  useFocusLabel('ATLAS // ABOUT', 'About', 'What Epoch Atlas is, how it is built and kept current, and how to contribute.');
   return (
     <>
       <SectionHeader as="h1" index="//" code="ABOUT" title="About Epoch Atlas" subtitle="What it is, how it is built, and how to contribute." />

@@ -6,7 +6,7 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 
 export default tseslint.config(
-  { ignores: ['dist', 'dev-dist', 'node_modules', 'playwright-report', 'test-results', '.lighthouseci', 'docs', 'src/data/generated'] },
+  { ignores: ['dist', 'dist-ssr', 'dev-dist', 'node_modules', 'playwright-report', 'test-results', '.lighthouseci', 'docs', 'src/data/generated'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
@@ -50,6 +50,10 @@ export default tseslint.config(
   {
     files: ['*.config.{js,ts}', '*.cjs', 'scripts/**/*.ts', 'tests/**/*.ts'],
     languageOptions: { globals: { ...globals.node } },
+  },
+  {
+    files: ['scripts/**/*.mjs'],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
   },
   {
     files: ['**/*.cjs'],

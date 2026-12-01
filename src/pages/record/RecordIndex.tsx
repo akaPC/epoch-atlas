@@ -8,7 +8,7 @@ import { Stat } from '@/components/Stat';
 import { stats } from '@/data/stats';
 
 export default function RecordIndex() {
-  useFocusLabel('01 // THE RECORD', 'The Record');
+  useFocusLabel('01 // THE RECORD', 'The Record', 'Thirteen epochs of human technique, from the first stone tools to the present, with every event, its mechanism, its prerequisites and its sources on one timeline.');
   const sig8 = eventsSorted.filter((e) => e.significance >= 8).length;
   return (
     <>

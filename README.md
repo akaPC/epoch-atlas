@@ -40,7 +40,7 @@ Quality gates, all of which run in CI on every push to `main`:
 npm run lint        # ESLint: typescript-eslint, react-hooks, jsx-a11y
 npm run typecheck   # tsc --noEmit, strict
 npm run test        # Vitest: schema validity and content-completeness gates
-npm run build       # validates data, builds the search index, builds the site, copies 404.html
+npm run build       # validates data, generates the index files, builds client and server bundles, prerenders every page, checks the bundle budget
 npm run e2e         # Playwright: every route, search, scenario reflow, weight drag, axe on five pages
 npx lhci autorun    # Lighthouse thresholds: performance 90, accessibility 100, best practices 95, SEO 95
 ```
@@ -51,7 +51,7 @@ npx lhci autorun    # Lighthouse thresholds: performance 90, accessibility 100, 
 npm run deploy:cf
 ```
 
-This builds with `ATLAS_BASE=/` and runs `wrangler deploy` using `wrangler.jsonc` (Workers static assets with single-page-application fallback, which replaces the `404.html` trick used on Pages). CI also deploys to Cloudflare on every push to `main` when the `CLOUDFLARE_API_TOKEN` secret and `CLOUDFLARE_ACCOUNT_ID` variable are set; without them the job is skipped.
+This builds with `ATLAS_BASE=/` and runs `wrangler deploy` using `wrangler.jsonc` (Workers static assets; every route is a prerendered HTML file, and unknown addresses get `404.html` with status 404). CI also deploys to Cloudflare on every push to `main` when the `CLOUDFLARE_API_TOKEN` secret and `CLOUDFLARE_ACCOUNT_ID` variable are set; without them the job is skipped.
 
 ## Data model
 

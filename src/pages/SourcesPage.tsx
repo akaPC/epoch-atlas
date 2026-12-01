@@ -6,7 +6,7 @@ import { useFocusLabel } from '@/app/state/FocusContext';
 import { readCitations } from '@/data/load';
 
 export default function SourcesPage() {
-  useFocusLabel('ATLAS // SOURCES', 'Sources');
+  useFocusLabel('ATLAS // SOURCES', 'Sources', 'Every citation in Epoch Atlas, deduplicated and sorted by author, with back-links to the records that use it.');
   const citations = readCitations();
   const [filter, setFilter] = useState('');
   const [letter, setLetter] = useState<string>('');

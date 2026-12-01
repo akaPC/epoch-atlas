@@ -16,7 +16,7 @@ function median(xs: number[]): number {
 }
 
 export default function AccelerationPage() {
-  useFocusLabel('01 // ACCELERATION', 'Acceleration');
+  useFocusLabel('01 // ACCELERATION', 'Acceleration', 'The interval between high-significance technological events, computed from the atlas, and how it compresses across 3.3 million years.');
   const [threshold, setThreshold] = useState(8);
   const points = useMemo(() => computeIntervals(eventsSorted, threshold), [threshold]);
 

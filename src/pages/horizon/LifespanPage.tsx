@@ -36,7 +36,7 @@ const LONGEVITY: Record<Scenario, { label: string; expectancy: (birthYear: numbe
 
 export default function LifespanPage() {
   const { scenario } = useScenario();
-  useFocusLabel('03 // YOU IN 2076', 'You in 2076');
+  useFocusLabel('03 // YOU IN 2076', 'You in 2076', 'Enter a birth year to see which projected changes of the next hundred years fall inside a plausible lifespan under each longevity branch.');
   const [birthYear, setBirthYear] = useState(1990);
   const [branch, setBranch] = useState<Scenario>(scenario);
   const model = LONGEVITY[branch];

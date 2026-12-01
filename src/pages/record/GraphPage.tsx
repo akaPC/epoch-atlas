@@ -6,7 +6,7 @@ import { useFocusLabel } from '@/app/state/FocusContext';
 import { epochsSorted, eventsSorted } from '@/lib/record';
 
 export default function GraphPage() {
-  useFocusLabel('01 // DEPENDENCY GRAPH', 'Dependency graph');
+  useFocusLabel('01 // DEPENDENCY GRAPH', 'Dependency graph', 'Every prerequisite link between events in the atlas, drawn as a graph pinned to a hybrid time scale from the first stone tools to the present.');
   const [params] = useSearchParams();
   const initial = params.get('select') ?? undefined;
   const edges = eventsSorted.reduce((n, e) => n + e.prerequisites.length, 0);

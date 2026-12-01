@@ -6,13 +6,16 @@ function format(d: Date): string {
 }
 
 export function UtcClock() {
-  const [now, setNow] = useState(() => format(new Date()));
+  // Empty until mounted: the clock cannot be prerendered.
+  const [now, setNow] = useState('');
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the first tick, after hydration
+    setNow(format(new Date()));
     const id = window.setInterval(() => setNow(format(new Date())), 1000);
     return () => window.clearInterval(id);
   }, []);
   return (
-    <time className="font-mono text-[0.7rem] tracking-[0.12em] text-secondary" dateTime={now} aria-label="Current UTC time">
+    <time className="inline-block min-w-[10.5rem] font-mono text-[0.7rem] tracking-[0.12em] text-secondary" dateTime={now || undefined} aria-label="Current UTC time">
       {now}
     </time>
   );

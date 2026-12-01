@@ -13,7 +13,7 @@ import NotFound from '@/pages/NotFound';
 export default function EpochPage() {
   const { epochId = '' } = useParams();
   const listed = epochById.get(epochId);
-  useFocusLabel(listed ? `${pad2(listed.index)} // ${listed.code}` : 'RECORD // EPOCH', listed?.name);
+  useFocusLabel(listed ? `${pad2(listed.index)} // ${listed.code}` : 'RECORD // EPOCH', listed?.name, listed?.thesisLede);
   if (!listed) return <NotFound />;
   const { epoch } = readEpoch(listed.id);
   const evs = eventsForEpoch(epoch.id);

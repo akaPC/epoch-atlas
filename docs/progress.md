@@ -31,7 +31,8 @@ A new session should read this file first, then `docs/ARCHITECTURE.md` and `docs
       font, touch target and link text fixes). 34 e2e tests, including offline reading.
 - [x] M2 Change history. `updates` on events and indicators, 39 notes backfilled for four refreshes,
       `/changes` page, `/feed.xml`, updated markers, home page latest refresh panel. 40 e2e tests.
-- [ ] M3 Real pages (prerender)
+- [x] M3 Real pages. 347 prerendered pages with their own head, hydration, sitemap, robots, preview
+      image, Cloudflare 404 handling. 62 e2e tests. Lighthouse 100 on both measured pages.
 - [ ] M4 Source quality
 - [ ] M5 Refresh coverage
 - [ ] M6 Hardening

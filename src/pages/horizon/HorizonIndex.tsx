@@ -12,7 +12,7 @@ import { pad2 } from '@/lib/format';
 export default function HorizonIndex() {
   const { scenario } = useScenario();
   const meta = SCENARIO_LABELS[scenario];
-  useFocusLabel(`03 // THE HORIZON // ${meta.branch.toUpperCase()}`, 'The Horizon');
+  useFocusLabel(`03 // THE HORIZON // ${meta.branch.toUpperCase()}`, 'The Horizon', 'Fourteen fields projected across five windows from 2026 to 2126, each with three branches pinned to slow, moderate and fast takeoff scenarios.');
   const takeoff = atlas.takeoff.find((s) => s.id === scenario);
   const total = fields.reduce((n, f) => n + f.projections.length, 0);
 

@@ -17,7 +17,7 @@ const DECADES = [2030, 2040, 2050, 2060, 2070, 2080, 2090, 2100, 2110, 2120];
 export default function ConvergencePage() {
   const { scenario, setScenario } = useScenario();
   const meta = SCENARIO_LABELS[scenario];
-  useFocusLabel(`03 // CONVERGENCE // ${meta.branch.toUpperCase()}`, 'Convergence');
+  useFocusLabel(`03 // CONVERGENCE // ${meta.branch.toUpperCase()}`, 'Convergence', 'Where two or three fields mature at the same time: the mechanism, the expected decade under each takeoff scenario, and the present-day events each convergence depends on.');
   const sorted = [...readConvergences()].sort((a, b) => a.decade[scenario] - b.decade[scenario]);
 
   return (

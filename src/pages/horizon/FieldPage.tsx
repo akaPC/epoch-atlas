@@ -25,7 +25,7 @@ export default function FieldPage() {
   const urlWindow = (WINDOWS as readonly string[]).includes(params.get('window') ?? '') ? (params.get('window') as Window) : null;
   const [picked, setPicked] = useState<Window | null>(null);
   const window: Window = picked ?? urlWindow ?? '2030-2040';
-  useFocusLabel(listed ? `03 // ${listed.code} // ${window} // ${meta.branch.toUpperCase()}` : '03 // FIELD', listed?.name);
+  useFocusLabel(listed ? `03 // ${listed.code} // ${window} // ${meta.branch.toUpperCase()}` : '03 // FIELD', listed?.name, listed?.summary);
   if (!listed) return <NotFound />;
   const field = readField(listed.id);
   const projection = field.projections.find((p) => p.window === window && p.branch === scenario);

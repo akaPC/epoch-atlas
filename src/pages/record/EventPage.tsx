@@ -29,7 +29,7 @@ export default function EventPage() {
   const { eventId = '' } = useParams();
   const listed = eventById.get(eventId);
   const epoch = listed ? epochById.get(listed.epochId) : undefined;
-  useFocusLabel(epoch ? `${pad2(epoch.index)} // ${epoch.code} // ${listed?.date.display.toUpperCase()}` : 'RECORD // EVENT', listed?.title);
+  useFocusLabel(epoch ? `${pad2(epoch.index)} // ${epoch.code} // ${listed?.date.display.toUpperCase()}` : 'RECORD // EVENT', listed?.title, listed?.summary);
   if (!listed || !epoch) return <NotFound />;
   const event = readEpoch(listed.epochId).events.find((e) => e.id === listed.id);
   if (!event) return <NotFound />;

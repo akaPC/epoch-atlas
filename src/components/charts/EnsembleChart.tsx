@@ -49,7 +49,7 @@ export function EnsembleChart({ models, weights, agi, asi }: Props) {
 
   return (
     <div ref={ref} className="w-full">
-      <svg width={width} height={HEIGHT} role="img" aria-label="Cumulative probability of AGI and ASI arrival by year under the weighted ensemble" className="block">
+      <svg style={{ visibility: size.width ? 'visible' : 'hidden' }} width={width} height={HEIGHT} role="img" aria-label="Cumulative probability of AGI and ASI arrival by year under the weighted ensemble" className="block">
         <g transform={`translate(${M.left},${M.top})`}>
           {[0.25, 0.5, 0.75, 1].map((t) => (
             <g key={t} transform={`translate(0,${y(t)})`}>

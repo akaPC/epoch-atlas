@@ -123,7 +123,7 @@ export function Timeline({ epochs, events }: Props) {
         )}
       </div>
       <div ref={ref} className="w-full">
-        <svg
+        <svg style={{ visibility: size.width ? 'visible' : 'hidden' }}
           width={width}
           height={HEIGHT}
           role="img"

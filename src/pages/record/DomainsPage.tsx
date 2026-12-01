@@ -24,7 +24,7 @@ const DOMAIN_NOTES: Record<Domain, string> = {
 export default function DomainsPage() {
   const { domain } = useParams();
   const active = (DOMAINS as readonly string[]).includes(domain ?? '') ? (domain as Domain) : null;
-  useFocusLabel(active ? `01 // LENS // ${DOMAIN_LABELS[active].toUpperCase()}` : '01 // DOMAIN LENSES', active ? DOMAIN_LABELS[active] : 'Domain lenses');
+  useFocusLabel(active ? `01 // LENS // ${DOMAIN_LABELS[active].toUpperCase()}` : '01 // DOMAIN LENSES', active ? DOMAIN_LABELS[active] : 'Domain lenses', active ? `${DOMAIN_NOTES[active]} Every event in the atlas tagged ${DOMAIN_LABELS[active]}, by epoch.` : 'Read the record of technological history through eleven domain lenses, from energy and materials to computation and space.');
   const list = active ? eventsForDomain(active) : [];
 
   return (

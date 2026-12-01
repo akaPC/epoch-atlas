@@ -22,10 +22,16 @@ function gitHash(): string {
 const base = process.env.ATLAS_BASE ?? '/epoch-atlas/';
 
 /** Modules that hold record text; each becomes an on-demand chunk (see src/data/load.ts). */
+const BUILD_STAMP = String(Date.now());
+
 const DATA_MODULE = /\/src\/data\/(epochs\/|horizon\/|forecasts\/|generated\/(citations|changes))/;
 
 /** Fonts used above the fold on every page. Preloading them removes the swap reflow. */
-const PRELOAD_FONTS = [/barlow-condensed-latin-600-normal-.*\.woff2$/, /ibm-plex-sans-latin-400-normal-.*\.woff2$/, /jetbrains-mono-latin-400-normal-.*\.woff2$/];
+const PRELOAD_FONTS = [
+  /barlow-condensed-latin-600-normal-.*\.woff2$/,
+  /ibm-plex-sans-latin-400-normal-.*\.woff2$/,
+  /jetbrains-mono-latin-400-normal-.*\.woff2$/,
+];
 
 function preloadFonts(): Plugin {
   return {
@@ -38,7 +44,13 @@ function preloadFonts(): Plugin {
           .filter((file) => PRELOAD_FONTS.some((re) => re.test(file)))
           .map((file) => ({
             tag: 'link',
-            attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: `${base}${file}`, crossorigin: '' },
+            attrs: {
+              rel: 'preload',
+              as: 'font',
+              type: 'font/woff2',
+              href: `${base}${file}`,
+              crossorigin: '',
+            },
             injectTo: 'head' as const,
           }));
       },
@@ -46,11 +58,16 @@ function preloadFonts(): Plugin {
   };
 }
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   base,
   define: {
-    __BUILD_HASH__: JSON.stringify(process.env.GITHUB_SHA ? process.env.GITHUB_SHA.slice(0, 7) : gitHash()),
-    __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
+    __BUILD_HASH__: JSON.stringify(
+      process.env.GITHUB_SHA ? process.env.GITHUB_SHA.slice(0, 7) : gitHash(),
+    ),
+    // Date only: the client and server builds run seconds apart and must agree.
+    __BUILD_TIME__: JSON.stringify(
+      process.env.ATLAS_TODAY ?? new Date().toISOString().slice(0, 10),
+    ),
   },
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
@@ -82,9 +99,17 @@ export default defineConfig({
         // Precache the application shell only: code, styles, the Latin fonts and icons.
         // Record text (assets/data) and the search index are fetched on demand and kept
         // by the runtime caches below, so a page that has been read stays readable offline.
-        globPatterns: ['**/*.{js,css,svg,png,webmanifest}', 'index.html', 'assets/*-latin-[0-9][0-9][0-9]-normal-*.woff2'],
+        globPatterns: [
+          '**/*.{js,css,svg,webmanifest}',
+          'icon-*.png',
+          'assets/*-latin-[0-9][0-9][0-9]-normal-*.woff2',
+        ],
+        // shell.html (the app with an empty root) is written after this build by
+        // scripts/prerender.ts. Navigations fall back to it; prerendered pages are for
+        // first visits, crawlers and link previews and are not precached.
+        additionalManifestEntries: [{ url: 'shell.html', revision: BUILD_STAMP }],
         globIgnores: ['assets/data/**', 'search-index.json'],
-        navigateFallback: `${base}index.html`,
+        navigateFallback: `${base}shell.html`,
         navigateFallbackDenylist: [/\.[a-z0-9]+$/i],
         runtimeCaching: [
           {
@@ -108,21 +133,28 @@ export default defineConfig({
   ],
   build: {
     target: 'es2022',
+    // The prerenderer reads the manifest to preload each page's own chunks.
+    manifest: true,
     sourcemap: false,
     chunkSizeWarningLimit: 700,
-    rollupOptions: {
-      output: {
-        // Record text chunks go under assets/data/ so the service worker can tell them
-        // apart from application code.
-        chunkFileNames: (chunk) => {
-          const id = chunk.facadeModuleId ?? chunk.moduleIds[chunk.moduleIds.length - 1] ?? '';
-          return DATA_MODULE.test(id) ? 'assets/data/[name]-[hash].js' : 'assets/[name]-[hash].js';
+    // The server build (scripts/prerender.ts) keeps Rollup's defaults: its dependencies are external.
+    rollupOptions: isSsrBuild
+      ? {}
+      : {
+          output: {
+            // Record text chunks go under assets/data/ so the service worker can tell them
+            // apart from application code.
+            chunkFileNames: (chunk) => {
+              const id = chunk.facadeModuleId ?? chunk.moduleIds[chunk.moduleIds.length - 1] ?? '';
+              return DATA_MODULE.test(id)
+                ? 'assets/data/[name]-[hash].js'
+                : 'assets/[name]-[hash].js';
+            },
+            manualChunks: {
+              vendor: ['react', 'react-dom', 'react-router-dom'],
+              d3: ['d3'],
+            },
+          },
         },
-        manualChunks: {
-          vendor: ['react', 'react-dom', 'react-router-dom'],
-          d3: ['d3'],
-        },
-      },
-    },
   },
-});
+}));
