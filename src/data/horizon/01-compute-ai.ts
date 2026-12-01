@@ -84,7 +84,7 @@ Data centre electricity demand roughly doubles from the 2024 level of about 415 
       sources: [
         { author: 'Sevilla, J. et al.', title: 'Can AI Scaling Continue Through 2030?', publisher: 'Epoch AI', year: 2024, url: 'https://epoch.ai/blog/can-ai-scaling-continue-through-2030' },
         { author: 'International Energy Agency', title: 'Energy and AI', publisher: 'IEA', year: 2025, url: 'https://www.iea.org/reports/energy-and-ai' },
-        { author: 'Kwa, T. et al.', title: 'Measuring AI Ability to Complete Long Tasks', publisher: 'arXiv', year: 2025, url: 'https://arxiv.org/abs/2503.14499' },
+        { author: 'Kwa, T. et al.', title: 'Measuring AI Ability to Complete Long Software Tasks', publisher: 'arXiv', year: 2025, url: 'https://arxiv.org/abs/2503.14499' },
       ],
     },
     {
@@ -553,7 +553,7 @@ Human beings exist in the scenario as a protected population, as heavily modifie
     { author: 'Lloyd, S.', title: 'Ultimate physical limits to computation', publisher: 'Nature', year: 2000, url: 'https://doi.org/10.1038/35023282' },
     { author: 'Sevilla, J. et al.', title: 'Compute Trends Across Three Eras of Machine Learning', publisher: 'arXiv', year: 2022, url: 'https://arxiv.org/abs/2202.05924' },
     { author: 'Ho, A. et al.', title: 'Algorithmic progress in language models', publisher: 'arXiv', year: 2024, url: 'https://arxiv.org/abs/2403.05812' },
-    { author: 'Kwa, T. et al.', title: 'Measuring AI Ability to Complete Long Tasks', publisher: 'arXiv', year: 2025, url: 'https://arxiv.org/abs/2503.14499' },
+    { author: 'Kwa, T. et al.', title: 'Measuring AI Ability to Complete Long Software Tasks', publisher: 'arXiv', year: 2025, url: 'https://arxiv.org/abs/2503.14499' },
     { author: 'International Energy Agency', title: 'Energy and AI', publisher: 'IEA', year: 2025, url: 'https://www.iea.org/reports/energy-and-ai' },
     { author: 'IEEE', title: 'International Roadmap for Devices and Systems (IRDS), 2023 edition', publisher: 'IEEE', year: 2023, url: 'https://irds.ieee.org/' },
     { author: 'Bengio, Y. et al.', title: 'International AI Safety Report 2025', publisher: 'UK Department for Science, Innovation and Technology', year: 2025, url: 'https://www.gov.uk/government/publications/international-ai-safety-report-2025' },

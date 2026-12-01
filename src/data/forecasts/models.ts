@@ -503,7 +503,7 @@ ASI in this frame is when systems exceed the best humans on evaluations designed
     sources: [
       {
         author: 'Kwa, T. et al.',
-        title: 'Measuring AI Ability to Complete Long Tasks',
+        title: 'Measuring AI Ability to Complete Long Software Tasks',
         publisher: 'METR, arXiv',
         year: 2025,
         url: 'https://arxiv.org/abs/2503.14499',
@@ -856,7 +856,7 @@ ASI follows quickly by construction. Once the loop runs at full speed, the gap b
       },
       {
         author: 'Kwa, T. et al.',
-        title: 'Measuring AI Ability to Complete Long Tasks',
+        title: 'Measuring AI Ability to Complete Long Software Tasks',
         publisher: 'METR, arXiv',
         year: 2025,
         url: 'https://arxiv.org/abs/2503.14499',

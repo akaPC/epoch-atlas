@@ -40,11 +40,19 @@ A new session should read this file first, then `docs/ARCHITECTURE.md` and `docs
 - [x] M6 Hardening. Search shortcut registered before mount (flaky test fixed at its cause), en dash
       gate, file name gate, mirror drift workflow, axe on eight pages. 67 e2e tests, 38 unit tests.
 
+## Audit, 2026-12-01
+
+The intelligence-era events and the leading indicators were audited against their cited sources
+(`docs/audits/2026-12-01-intelligence-era-and-indicators.md`). 74 contradicted claims were corrected;
+308 statements without a supporting citation remain as a work list. The other twelve epochs, the
+forecast models and the Horizon fields have not been audited.
+
 ## For the owner
 
 - Done 2026-12-01: `docs/ROUTINE_PROMPT.md` was applied to the weekly routine at the owner's request.
   Its first run with the new prompt is Monday 2026-12-07; check that it writes `updates` entries, uses
   the review queue and settles the unresolved citations.
 - Add the `CLOUDFLARE_API_TOKEN` repo secret so CI can deploy the mirror.
-- Fifteen citations match no real page (`docs/CITATION_GAPS.md`, first section). The routine's
-  first task each week is to settle them.
+- Three citations are still unconfirmed (`docs/CITATION_GAPS.md`, first section), and the audit report
+  lists 308 statements that need a citation. The routine settles the first each week; it does not
+  yet know about the audit list (one sentence to add to `docs/ROUTINE_PROMPT.md` and the routine).
