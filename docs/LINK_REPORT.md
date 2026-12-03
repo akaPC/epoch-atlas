@@ -1,16 +1,16 @@
 # Link report
 
-Written by `scripts/check-links.ts`. Findings as of 2026-12-01. The check runs every week; this file changes only when the findings do.
+Written by `scripts/check-links.ts`. Findings as of 2026-12-03. The check runs every week; this file changes only when the findings do.
 
 ## Summary
 
 | Result | Links |
 | --- | --- |
-| Reachable | 541 |
+| Reachable | 569 |
 | Missing (404 or 410) | 0 |
 | Failed (server error, timeout or network error, after one retry) | 3 |
-| Refused the checker (cannot be judged automatically) | 61 |
-| Total distinct links | 605 |
+| Refused the checker (cannot be judged automatically) | 66 |
+| Total distinct links | 638 |
 
 ## Missing
 
@@ -59,6 +59,7 @@ These sites turn away automated requests. The links usually work in a browser; s
 | https://www.cambridge.org/us/universitypress/subjects/physics/history-philosophy-and-foundations-physics/space-telescope-study-nasa-science-technology-and-politics | 403 | The Hubble Space Telescope |
 | https://www.csis.org/analysis/choking-chinas-access-future-ai | 403 | United States restricts export of advanced AI chips to China |
 | https://www.datacenterdynamics.com/en/news/oracleopenai-drop-plans-to-expand-flagship-abilene-stargate-site-meta-in-talks-to-pick-up-crusoe-capacity-with-nvidias-help/ | 403 | Hyperscale AI datacenters and the compute build-out; State of the field, September 2026; Indicator: Energy and datacenter build-out |
+| https://www.electrive.com/2026/10/27/svolt-launches-series-production-of-its-semi-solid-state-battery/ | 403 | Solid-state batteries approach production; State of the field, September 2026 |
 | https://www.gao.gov/products/gao-24-106256 | 403 | Field: Space and Launch; Space and Launch 2026-2030 slow; Space and Launch 2026-2030 moderate |
 | https://www.harpercollins.com/products/dealers-of-lightning-michael-a-hiltzik | 403 | Epoch: The microprocessor and personal computing era; Ethernet; The Xerox Alto and the graphical user interface |
 | https://www.iea.org/news/data-centre-electricity-use-surged-in-2025-even-with-tightening-bottlenecks-driving-a-scramble-for-solutions | 403 | Hyperscale AI datacenters and the compute build-out; Indicator: Energy and datacenter build-out |
@@ -78,15 +79,20 @@ These sites turn away automated requests. The links usually work in a browser; s
 | https://www.nejm.org/doi/full/10.1056/NEJMoa2309676 | 403 | Casgevy: the first approved CRISPR therapy |
 | https://www.openphilanthropy.org/research/how-much-computational-power-does-it-take-to-match-the-human-brain/ | 403 | Model: Biological anchors |
 | https://www.openphilanthropy.org/research/some-background-on-our-views-regarding-advanced-artificial-intelligence/ | 403 | Definition: Transformative AI (TAI) |
+| https://www.openphilanthropy.org/research/what-a-compute-centric-framework-says-about-takeoff-speeds/ | 403 | Model: AI research acceleration model; Takeoff: Slow takeoff; Takeoff: Moderate takeoff (and 5 more) |
 | https://www.oreilly.com/library/view/revolution-in-the/0596007191/ | 403 | The Apple Macintosh |
 | https://www.oreilly.com/library/view/the-cathedral/0596001088/ | 403 | Linux |
+| https://www.pewresearch.org/internet/2013/06/05/smartphone-ownership-2013/ | 403 | The smartphone becomes the universal computer |
 | https://www.reuters.com/technology/chatgpt-sets-record-fastest-growing-user-base-analyst-note-2023-02-01/ | 401 | ChatGPT released |
 | https://www.roic.ai/news/openais-revenue-run-rate-approaches-70-billion-but-cash-burn-and-reporting-gaps-cloud-the-picture-10-08-2026 | 403 | Hyperscale AI datacenters and the compute build-out; Indicator: Frontier training compute and AI capital expenditure; Indicator: AI revenue and enterprise adoption (diffusion signal) |
 | https://www.science.org/doi/10.1126/science.1157996 | 403 | Field: Materials and Nanotechnology; Limit: Ideal strength ceiling (Materials and Nanotechnology); Materials and Nanotechnology 2040-2060 moderate (and 2 more) |
 | https://www.scmp.com/news/world/united-states-canada/article/3373465/ai-storm-dooms-tech-stocks-us2-trillion-decline-darkest-day-2025 | 403 | Hyperscale AI datacenters and the compute build-out; State of the field, September 2026 |
 | https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm | 403 | Jensen Huang resigns, then is reinstated, as Nvidia chief executive |
+| https://www.sec.gov/Archives/edgar/data/0001811414/000119312526430428/qs-20260930.htm | 403 | Solid-state batteries approach production |
 | https://www.sec.gov/Archives/edgar/data/0002130357/000162828026067168/anthropicpbc-sx1.htm | 403 | Hyperscale AI datacenters and the compute build-out; State of the field, September 2026; Indicator: Frontier training compute and AI capital expenditure (and 1 more) |
 | https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm | 403 | Indicator: Export controls and compute governance |
+| https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm | 403 | Jensen Huang resigns, then is reinstated, as Nvidia chief executive |
+| https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm | 403 | Jensen Huang resigns, then is reinstated, as Nvidia chief executive |
 | https://www.sec.gov/Archives/edgar/data/1181412/000162828026043411/spaceexplorationtechnologi.htm | 403 | Agentic coding tools |
 | https://www.sec.gov/Archives/edgar/data/1318605/000119312513096241/d452995d10k.htm | 403 | The Tesla Model S makes the electric car desirable |
 | https://www.simonandschuster.com/books/A-Mind-at-Play/Jimmy-Soni/9781476766690 | 403 | Shannon's 'A Symbolic Analysis of Relay and Switching Circuits'; Shannon's 'A Mathematical Theory of Communication' |
@@ -94,4 +100,3 @@ These sites turn away automated requests. The links usually work in a browser; s
 | https://www.simonandschuster.com/books/Dark-Sun/Richard-Rhodes/9780684824147 | 403 | Epoch: The atomic and space age; Ivy Mike: the first thermonuclear explosion |
 | https://www.simonandschuster.com/books/Where-Wizards-Stay-Up-Late/Matthew-Lyon/9780684872162 | 403 | ARPANET: the first packet-switched computer network; The first networked email |
 | https://www.techrepublic.com/article/news-nvidia-h200-ai-chip-sales-china-stalled/ | 403 | Indicator: Export controls and compute governance |
-| https://www.tweaktown.com/news/114549/nvidia-launches-investigation-into-jensen-huang-as-ceo-admits-affair-with-suspected-chinese-spy/index.html | 403 | Jensen Huang resigns, then is reinstated, as Nvidia chief executive |
