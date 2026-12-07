@@ -128,7 +128,7 @@ export const definitions: Definition[] = [
     id: 'agi-autonomous-rd',
     term: 'AGI (autonomous R&D capability)',
     shortDefinition: `AI counts as general, for takeoff purposes, when it can run the full research loop in AI and adjacent sciences without human input, at the level of a strong human research team.`,
-    definition: `On the autonomous research definition, the threshold that matters is not breadth of competence but the ability to do science without people. A system qualifies when it can take a research goal, form hypotheses, design and run experiments, interpret results, write up and critique findings, and select the next goal, at roughly the quality of a strong human research team and at a scale set by compute rather than by headcount. The canonical domain is AI research itself, because that is the domain in which the capability feeds back into its own growth, but the definition is usually taken to include adjacent fields (mathematics, software, computational biology, chip design) in which experiments can be run in silico. The operational test is a replication study: give the system a set of recent research problems whose solutions are held out, let it work with a fixed compute budget and no human assistance beyond initial instructions, and compare its output to what the original teams produced. Frontier lab safety frameworks already contain versions of this test as a tripwire for enhanced oversight, and METR's RE-Bench and related evaluations attempt to measure the distance from it.`,
+    definition: `On the autonomous research definition, the threshold that matters is not breadth of competence but the ability to do science without people. A system qualifies when it can take a research goal, form hypotheses, design and run experiments, interpret results, write up and critique findings, and select the next goal, at roughly the quality of a strong human research team and at a scale set by compute rather than by headcount. The canonical domain is AI research itself, because that is the domain in which the capability feeds back into its own growth, but the definition is usually taken to include adjacent fields (mathematics, software, computational biology, chip design) in which experiments can be run in silico. The operational test is a replication study: give the system a set of recent research problems whose solutions are held out, let it work with a fixed compute budget and no human assistance beyond initial instructions, and compare its output to what the original teams produced. Frontier lab safety frameworks already contain versions of this test as a tripwire for enhanced oversight, and METR's RE-Bench and related evaluations attempt to measure the distance from it. By 2026 two frontier labs began publishing their own running measurements along these lines rather than leaving the test theoretical: Anthropic reported the share of its internal AI research and engineering work that its models could lead end to end under human supervision, which it put at about 26 percent in August 2026, up from under 1 percent in February, and OpenAI reported that its research organization's total AI agent runtime had exceeded total human research labor after June 2026. Neither lab described the result as autonomous in this definition's stricter sense of requiring no human assistance beyond initial instructions, and an independent review of Anthropic's figure found a real but modest speedup with no internal consensus on its exact size, which illustrates how far "leads most of the work under supervision" still sits from the full definition.`,
     steelman: `This is the definition to use if the question is when the world changes rather than when a label applies. Every fast-takeoff argument since Good rests on one capability: machines doing the research that makes better machines. A system that can do that but cannot negotiate a contract or fold laundry still closes the loop that drives an intelligence explosion; a system that can do everything except autonomous research does not. The definition is also unusually measurable, because AI research produces artifacts (code, experiments, papers, benchmark scores) whose quality can be assessed against a known baseline, and because the labs themselves have every incentive to know how close they are. It is the definition safety frameworks actually use to decide when to raise their guard, and the one embedded in the compute-centric takeoff models the forecasts in this atlas lean on. Getting it right matters more than getting the other two right.`,
     contrast: `Cognitive parity is broader: it asks about every cognitive task, whereas this definition asks about one demanding cluster of them. Economic replacement is measured in wage share, which a research-capable system might barely move at first. Recursive self-improvement is the process that becomes possible once this threshold is crossed, not the threshold itself, and an intelligence explosion is the possible outcome of that process. ASI is what the process might produce. In the atlas's takeoff scenarios, this is the AGI that starts the AGI-to-ASI clock.`,
     sources: [
@@ -160,8 +160,21 @@ export const definitions: Definition[] = [
         year: 2024,
         url: 'https://arxiv.org/abs/2408.06292',
       },
+      {
+        author: 'Anthropic',
+        title: 'Measurements for understanding the pace of AI development inside frontier labs',
+        publisher: 'Anthropic',
+        year: 2026,
+        url: 'https://www.anthropic.com/institute/measuring-pace-of-ai-development',
+      },
+      {
+        author: 'OpenAI',
+        title: 'Research acceleration: the view inside OpenAI',
+        publisher: 'OpenAI',
+        year: 2026,
+      },
     ],
-    lastReviewed: '2026-09-04',
+    lastReviewed: '2026-12-07',
   },
   {
     id: 'transformative-ai',

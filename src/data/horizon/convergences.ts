@@ -101,7 +101,7 @@ export const convergences: Convergence[] = [
       { author: 'Dafoe, A.', title: 'AI Governance: A Research Agenda', publisher: 'Centre for the Governance of AI, University of Oxford', year: 2018 },
       { author: 'European Parliament and Council', title: 'Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act)', publisher: 'Official Journal of the European Union', year: 2024, url: 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj' },
     ],
-    lastReviewed: '2026-09-04',
+    lastReviewed: '2026-12-07',
   },
   {
     id: 'neurotech-networks',

@@ -49,7 +49,7 @@ Outside the industrial core, experience diverged. In India, Mexico and the Phili
     { author: 'Marc Levinson', title: 'The Box: How the Shipping Container Made the World Smaller and the World Economy Bigger', publisher: 'Princeton University Press', year: 2006 },
     { author: 'Tony Judt', title: 'Postwar: A History of Europe Since 1945', publisher: 'Penguin Press', year: 2005 },
   ],
-  lastReviewed: '2026-09-04',
+  lastReviewed: '2026-12-07',
 };
 
 export const events: TechEventInput[] = [

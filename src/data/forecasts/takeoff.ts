@@ -143,6 +143,8 @@ This scenario is uncomfortable because it is fast enough to strain institutions 
       'An intelligence explosion. Once systems can fully automate AI research, capability compounds within months, outrunning hardware constraints through algorithmic gains and outrunning institutions entirely.',
     narrative: `The fast scenario is the one Good, Vinge and Kurzweil described and that a significant minority of researchers still consider plausible. Its engine is a software-only feedback loop. If an AGI-level system can do the work of the best AI researchers, and if the frontier at that moment still contains large algorithmic inefficiencies, then the system can improve its successor faster than humans could, and the successor can do the same. Hardware need not grow: the loop harvests efficiency from existing compute, the way a decade of algorithmic progress in the 2010s and 2020s reduced the compute needed for a fixed capability by orders of magnitude.
 
+By late 2026 frontier labs began measuring a version of this loop directly rather than only theorizing about it: Anthropic reported that Claude's share of its own AI research and engineering work that it could lead end to end under human supervision rose from under 1 percent in February 2026 to about 26 percent by August, and an independent assessment found the resulting speedup to be real but still modest, roughly twofold. That is evidence the mechanism exists, not evidence that it has started to explode; closing the loop fully, so that the speedup compounds on itself without human supervision, is the step this scenario is about, and as of this review it had not happened.
+
 Under this scenario the gap between AGI and ASI is measured in months to a few years. Institutions cannot track it. Evaluations lag the systems they are meant to evaluate. Whether the outcome is good or catastrophic depends almost entirely on what the leading developers did before the loop closed: how well their systems were aligned, how carefully access was controlled, and whether the loop was run inside a secure facility or leaked.
 
 The Horizon's discontinuous branches assume this loop closes around the end of the 2020s and that the world after it is shaped primarily by decisions made by, or delegated to, superhuman systems. The physical world still imposes limits: fabs, power plants and biology change on their own clocks, and even a superintelligence must respect thermodynamics. But the direction and rate of change across every field become functions of a single variable, which is what makes the branch discontinuous.`,
@@ -197,7 +199,20 @@ The Horizon's discontinuous branches assume this loop closes around the end of t
         year: 2025,
         url: 'https://ai-2027.com/',
       },
+      {
+        author: 'Anthropic',
+        title: 'Measurements for understanding the pace of AI development inside frontier labs',
+        publisher: 'Anthropic',
+        year: 2026,
+        url: 'https://www.anthropic.com/institute/measuring-pace-of-ai-development',
+      },
+      {
+        author: 'METR',
+        title: 'Independent Assessment of AI R&D Acceleration at Anthropic in October 2026',
+        publisher: 'METR',
+        year: 2026,
+      },
     ],
-    lastReviewed: '2026-09-04',
+    lastReviewed: '2026-12-07',
   },
 ];

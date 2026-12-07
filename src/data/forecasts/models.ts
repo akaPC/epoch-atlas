@@ -922,7 +922,7 @@ ASI follows quickly by construction. Once the loop runs at full speed, the gap b
     updates: [
       {
         date: '2026-12-07',
-        summary: 'Replaced the task-horizon, AI 2027 scenario and frontier-lab-automation inputs with 2026 data: METR\'s revised 89 to 131 day doubling time and its contested frontier-model measurements, the AI Futures Project\'s repeated 2026 timeline revisions, and Anthropic\'s and OpenAI\'s self-reported AI research automation shares together with METR\'s independent assessment of roughly a twofold acceleration at Anthropic. Left the agi and asi percentiles unchanged: faster task-horizon doubling and the first hard evidence of the automation mechanism are offset by new doubts about the measurement itself and by the scenario authors\' own unstable 2026 revisions.',
+        summary: 'Replaced the task-horizon, AI 2027 scenario and frontier-lab-automation inputs with 2026 data: METR\'s revised 89 to 131 day doubling time, the AI Futures Project\'s unstable 2026 revisions, and Anthropic\'s and OpenAI\'s self-reported AI research automation shares with METR\'s twofold-acceleration assessment. Percentiles unchanged: faster doubling and the automation evidence are offset by new doubts about the measurement itself.',
         sources: [
           { author: 'METR', title: 'Time Horizon 1.1', publisher: 'METR', year: 2026, url: 'https://metr.org/blog/2026-1-29-time-horizon-1-1/' },
           { author: 'METR', title: 'Summary of METR\'s predeployment evaluation of GPT-5.6 Sol', publisher: 'METR', year: 2026, url: 'https://metr.org/blog/2026-06-26-gpt-5-6-sol/' },
