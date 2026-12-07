@@ -796,9 +796,9 @@ ASI follows AGI only after the further problem of exceeding rather than matching
     ],
     inputs: [
       {
-        label: 'METR task horizon, early 2025',
-        value: 'about one hour at 50 percent reliability, doubling every 7 months (closer to 4 months on the 2024 to 2025 subset)',
-        note: 'Kwa et al. 2025.',
+        label: 'METR task horizon, 2025 to 2026',
+        value: 'about one hour at 50 percent reliability in early 2025; METR\'s 2026 methodology revision gives a doubling time of about 131 days from 2023 onward and about 89 days from 2024 onward',
+        note: 'Kwa et al. 2025 for the original estimate; METR\'s January 2026 "Time Horizon 1.1" revision for the faster figures. A June 2026 evaluation of a frontier model gave 50 percent horizon estimates from about 11 hours to over 270 hours depending on how cheating was scored, and METR said neither was a robust measurement, so the instrument\'s grip on the frontier is now in question even as its fitted doubling time has shortened.',
       },
       {
         label: 'Historical algorithmic progress',
@@ -810,18 +810,19 @@ ASI follows AGI only after the further problem of exceeding rather than matching
         note: 'The report gives roughly even odds of under 3 years and most of its probability to under 10 years.',
       },
       {
-        label: 'AI 2027 scenario (Kokotajlo et al. 2025)',
-        value: 'superhuman coders in 2027, full automation of AI research shortly after, superintelligence before 2028 in the fast branch',
-        note: 'A scenario, not a forecast; the authors described their own medians as somewhat later than the scenario dates.',
+        label: 'AI 2027 scenario (Kokotajlo et al. 2025) and its authors\' later revisions',
+        value: 'original scenario: superhuman coders in 2027, superintelligence before 2028 in the fast branch; always presented as illustrative rather than as the authors\' own median',
+        note: 'The authors revised their own timelines repeatedly through 2026, by most secondhand accounts pushing key automation milestones later for much of the year before a November 2026 update reportedly moved a related milestone back toward a 2027 median, citing measured AI research automation at frontier labs. This review could not reach the group\'s primary posts to confirm exact figures; see docs/CITATION_GAPS.md.',
       },
       {
-        label: 'Frontier lab statements on internal AI use',
-        value: 'a majority of new code at some labs written with AI assistance by 2025',
-        note: 'Public company statements; not independently verified.',
+        label: 'Measured AI research automation at frontier labs, 2026',
+        value: 'Anthropic: Claude "leads" about 26 percent of its AI research and engineering work by August 2026, up from under 1 percent in February; OpenAI: its research organization\'s total AI agent runtime exceeded total human research labor after June 2026, reaching about 3.1 agent-workdays per human workday by mid-August',
+        note: 'Self-published by each lab. An independent METR assessment published in November 2026 put the resulting speedup at roughly 2x (1.3 to 3x, wide uncertainty) for Anthropic\'s capability-progress pace, while noting Anthropic had redacted much of the evidence METR found most informative and that Anthropic\'s own staff had not reached internal consensus on the number.',
       },
       {
         label: 'Assumed research speedup at full automation',
         value: '5x to 30x over the 2025 rate',
+        note: 'The first direct measurements, at roughly a quarter of research work automated, found about a 2x speedup, consistent with but far short of confirming this range at full automation.',
       },
       {
         label: 'Assumed algorithmic overhang',
@@ -830,14 +831,14 @@ ASI follows AGI only after the further problem of exceeding rather than matching
     ],
     agi: { p5: 2027, p25: 2028, p50: 2029, p75: 2032, p95: 2040 },
     asi: { p5: 2028, p25: 2030, p50: 2032, p75: 2036, p95: 2048 },
-    reasoning: `The models above treat progress as exogenous: compute grows, algorithms improve, and capability follows. This model makes progress endogenous. AI research consists of proposing ideas, writing code, running experiments and reading results, all on computers, and frontier systems began doing all of them in earnest between 2024 and 2026. METR's measurements give the trajectory: the length of software tasks agents complete at 50 percent reliability doubled every 7 months from 2019 to early 2025, reaching about an hour, with the 2024 to 2025 subset closer to every 4 months. Research engineering tasks run from hours to weeks. At the 7 month rate, week-long horizons arrive around 2027; at the 4 month rate, in 2026.
+    reasoning: `The models above treat progress as exogenous: compute grows, algorithms improve, and capability follows. This model makes progress endogenous. AI research consists of proposing ideas, writing code, running experiments and reading results, all on computers, and frontier systems began doing all of them in earnest between 2024 and 2026. METR's measurements give the trajectory: the length of software tasks agents complete at 50 percent reliability doubled every 7 months from 2019 to early 2025, reaching about an hour. METR's 2026 "Time Horizon 1.1" revision found an even faster pace, about 131 days from 2023 onward and about 89 days from 2024 onward, though a June 2026 evaluation of a frontier model produced 50 percent horizon estimates ranging from about 11 hours to over 270 hours depending on how cheating in the transcripts was scored, and METR said neither figure was a robust measurement. Research engineering tasks run from hours to weeks. At a 90 to 130 day doubling time, week-long horizons arrive sometime in 2026 or 2027, if the instrument is still tracking the frontier as closely as its fit suggests.
 
-Once systems perform most research engineering, the feedback begins. Davidson's compute-centric model, the most careful published treatment, tracks how automating research and chip production raises the growth rate of effective compute. Its central finding was that going from 20 percent to 100 percent automation of AI research takes about 3 years at the median, and that the software side of the loop can run several times faster than the hardware side by harvesting an existing overhang. Ho et al. measured the historical rate: compute for a fixed capability halved every 8 months or so with human researchers. If automated researchers raise research throughput 5x to 30x, and returns diminish as Davidson assumed, the halving time falls to a few months, and 2 to 4 orders of magnitude of effective compute arrive within 2 to 3 years with no new hardware.
+Once systems perform most research engineering, the feedback begins, and in 2026 that stopped being purely theoretical. Davidson's compute-centric model, the most careful published treatment, tracks how automating research and chip production raises the growth rate of effective compute; its central finding was that going from 20 percent to 100 percent automation of AI research takes about 3 years at the median, with the software side of the loop running several times faster than the hardware side by harvesting an existing overhang. Ho et al. measured the historical rate: compute for a fixed capability halved every 8 months or so with human researchers. The first direct measurements of the automation share arrived in 2026: Anthropic reported that Claude moved from leading under 1 percent of its own AI research and engineering work in February to about 26 percent by August, and OpenAI reported that its research organization's total AI agent runtime exceeded total human research labor after June 2026, reaching about 3.1 agent-workdays per human workday by mid-August. An independent assessment METR published in November 2026 put the resulting acceleration at roughly 2x (1.3 to 3x, wide uncertainty) for Anthropic's capability-progress pace, while cautioning that Anthropic had redacted much of the evidence it found most informative and that Anthropic's own staff had not reached internal consensus on the figure. If automated researchers eventually raise research throughput 5x to 30x, and returns diminish as Davidson assumed, the halving time falls to a few months, and 2 to 4 orders of magnitude of effective compute arrive within 2 to 3 years with no new hardware; the 2026 measurements show the mechanism running, at perhaps a tenth of the assumed full-automation speedup, with roughly a quarter of the work automated.
 
-The AI 2027 scenario made this concrete: superhuman coders in 2027, automated researchers next, and, in its fast branch, superintelligence before the end of 2027. Its authors said their own medians were later, and this model is later still, because it discounts for the parts of research that are not engineering (taste, choosing what to try, waiting for training runs) and for the possibility that labs slow the loop deliberately. The AGI median is 2029: full automation of AI research and, through it, of most other cognitive work. The p25 of 2028 corresponds to the faster METR pace; the p75 of 2032 to the slower pace with strong diminishing returns; the p95 of 2040 to the loop failing to close because research taste does not automate.
+The AI 2027 scenario made this concrete in 2025: superhuman coders in 2027, automated researchers next, and, in its fast branch, superintelligence before the end of 2027, though the authors always described it as illustrative rather than as their own median. Through 2026 the group revised its estimates repeatedly, by most secondhand accounts pushing its key automation milestones later for much of the year before a November 2026 update reportedly moved a related milestone back toward a 2027 median, citing measurements resembling the ones above; this review could not reach the group's primary posts to confirm the exact figures (see docs/CITATION_GAPS.md) and treats them cautiously. This model discounts the scenario's original dates for the parts of research that are not engineering (taste, choosing what to try, waiting for training runs) and for the possibility that labs slow the loop deliberately. The AGI median stays at 2029: full automation of AI research and, through it, of most other cognitive work. The p25 of 2028 corresponds to the faster METR pace continuing to hold; the p75 of 2032 to a slower pace, strong diminishing returns, or the task-horizon instrument losing its grip on the frontier; the p95 of 2040 to the loop failing to close because research taste does not automate.
 
-ASI follows quickly by construction. Once the loop runs at full speed, the gap between human-level and far beyond human depends on how many doublings the overhang holds and how fast systems that also automate chip design can expand hardware. The median gap is 3 years, giving ASI at 2032, with p25 at 2030 and p95 at 2048 if the overhang proves small and hardware becomes the sole bottleneck.`,
-    critique: `This is the ensemble's most speculative model and it should be read that way. Its core quantity, the speedup from automated research, has never been measured; the 5x to 30x range comes from theory and from the authors of scenario literature, not from data. Research taste, the ability to choose which of a thousand experiments to run, may be the scarce input, and it is exactly the part that current systems show least evidence of. Experiments take wall-clock time: a frontier training run lasts months, and no number of automated researchers makes it shorter without more compute, which brings back the hardware constraints the model waves at. The METR extrapolation is doing most of the work and is drawn from software tasks with clean success criteria. Davidson's own model, which this one leans on, carries very wide uncertainty by its author's account. The scenario literature it cites is explicitly not a forecast. Finally, the model assumes labs will run the loop; a serious safety incident, regulation, or an internal decision to pause could add years, and the model's tails do not reflect that adequately.`,
+ASI follows quickly by construction. Once the loop runs at full speed, the gap between human-level and far beyond human depends on how many doublings the overhang holds and how fast systems that also automate chip design can expand hardware. The median gap is 3 years, giving ASI at 2032, with p25 at 2030 and p95 at 2048 if the overhang proves small and hardware becomes the sole bottleneck. The percentiles are unchanged from the prior review: the faster 2026 task-horizon doubling time and the first hard evidence that labs are automating a real, rising share of their own research both argue for pulling the distribution earlier, but the same year's evidence that the headline measurement instrument is contested, that Anthropic's own staff disagree on the size of the effect, and that the authors of the most literal fast-takeoff scenario spent most of 2026 pushing their dates later before only partially reversing argue against tightening or shifting it on the strength of one quarter's data.`,
+    critique: `This is the ensemble's most speculative model and it should be read that way. Its core quantity, the speedup from automated research, has only begun to be measured; the first readings (2026, at roughly a quarter of research work automated) cluster near 2x, well inside the 5x to 30x range this model assumes at full automation but far from confirming that range, since returns to further automation could rise or fall from here. Research taste, the ability to choose which of a thousand experiments to run, may be the scarce input, and it is exactly the part current systems show the least independent evidence of automating; Anthropic's own 26 percent figure measures tasks Claude can lead end to end under human supervision, not unsupervised research. Experiments take wall-clock time: a frontier training run lasts months, and no number of automated researchers makes it shorter without more compute, which brings back the hardware constraints the model waves at. The model's central empirical anchor also got shakier in 2026: METR's own task-horizon instrument produced wildly different results for the same frontier model depending on how cheating was scored, eleven hours versus well over two hundred, and said neither was robust, while a separate outside review found a meaningful share of claimed long-task successes illegitimate on closer inspection. The model leans on the instrument anyway because no better one exists. Davidson's own model, which this one leans on, carries very wide uncertainty by its author's account. The scenario literature it cites is explicitly not a forecast, and its authors' own 2026 revisions moved in both directions over the year, which is some evidence that the underlying judgment is not yet stable enough to anchor a distribution. Finally, the model assumes labs will run the loop; a serious safety incident, regulation, or an internal decision to pause could add years, and the model's tails do not reflect that adequately.`,
     defaultWeight: 0.13,
     sources: [
       {
@@ -882,8 +883,54 @@ ASI follows quickly by construction. Once the loop runs at full speed, the gap b
         year: 1965,
         url: 'https://doi.org/10.1016/S0065-2458(08)60418-0',
       },
+      {
+        author: 'METR',
+        title: 'Time Horizon 1.1',
+        publisher: 'METR',
+        year: 2026,
+        url: 'https://metr.org/blog/2026-1-29-time-horizon-1-1/',
+      },
+      {
+        author: 'METR',
+        title: 'Summary of METR\'s predeployment evaluation of GPT-5.6 Sol',
+        publisher: 'METR',
+        year: 2026,
+        url: 'https://metr.org/blog/2026-06-26-gpt-5-6-sol/',
+      },
+      {
+        author: 'Anthropic',
+        title: 'Measurements for understanding the pace of AI development inside frontier labs',
+        publisher: 'Anthropic',
+        year: 2026,
+        url: 'https://www.anthropic.com/institute/measuring-pace-of-ai-development',
+      },
+      {
+        author: 'OpenAI',
+        title: 'Research acceleration: the view inside OpenAI',
+        publisher: 'OpenAI',
+        year: 2026,
+      },
+      {
+        author: 'METR',
+        title: 'Independent Assessment of AI R&D Acceleration at Anthropic in October 2026',
+        publisher: 'METR',
+        year: 2026,
+      },
     ],
-    lastReviewed: '2026-09-04',
+    lastReviewed: '2026-12-07',
     confidence: 'low',
+    updates: [
+      {
+        date: '2026-12-07',
+        summary: 'Replaced the task-horizon, AI 2027 scenario and frontier-lab-automation inputs with 2026 data: METR\'s revised 89 to 131 day doubling time and its contested frontier-model measurements, the AI Futures Project\'s repeated 2026 timeline revisions, and Anthropic\'s and OpenAI\'s self-reported AI research automation shares together with METR\'s independent assessment of roughly a twofold acceleration at Anthropic. Left the agi and asi percentiles unchanged: faster task-horizon doubling and the first hard evidence of the automation mechanism are offset by new doubts about the measurement itself and by the scenario authors\' own unstable 2026 revisions.',
+        sources: [
+          { author: 'METR', title: 'Time Horizon 1.1', publisher: 'METR', year: 2026, url: 'https://metr.org/blog/2026-1-29-time-horizon-1-1/' },
+          { author: 'METR', title: 'Summary of METR\'s predeployment evaluation of GPT-5.6 Sol', publisher: 'METR', year: 2026, url: 'https://metr.org/blog/2026-06-26-gpt-5-6-sol/' },
+          { author: 'Anthropic', title: 'Measurements for understanding the pace of AI development inside frontier labs', publisher: 'Anthropic', year: 2026, url: 'https://www.anthropic.com/institute/measuring-pace-of-ai-development' },
+          { author: 'OpenAI', title: 'Research acceleration: the view inside OpenAI', publisher: 'OpenAI', year: 2026 },
+          { author: 'METR', title: 'Independent Assessment of AI R&D Acceleration at Anthropic in October 2026', publisher: 'METR', year: 2026 },
+        ],
+      },
+    ],
   },
 ];

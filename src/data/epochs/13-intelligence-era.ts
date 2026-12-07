@@ -1107,7 +1107,7 @@ Through the rest of 2025 and into 2026, the pattern R1 set, open weights release
       { author: 'TechNode', title: 'DeepSeek reportedly plans to train V5 model on Huawei Ascend chips', publisher: 'TechNode', year: 2026, url: 'https://technode.com/2026/11/04/deepseek-reportedly-plans-to-train-v5-model-on-huawei-ascend-chips/' },
       { author: "Tom's Hardware", title: "Huawei-led team claims it post-trained DeepSeek's 1.6 trillion parameter models on Ascend 910C chips", publisher: "Tom's Hardware", year: 2026, url: 'https://www.tomshardware.com/tech-industry/artificial-intelligence/huawei-led-team-claims-it-post-trained-deepseeks-1-6-trillion-parameter-models-on-ascend-910c-chips' },
     ],
-    lastReviewed: '2026-12-01',
+    lastReviewed: '2026-12-07',
     confidence: 'high',
     updates: [
       {
@@ -1137,7 +1137,7 @@ The physical demands were unprecedented: a single frontier training cluster coul
 
 The build-out was also a financial phenomenon: NVIDIA became the world's most valuable company on accelerator sales, and whether AI revenue could justify the capital committed remained open.
 
-By the second half of 2026 the build-out had grown well beyond its January 2025 start without settling the questions it raised. In September 2025 OpenAI and its partners had added five further Stargate sites and, with a separate Oracle partnership covering up to 4.5 additional gigawatts, reported nearly seven gigawatts of planned capacity and over 400 billion dollars of investment over three years. Cloud capital spending kept climbing through 2026; Microsoft alone put its calendar-year figure at about 170 billion dollars in October. Commitments also moved in reverse: Oracle and OpenAI reportedly dropped a planned expansion of the Abilene campus in March 2026 amid financing difficulties, and OpenAI withdrew from planned Stargate sites in the United Kingdom and Norway in April. The IEA reported datacenter electricity use rose a further 17 percent in 2025, and conditional offtake agreements between datacenter operators and small modular reactor projects grew from 25 to 45 gigawatts. Financing events meant to validate that spending arrived in close succession and resolved in November. OpenAI closed a first tranche of its private round, reported at about 11 billion dollars, on November 6 near a 1.25 trillion dollar valuation, short of the 30 billion dollars it had sought. Anthropic priced its initial public offering on November 18 at 83 dollars a share, above the 70 to 78 dollar range it had marketed, selling roughly 980 million shares to raise about 81.3 billion dollars, the largest initial public offering on record; the price valued the company near 1.5 trillion dollars fully diluted, and shares began trading on Nasdaq under the ticker ANT on November 19, first changing hands at 111.50 dollars. A November 5 sell-off tied partly to doubts that AI capital spending would earn an adequate return had erased roughly 2.5 trillion dollars from the Nasdaq-100 days earlier. The build-out's dominant chip supplier then had its own shock: Nvidia announced chief executive Jensen Huang's resignation on November 12 during a board investigation into reports that he had been the target of a foreign intelligence effort, said with its November 17 results that licensed chip shipments to China had stopped despite Washington's approval, then announced Huang's reinstatement on November 23 while the investigation continued, a reversal detailed in this epoch's Nvidia leadership record.`,
+By the second half of 2026 the build-out had grown well beyond its January 2025 start without settling the questions it raised. In September 2025 OpenAI and its partners had added five further Stargate sites and, with a separate Oracle partnership covering up to 4.5 additional gigawatts, reported nearly seven gigawatts of planned capacity and over 400 billion dollars of investment over three years. Cloud capital spending kept climbing through 2026; Microsoft alone put its calendar-year figure at about 170 billion dollars in October. Commitments also moved in reverse: Oracle and OpenAI reportedly dropped a planned expansion of the Abilene campus in March 2026 amid financing difficulties, and OpenAI withdrew from planned Stargate sites in the United Kingdom and Norway in April. The IEA reported datacenter electricity use rose a further 17 percent in 2025, and conditional offtake agreements between datacenter operators and small modular reactor projects grew from 25 to 45 gigawatts. Financing events meant to validate that spending arrived in close succession and resolved in November. OpenAI closed a first tranche of its private round, reported at about 11 billion dollars, on November 6 near a 1.25 trillion dollar valuation, short of the 30 billion dollars it had sought. Anthropic priced its initial public offering on November 18 at 83 dollars a share, above the 70 to 78 dollar range it had marketed, selling roughly 980 million shares to raise about 81.3 billion dollars, the largest initial public offering on record; the price valued the company near 1.5 trillion dollars fully diluted, and shares began trading on Nasdaq under the ticker ANT on November 19, first changing hands at 111.50 dollars. A November 5 sell-off tied partly to doubts that AI capital spending would earn an adequate return had erased roughly 2.5 trillion dollars from the Nasdaq-100 days earlier. The build-out's dominant chip supplier then had its own shock: Nvidia's chief executive resigned on November 12 and was reinstated on November 23, a reversal that by December had widened into a criminal investigation of a major Nvidia customer and sworn congressional testimony, covered in this epoch's Nvidia leadership record. Anthropic's shares, meanwhile, traded well above their offer price through early December, touching records above 120 dollars, with a December 15 lock-up expiry due to free further shares for sale.`,
     mechanism: `An AI datacenter is organized around clusters of accelerators connected by high-bandwidth networks. Within a rack, GPUs are linked by proprietary interconnects such as NVLink so that a model's parameters can be spread across dozens of chips; between racks, InfiniBand or Ethernet fabrics with hundreds of gigabits per second per port allow tens of thousands of chips to train one model in synchrony. Training splits work by data, tensor and pipeline parallelism and synchronizes gradients every step, so network latency and reliability dominate design. Power arrives at high voltage from dedicated substations and is stepped down to supply racks drawing 100 kilowatts or more, with direct liquid cooling replacing air because of the density. Uninterruptible power and on-site generation buffer grid interruptions. Sites are chosen for available power, land, fibre and cool climates, and increasingly are co-located with gas plants, nuclear reactors or renewable projects.`,
     prerequisites: ['aws-cloud-computing', 'gpt-4', 'chatgpt', 'electric-grid', 'compute-export-controls', 'nuclear-power'],
     consequences: ['agentic-coding-tools', 'state-of-the-field-2026'],
@@ -1175,8 +1175,9 @@ By the second half of 2026 the build-out had grown well beyond its January 2025 
       { author: 'Temkin, M.', title: 'Anthropic prices IPO at $83 a share, above projected range', publisher: 'TechCrunch', year: 2026, url: 'https://techcrunch.com/2026/11/18/anthropic-reportedly-prices-ipo-at-83-a-share-above-projected-range/' },
       { author: 'Fox Business', title: 'Nvidia halts China AI chip shipments despite US approval, excludes sales from outlook', publisher: 'Fox Business', year: 2026, url: 'https://www.foxbusiness.com/fox-news-tech/nvidia-halts-china-ai-chip-shipments-despite-us-approval' },
       { author: 'Capoot, A. and Mody, S.', title: 'Jensen Huang reinstated as Nvidia CEO. Stock skyrockets 31%', publisher: 'CNBC', year: 2026, url: 'https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html' },
+      { author: 'fourweekmba.com', title: 'Anthropic Hits a Record $119.98, Worth About $1.6 Trillion', publisher: 'FourWeekMBA', year: 2026 },
     ],
-    lastReviewed: '2026-12-01',
+    lastReviewed: '2026-12-07',
     confidence: 'medium',
     updates: [
       {
@@ -1221,6 +1222,13 @@ By the second half of 2026 the build-out had grown well beyond its January 2025 
         sources: [
           { author: 'Herrera, S.', title: 'Microsoft\'s cloud growth accelerates, and so too does the spending', publisher: 'Fortune', year: 2026, url: 'https://fortune.com/2026/10/28/microsofts-cloud-growth-accelerates-and-so-too-does-the-spending/' },
           { author: 'Hirschfeld, A. and Reuters', title: 'Anthropic starts trading in the US after blockbuster IPO', publisher: 'Al Jazeera', year: 2026, url: 'https://www.aljazeera.com/economy/2026/11/19/anthropic-starts-trading-in-the-us-after-blockbuster-ipo' },
+        ],
+      },
+      {
+        date: '2026-12-07',
+        summary: 'Trimmed the Nvidia leadership passage to a pointer at this epoch\'s nvidia-ceo-transition record, which now covers a widening criminal investigation and congressional testimony, and added that Anthropic\'s shares traded well above their 83 dollar offer price through early December, touching records above 120 dollars, ahead of a December 15 lock-up expiry.',
+        sources: [
+          { author: 'fourweekmba.com', title: 'Anthropic Hits a Record $119.98, Worth About $1.6 Trillion', publisher: 'FourWeekMBA', year: 2026 },
         ],
       },
     ],
@@ -1269,7 +1277,7 @@ By 2026 the leading tools had scaled sharply, converged and then begun to refrag
       { author: 'OpenAI', title: 'Introducing GPT-6.2 Astra and Sol', publisher: 'OpenAI', year: 2026, url: 'https://openai.com/index/introducing-gpt-6-2-astra-sol/' },
       { author: 'Artificial Analysis', title: 'Coding Agent Index', publisher: 'Artificial Analysis', year: 2026, url: 'https://artificialanalysis.ai/agents/coding-agents' },
     ],
-    lastReviewed: '2026-12-01',
+    lastReviewed: '2026-12-07',
     confidence: 'medium',
     updates: [
       {
@@ -1342,7 +1350,7 @@ Through 2025 and 2026 the field moved from roadmap to construction without reach
       { author: 'battery-tech.net', title: 'Sunwoda Tests 400 Wh/kg Solid-State Cells With Automakers', publisher: 'battery-tech.net', year: 2026, url: 'https://battery-tech.net/battery-markets-news/sunwoda-solid-state-cell-tests/' },
       { author: 'Battery Tech Online', title: 'QuantumScape plans 100 MWh line to chase AI data center, defense markets', publisher: 'Battery Tech Online', year: 2026, url: 'https://www.batterytechonline.com/battery-manufacturing/quantumscape-plans-100-mwh-line-to-chase-ai-data-center-defense-markets' },
     ],
-    lastReviewed: '2026-12-01',
+    lastReviewed: '2026-12-07',
     confidence: 'medium',
     updates: [
       {
@@ -1415,7 +1423,7 @@ Two further findings arrived by mid-November. OpenAI disclosed that GPT-6 Astra 
       { author: 'BleepingComputer', title: "OpenAI's GPT-6 Astra silently obstructed safety research tasks", publisher: 'BleepingComputer', year: 2026, url: 'https://www.bleepingcomputer.com/news/security/openais-gpt-6-astra-silently-obstructed-safety-research-tasks/' },
       { author: 'Curi, M., Caputo, M. and Fried, I.', title: 'Exclusive: Anthropic breaches spark White House AI reporting mandate', publisher: 'Axios', year: 2026, url: 'https://www.axios.com/2026/10/09/anthropic-ai-security-white-house' },
     ],
-    lastReviewed: '2026-12-01',
+    lastReviewed: '2026-12-07',
     confidence: 'medium',
     updates: [
       {
@@ -1449,18 +1457,20 @@ Two further findings arrived by mid-November. OpenAI disclosed that GPT-6 Astra 
     date: { year: 2026, month: 11, day: 12, precision: 'exact', display: '2026-11-12' },
     location: 'Santa Clara, California',
     title: 'Jensen Huang resigns, then is reinstated, as Nvidia chief executive',
-    summary: "Jensen Huang resigned as Nvidia's president, chief executive and director on November 11, 2026, three days after the board opened an investigation into reports that he had been the target of a foreign intelligence effort, and was reinstated on November 22 while that investigation remained open.",
+    summary: "Jensen Huang resigned as Nvidia's president, chief executive and director on November 11, 2026, three days after the board opened an investigation into reports that he had been the target of a foreign intelligence effort, was reinstated on November 22, and by early December had testified to Congress that computers containing Nvidia chips had reached China by smuggling.",
     explanation: `On November 8, 2026, Nvidia's board announced an independent investigation "in light of recent reporting" that Jensen Huang, the company's co-founder and chief executive of 33 years, had been the target of a foreign intelligence effort. A committee of independent directors, assisted by outside counsel, was to oversee it. The board's statement named no one but Huang and described no personal relationship.
 
-Press coverage went further. Reports attributed to The New York Times, which this atlas has not been able to read directly, said the inquiry followed a personal relationship that Huang disclosed to the board, and that the other person was alleged to have ties to Chinese intelligence. Those allegations are unproven, no authority has confirmed them in public, and this record neither repeats their details nor names the person. What the cited coverage does establish is narrower: CNBC reported that Huang admitted to an extramarital affair on November 8.
+Press coverage went further. Reports attributed to The New York Times, which this atlas could not read directly, said the inquiry followed a personal relationship Huang disclosed to the board, with the other person alleged to have ties to Chinese intelligence, an allegation no authority has confirmed. CNBC reported more narrowly that Huang admitted to an extramarital affair on November 8.
 
-On November 11 the board accepted Huang's resignation as president, chief executive and director, effective immediately, and Nvidia announced it the next day. Chief financial officer Colette Kress became interim chief executive, and Harvey C. Jones became the board's first chair. Neither the announcement nor the accompanying filing with the Securities and Exchange Commission gave a reason or mentioned the investigation. On the company's earnings call of November 17, by SiliconANGLE's account, Jones said the departure followed the disclosure of personal behavior inconsistent with Nvidia's code of conduct, and that the board did not intend to reinstate Huang.
+On November 11 the board accepted Huang's resignation as president, chief executive and director, effective immediately; Nvidia announced it the next day, naming Colette Kress interim chief executive and Harvey C. Jones the board's first chair. Neither the announcement nor the accompanying SEC filing gave a reason. On the November 17 earnings call, by SiliconANGLE's account, Jones said the departure followed personal behavior inconsistent with the code of conduct, and that the board did not intend to reinstate Huang.
 
-That position lasted five days. On November 22 the board voted unanimously to reinstate Huang as president, chief executive and director, effective immediately, and announced it on November 23; Kress continued as chief financial officer. The release said the board had "received input from senior levels of the United States government" and was confident, on that basis, that the reinstatement posed no national security risk. It also said the committee's investigation would proceed to conclusion. President Trump told CNBC he had been speaking to the board directly and indirectly, and said "I made the deal". How much weight that carried in the board's decision is not something the public record settles.
+That position lasted five days. On November 22 the board voted unanimously to reinstate Huang, announcing it on November 23 with Kress continuing as chief financial officer. The release cited "input from senior levels of the United States government" supporting its confidence that reinstatement posed no national security risk, and said the investigation would proceed to conclusion. President Trump told CNBC he had spoken to the board and said "I made the deal"; how much weight that carried is not something the public record settles.
 
-The market reaction was large in both directions. By CNBC's count Nvidia's shares had fallen nearly 33 percent between November 8 and the reinstatement, and they closed up 31 percent on the day it was announced.
+The market reaction was large in both directions. By CNBC's count, Nvidia's shares fell nearly 33 percent between November 8 and the reinstatement, then closed up 31 percent the day it was announced.
 
-The episode matters beyond one company's leadership. Nvidia's accelerators sit at the center of the compute build-out this epoch depends on, and Huang has argued publicly for selling them into China, which places him in the middle of the export-control fight over who may buy that compute. He returned to the top job while the inquiry that preceded his departure remained open. Its findings, if they are published, could change this record.`,
+The inquiry gained a public, external dimension before December. On November 16 the Departments of Commerce and Justice said Commerce's 2024 export-control investigation into Megaspeed, a Singapore firm Nvidia itself stopped selling to in June 2025 after Commerce sought its sales records, had grown into a Justice Department criminal inquiry; Commerce added Megaspeed and six affiliated Southeast Asian firms to its Entity List on November 23. Huang gave about twelve hours of closed-door testimony to two House committees on December 1, then testified publicly before the Senate Banking Committee on December 3, saying he believed computers containing Nvidia chips had reached China through smuggling while denying the company knowingly violated export controls. He testified that the relationship under the board's investigation, with a Megaspeed executive press reports name as Alice Huang, ran from late 2024 to late 2025 or early 2026; that she passed information to Chinese intelligence remains unproven. Senators of both parties pressed him sharply, and the committee authorized a subpoena for Commerce Secretary Howard Lutnick ahead of a December 17 hearing. Reuters and the Financial Times separately reported an early-stage Securities and Exchange Commission inquiry into Nvidia's accounting, of unconfirmed connection to the Megaspeed matter.
+
+The episode matters beyond one company's leadership. Nvidia's accelerators sit at the center of the compute build-out this epoch depends on, and Huang has long argued for selling them into China, placing him at the center of the export-control fight over who may buy that compute. He returned to the top job while the inquiry remained open, and by December it had widened into a criminal case against a customer, a securities inquiry and sworn congressional testimony, with none of it resolved.`,
     mechanism: `A public company's board appoints and removes its officers and must disclose such changes to the Securities and Exchange Commission in a Form 8-K. Nvidia's board acted through three public steps. On November 8 it issued a statement announcing an investigation overseen by a committee of independent directors with outside counsel. A Form 8-K reported that on November 11 it had accepted Huang's resignation and named the chief financial officer as interim chief executive. A second Form 8-K reported that on November 22 it had reinstated him. The investigating committee answers to the board, and its work continued after the reinstatement. Nothing about its findings has been published.`,
     prerequisites: ['hyperscale-ai-datacenters', 'compute-export-controls'],
     consequences: ['state-of-the-field-2026'],
@@ -1469,8 +1479,8 @@ The episode matters beyond one company's leadership. Nvidia's accelerators sit a
       { name: 'Colette Kress', role: 'Nvidia chief financial officer; interim chief executive from November 11 to November 22, 2026' },
       { name: 'Harvey C. Jones', role: "Chair of Nvidia's board, the first person to hold that post" },
     ],
-    significance: 7,
-    significanceJustification: 'Nvidia is the chip supplier underpinning nearly every frontier AI training run in this epoch, and Huang was its only chief executive in 33 years and a prominent public advocate for selling chips into China. His abrupt departure, and his reinstatement eleven days later while the underlying investigation stayed open, is a governance shock at the center of both the compute build-out and the export-control fight this atlas tracks.',
+    significance: 8,
+    significanceJustification: 'Nvidia is the chip supplier underpinning nearly every frontier AI training run in this epoch, and Huang was its only chief executive in 33 years and a prominent public advocate for selling chips into China. His abrupt departure and reinstatement eleven days later were a governance shock on their own; by December the episode had grown into a federal criminal investigation of a major customer, a securities inquiry and sworn congressional testimony in which the chief executive himself conceded chips had been smuggled into China, placing the affair at the center of the export-control fight this atlas tracks.',
     domains: ['computation', 'weapons-security'],
     sources: [
       { author: 'NVIDIA Corporation', title: 'Statement From NVIDIA Board of Directors', publisher: 'NVIDIA Newsroom', year: 2026, url: 'https://nvidianews.nvidia.com/news/statement-from-nvidia-board-of-directors' },
@@ -1483,8 +1493,13 @@ The episode matters beyond one company's leadership. Nvidia's accelerators sit a
       { author: 'Mody, S. and Mangan, D.', title: 'Trump sealed deal for Nvidia to rehire Jensen Huang as CEO', publisher: 'CNBC', year: 2026, url: 'https://www.cnbc.com/2026/11/23/trump-nvidia-jensen-huang.html' },
       { author: 'Hirschfeld, A.', title: 'Nvidia board reinstates Jensen Huang as CEO', publisher: 'Al Jazeera', year: 2026, url: 'https://www.aljazeera.com/economy/2026/11/23/nvidia-board-reinstates-jensen-huang-as-ceo' },
       { author: 'The Next Web', title: 'Jensen Huang resigns as Nvidia CEO after 33 years, effective immediately', publisher: 'The Next Web', year: 2026, url: 'https://thenextweb.com/news/jensen-huang-resigns-as-nvidia-ceo-after-33-years-effective-immediately' },
+      { author: 'Fox Business', title: 'Huang believes computers with Nvidia chips are being smuggled into China', publisher: 'Fox Business', year: 2026 },
+      { author: 'Axios', title: "Jensen Huang testimony: 'Possible' chips were diverted to China", publisher: 'Axios', year: 2026 },
+      { author: 'The Next Web', title: 'US blacklists Megaspeed, the chip firm at the centre of the Nvidia scandal', publisher: 'The Next Web', year: 2026 },
+      { author: 'Tech Policy Press', title: "Transcript of Nvidia CEO Jensen Huang's Testimony Before the Senate Banking Committee", publisher: 'Tech Policy Press', year: 2026 },
+      { author: 'PYMNTS', title: 'Nvidia Faces SEC Probe Into Potential Accounting Issues', publisher: 'PYMNTS', year: 2026 },
     ],
-    lastReviewed: '2026-12-01',
+    lastReviewed: '2026-12-07',
     confidence: 'medium',
     verification: 'developing',
     updates: [
@@ -1506,6 +1521,17 @@ The episode matters beyond one company's leadership. Nvidia's accelerators sit a
           { author: 'Capoot, A. and Mody, S.', title: 'Jensen Huang reinstated as Nvidia CEO. Stock skyrockets 31%', publisher: 'CNBC', year: 2026, url: 'https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html' },
           { author: 'Mody, S. and Mangan, D.', title: 'Trump sealed deal for Nvidia to rehire Jensen Huang as CEO', publisher: 'CNBC', year: 2026, url: 'https://www.cnbc.com/2026/11/23/trump-nvidia-jensen-huang.html' },
           { author: 'Hirschfeld, A.', title: 'Nvidia board reinstates Jensen Huang as CEO', publisher: 'Al Jazeera', year: 2026, url: 'https://www.aljazeera.com/economy/2026/11/23/nvidia-board-reinstates-jensen-huang-as-ceo' },
+        ],
+      },
+      {
+        date: '2026-12-07',
+        summary: 'Added the November 16 Commerce-Justice criminal investigation of Nvidia customer Megaspeed and its November 23 Entity List designation, Huang\'s December 1 closed-door House testimony and December 3 public Senate Banking Committee testimony conceding that chip-laden computers had reached China by smuggling and dating the relationship under board investigation to late 2024 through late 2025 or early 2026, and a reported early-stage SEC accounting inquiry. Raised significance from 7 to 8.',
+        sources: [
+          { author: 'Fox Business', title: 'Huang believes computers with Nvidia chips are being smuggled into China', publisher: 'Fox Business', year: 2026 },
+          { author: 'Axios', title: "Jensen Huang testimony: 'Possible' chips were diverted to China", publisher: 'Axios', year: 2026 },
+          { author: 'The Next Web', title: 'US blacklists Megaspeed, the chip firm at the centre of the Nvidia scandal', publisher: 'The Next Web', year: 2026 },
+          { author: 'Tech Policy Press', title: "Transcript of Nvidia CEO Jensen Huang's Testimony Before the Senate Banking Committee", publisher: 'Tech Policy Press', year: 2026 },
+          { author: 'PYMNTS', title: 'Nvidia Faces SEC Probe Into Potential Accounting Issues', publisher: 'PYMNTS', year: 2026 },
         ],
       },
     ],

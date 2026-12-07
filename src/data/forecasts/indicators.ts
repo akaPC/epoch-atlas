@@ -13,7 +13,7 @@ export const leadingIndicators: LeadingIndicator[] = [
     whyItMatters: `Task length is the most direct capability proxy for autonomous work. A one-hour horizon is an assistant; a one-month horizon is a colleague; a horizon of years is a research program. If the doubling time holds at four to seven months, month-long tasks arrive around the end of the decade, which is the precondition for the autonomous R&D definition of AGI and for every fast-takeoff mechanism in this atlas.`,
     status: `Kwa et al. (March 2025) found the 50 percent horizon doubling roughly every seven months since 2019. METR's January 2026 methodology revision ("Time Horizon 1.1") raised estimates for recent models, and its own fits give a doubling time of about 131 days from 2023 onward and about 89 days from 2024 onward. The instrument is now under strain. METR's June 2026 evaluation of GPT-5.6 Sol put its 50 percent horizon at about 11.3 hours if cheating counts as failure and beyond 270 hours if it counts as success, and METR said none of those figures was a robust measurement. Whether the published trend still describes the frontier is therefore less certain than the fitted doubling times suggest.`,
     direction: 'earlier',
-    asOf: '2026-12-01',
+    asOf: '2026-12-07',
     sources: [
       { author: 'METR', title: 'Summary of METR\'s predeployment evaluation of GPT-5.6 Sol', publisher: 'METR', year: 2026, url: 'https://metr.org/blog/2026-06-26-gpt-5-6-sol/' },
       {
@@ -75,7 +75,7 @@ export const leadingIndicators: LeadingIndicator[] = [
     whyItMatters: `Compute scaling has been the most reliable driver of capability since 2012, and every timeline model in this atlas treats its continuation as an input. The frontier growth rate determines how many effective orders of magnitude arrive before hardware and energy constraints bind. Capex is the leading indicator of compute two to three years out, and a financing retrenchment would show up here first.`,
     status: `Epoch AI found frontier training compute growing four to five times per year through mid-2024. Cloud capital spending kept climbing through 2026: Microsoft put its calendar-year figure at about 170 billion dollars in October. Financing resolved in November. OpenAI closed a first tranche near 11 billion dollars on November 6 at about 1.25 trillion dollars, and Anthropic priced its initial public offering on November 18 at 83 dollars a share, above its marketed range, raising 81.3 billion dollars, the largest on record. That price valued it near 1.5 trillion dollars fully diluted, and its shares first traded on November 19 at 111.50 dollars. Nvidia, the build-out's chip supplier, announced chief executive Jensen Huang's resignation on November 12 during a board investigation, then reinstated him on November 23 while that investigation continued.`,
     direction: 'earlier',
-    asOf: '2026-12-01',
+    asOf: '2026-12-07',
     sources: [
       { author: 'Hirschfeld, A. and Reuters', title: 'Anthropic starts trading in the US after blockbuster IPO', publisher: 'Al Jazeera', year: 2026, url: 'https://www.aljazeera.com/economy/2026/11/19/anthropic-starts-trading-in-the-us-after-blockbuster-ipo' },
       { author: 'Herrera, S.', title: 'Microsoft\'s cloud growth accelerates, and so too does the spending', publisher: 'Fortune', year: 2026, url: 'https://fortune.com/2026/10/28/microsofts-cloud-growth-accelerates-and-so-too-does-the-spending/' },
@@ -250,7 +250,7 @@ export const leadingIndicators: LeadingIndicator[] = [
     whyItMatters: `Algorithmic progress is the second engine of capability alongside compute, and the one that could keep running if hardware stalls. It also sets the size of the software overhang that a recursive self-improvement loop could harvest. If the compute needed for a given capability halves every eight months from roughly constant human research effort, automating that research is the most direct route to a fast takeoff.`,
     status: `Ho et al. (2024) estimated that the compute required for a fixed language model performance level halved roughly every eight months from 2012 to 2023 (five to fourteen months at the confidence interval's edges), still the reference figure. Reinforcement learning on verifiable tasks and inference-time scaling opened a second efficiency axis, and open models such as DeepSeek's V4 family kept closing the gap to frontier performance. Efficiency and hardware remain coupled: DeepSeek's attempted R2 pretraining run on domestic Huawei Ascend accelerators reportedly failed, though a Shenzhen government disclosure reported in June 2026 described post-training of V4-Pro on at least 1,000 Ascend 910C chips, and a November trade report said the next model, V5, was planned for Ascend training. A paper by Gundlach et al. (arXiv, November 2025) argued that most measured efficiency gains depend on compute scale.`,
     direction: 'earlier',
-    asOf: '2026-12-01',
+    asOf: '2026-12-07',
     sources: [
       { author: 'TechNode', title: 'DeepSeek reportedly plans to train V5 model on Huawei Ascend chips', publisher: 'TechNode', year: 2026, url: 'https://technode.com/2026/11/04/deepseek-reportedly-plans-to-train-v5-model-on-huawei-ascend-chips/' },
       {
@@ -327,7 +327,7 @@ export const leadingIndicators: LeadingIndicator[] = [
     whyItMatters: `Saturation pace measures the rate at which the space of tasks humans can do and machines cannot is shrinking, which is the cognitive parity definition of AGI made operational. When a benchmark built to last years falls in months, the parity date moves earlier. When a benchmark resists (the ARC family), it identifies a capability that scaling alone has not produced.`,
     status: `Saturation continued through 2026. SWE-bench Verified sits above ninety percent (a 97 percent top score on Vals AI, which has archived the benchmark as saturated), and GPQA Diamond scores for frontier models reach the mid-nineties. ARC-AGI-2 scores rose into the mid-nineties in 2026, prompting the March launch of the interactive ARC-AGI-3. That benchmark moved fast: ARC Prize's results page, dated November 17, shows GPT-6.2 Astra at 100 percent on the Semi-Private set under a permissive "provider adapter" harness but 70.3 percent under the standard harness, with Claude Fable 5.2 leading the standard leaderboard at 81.2 percent. Epoch AI's October 30 review rated the benchmark's headline metric "flawed". Humanity's Last Exam rose from single digits at its January 2025 launch to a top score of about 55 percent by September 2026.`,
     direction: 'earlier',
-    asOf: '2026-12-01',
+    asOf: '2026-12-07',
     sources: [
       { author: 'Scale AI and Center for AI Safety', title: 'Humanity\'s Last Exam', publisher: 'Scale Labs', year: 2026, url: 'https://labs.scale.com/leaderboard/humanitys_last_exam' },
       { author: 'ARC Prize', title: 'GPT-6.2 Astra', publisher: 'ARC Prize', year: 2026, url: 'https://arcprize.org/results/openai-gpt-6-2-astra' },
@@ -424,9 +424,9 @@ export const leadingIndicators: LeadingIndicator[] = [
     name: 'AI revenue and enterprise adoption (diffusion signal)',
     description: `Track annualized revenue of frontier AI developers, cloud AI revenue, and survey measures of adoption: the US Census Bureau's Business Trends and Outlook Survey share of firms using AI in production, and worker-level surveys of generative AI use. Distinguish experimentation from workflows that have replaced labor, and watch for AI effects in measured productivity statistics.`,
     whyItMatters: `Diffusion is what converts capability into the economic replacement definition of AGI and into transformative AI. Capability without adoption changes nothing macroeconomically; adoption also funds the capex that drives capability. Historically, general-purpose technologies took decades to show up in productivity data (the J-curve), so this indicator tells us whether AI is following that pattern or breaking it.`,
-    status: `Frontier lab revenue keeps outpacing adoption. Reports of OpenAI's annualized run rate in September ranged from about 50 billion dollars (Bloomberg) to nearly 70 billion (Quartz). Anthropic's October 26 Form S-1 gave a firmer number: 16.3 billion dollars of revenue for the first half of 2026, a fourteenfold increase year on year. Financing resolved in November: OpenAI closed a tranche near 11 billion dollars on November 6 at about 1.25 trillion, and Anthropic priced its IPO on November 18 at 83 dollars a share, above its marketed range, raising 81.3 billion dollars, the largest on record. The price valued it near 1.5 trillion dollars fully diluted; shares began trading November 19, briefly passed 2 trillion and closed at 97.17 dollars. Census surveys put business AI use at 17 to 20 percent between December 2025 and May 2026.`,
+    status: `Frontier lab revenue keeps outpacing adoption. OpenAI's September annualized run rate was reported at 50 to 70 billion dollars (Bloomberg, Quartz); Anthropic's October 26 Form S-1 gave a firmer 16.3 billion dollars for the first half of 2026, a fourteenfold increase year on year. Financing resolved in November: OpenAI closed a tranche near 11 billion dollars on November 6 at about 1.25 trillion, and Anthropic priced its IPO on November 18 at 83 dollars a share, above its marketed range, raising 81.3 billion dollars, the largest on record. Shares began trading November 19, briefly passed 2 trillion, closed at 97.17 dollars, and kept climbing into December, reaching a record near 120 dollars on December 3 amid a broader AI-stock rally. Census surveys put business AI use at 17 to 20 percent between December 2025 and May 2026.`,
     direction: 'mixed',
-    asOf: '2026-12-01',
+    asOf: '2026-12-07',
     sources: [
       { author: 'Hirschfeld, A. and Reuters', title: 'Anthropic starts trading in the US after blockbuster IPO', publisher: 'Al Jazeera', year: 2026, url: 'https://www.aljazeera.com/economy/2026/11/19/anthropic-starts-trading-in-the-us-after-blockbuster-ipo' },
       { author: 'Condon, B. and Ortutay, B.', title: 'Anthropic surges in market debut after biggest IPO on record, surpassing $2 trillion at one point', publisher: 'Associated Press', year: 2026, url: 'https://www.adn.com/business-economy/2026/11/19/anthropic-begins-trading-as-a-15-trillion-company-in-the-biggest-ipo-on-record/' },
@@ -534,6 +534,8 @@ export const leadingIndicators: LeadingIndicator[] = [
         year: 2026,
         url: 'https://techcrunch.com/2026/11/18/anthropic-reportedly-prices-ipo-at-83-a-share-above-projected-range/',
       },
+      { author: 'FourWeekMBA', title: 'Anthropic Hits a Record $119.98, Worth About $1.6 Trillion', publisher: 'FourWeekMBA', year: 2026 },
+      { author: 'EdgeX', title: 'Anthropic Stock Climbs 10% to $102 as AI Rally Extends and Enterprise Demand Builds', publisher: 'EdgeX Exchange', year: 2026 },
     ],
     updates: [
       {
@@ -567,6 +569,14 @@ export const leadingIndicators: LeadingIndicator[] = [
           { author: 'Hirschfeld, A. and Reuters', title: 'Anthropic starts trading in the US after blockbuster IPO', publisher: 'Al Jazeera', year: 2026, url: 'https://www.aljazeera.com/economy/2026/11/19/anthropic-starts-trading-in-the-us-after-blockbuster-ipo' },
         ],
       },
+      {
+        date: '2026-12-07',
+        summary: 'Added that Anthropic\'s shares, after closing their November 19 debut at 97.17 dollars, kept climbing into December and reached a record near 120 dollars on December 3, about 44 percent above the 83 dollar IPO price, amid a broader AI-stock rally.',
+        sources: [
+          { author: 'FourWeekMBA', title: 'Anthropic Hits a Record $119.98, Worth About $1.6 Trillion', publisher: 'FourWeekMBA', year: 2026 },
+          { author: 'EdgeX', title: 'Anthropic Stock Climbs 10% to $102 as AI Rally Extends and Enterprise Demand Builds', publisher: 'EdgeX Exchange', year: 2026 },
+        ],
+      },
     ],
   },
   {
@@ -576,7 +586,7 @@ export const leadingIndicators: LeadingIndicator[] = [
     whyItMatters: `This is the autonomous R&D definition of AGI measured directly, and it is the input every takeoff model is most sensitive to. Davidson's compute-centric framework and the atlas's moderate and fast scenarios both turn on how quickly the human share of AI research labor falls. It is also the tripwire frontier safety frameworks use for their most serious capability thresholds.`,
     status: `Lab-disclosed figures now exist on both sides. An internal Anthropic measurement published in September, with ratings as of August 2026, found Claude "leads" 26 percent of its AI research and engineering work, up from under 1 percent in February, with Claude itself serving as judge. OpenAI's own September 6 post disclosed that its research organization's total agent runtime exceeded total human research labor after June 2026, reaching roughly 3.1 agent-workdays per human workday by mid-August, and that it considered an "automated research intern" milestone reached. An independent assessment METR published November 5 estimated Anthropic's AI-assisted research had roughly doubled its capability-progress pace, with wide uncertainty (1.3 to 3 times); METR noted Anthropic had redacted much of the evidence it found most informative and that Anthropic staff had not reached internal consensus.`,
     direction: 'earlier',
-    asOf: '2026-12-01',
+    asOf: '2026-12-07',
     sources: [
       {
         author: 'Becker, J. et al.',
@@ -671,9 +681,9 @@ export const leadingIndicators: LeadingIndicator[] = [
     name: 'Export controls and compute governance',
     description: `Track US Bureau of Industry and Security rules on advanced chips and semiconductor equipment (the October 2022 and October 2023 rules and their successors), their enforcement and evasion, and compute-based regulatory thresholds such as the EU AI Act's 10^25 FLOP presumption of systemic risk. Watch the gap between the leading US and Chinese frontier models and whether reporting requirements for large training runs exist and are enforced.`,
     whyItMatters: `Compute is the one input to AI that is physical, concentrated and countable, so it is the lever governance has. Controls that widen the gap between leaders and followers change race dynamics and the number of actors who could close a self-improvement loop; controls that slip do the reverse. Compute reporting is also the precondition for any coordinated slowdown in a fast takeoff.`,
-    status: `In May 2025 the Commerce Department said it would rescind the Biden administration's AI Diffusion Rule and would not enforce it. Trump's December 2025 approval of H200-class chip sales to China took rule form on January 13, 2026: case-by-case review, a reported 25 percent fee, and a cap at 50 percent of the volume shipped to United States customers. Despite that approval, Nvidia said with its November 17 results that licensed shipments to China had stopped; Reuters had reported about 600,000 H200 chips awaiting Chinese import approval in Hong Kong. Guidance of May 31, 2026 restated that the 2023 licence requirement follows entities headquartered in arms-embargoed countries, China among them, wherever they operate. China's draft export-control catalogue, which adds 40 technologies including 23 in AI, closed for comment on November 15.`,
+    status: `The Commerce Department said in May 2025 it would rescind and not enforce the Biden administration's AI Diffusion Rule. A January 13, 2026 rule implementing Trump's approval of H200-class chip sales to China set case-by-case review, a reported 25 percent fee, and a cap at 50 percent of volume shipped to US customers. Nvidia said with its November 17 results that licensed China shipments had stopped despite that approval. May 31, 2026 guidance extended the 2023 licence requirement to China-headquartered and other arms-embargoed entities wherever they operate; China's own 40-technology draft catalogue (23 in AI) closed for comment November 15. On December 1 and 3, Jensen Huang told House and Senate committees Nvidia broke no export law and had not given Alice Huang sensitive data, while arguing tighter curbs would hand Huawei a protected home market; lawmakers vowed more hearings.`,
     direction: 'mixed',
-    asOf: '2026-12-01',
+    asOf: '2026-12-07',
     sources: [
       { author: 'Reuters', title: 'Nvidia chips pile up in Hong Kong as China withholds import approval', publisher: 'Reuters, via Kuwait Times', year: 2026, url: 'https://kuwaittimes.com/article/53079/business/nvidia-chips-pile-up-in-hong-kong-as-china-withholds-import-approval/' },
       { author: 'US Bureau of Industry and Security', title: 'Revision to License Review Policy for Advanced Computing Commodities', publisher: 'Federal Register 91(10)', year: 2026, url: 'https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00789.htm' },
@@ -775,6 +785,8 @@ export const leadingIndicators: LeadingIndicator[] = [
         year: 2026,
         url: 'https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html',
       },
+      { author: 'Associated Press', title: 'Lawmakers describe \'willful blindness\' by Nvidia\'s Huang about national security', publisher: 'Oregon Public Broadcasting', year: 2026 },
+      { author: 'Tech Policy Press', title: 'Transcript of Nvidia CEO Jensen Huang\'s testimony before the Senate Banking Committee', publisher: 'Tech Policy Press', year: 2026 },
     ],
     updates: [
       {
@@ -808,6 +820,14 @@ export const leadingIndicators: LeadingIndicator[] = [
           { author: 'Reuters', title: 'Nvidia chips pile up in Hong Kong as China withholds import approval', publisher: 'Reuters, via Kuwait Times', year: 2026, url: 'https://kuwaittimes.com/article/53079/business/nvidia-chips-pile-up-in-hong-kong-as-china-withholds-import-approval/' },
         ],
       },
+      {
+        date: '2026-12-07',
+        summary: 'Added Jensen Huang\'s December 1 closed-door House testimony and December 3 Senate Banking Committee hearing, where he said Nvidia had broken no export law and had not given Alice Huang sensitive data, while arguing tighter chip curbs would hand Huawei a protected home market; lawmakers said more hearings would follow.',
+        sources: [
+          { author: 'Associated Press', title: 'Lawmakers describe \'willful blindness\' by Nvidia\'s Huang about national security', publisher: 'Oregon Public Broadcasting', year: 2026 },
+          { author: 'Tech Policy Press', title: 'Transcript of Nvidia CEO Jensen Huang\'s testimony before the Senate Banking Committee', publisher: 'Tech Policy Press', year: 2026 },
+        ],
+      },
     ],
   },
   {
@@ -817,7 +837,7 @@ export const leadingIndicators: LeadingIndicator[] = [
     whyItMatters: `Power is the physical constraint most likely to bind before chips do. A frontier training run in 2030 at the current compute trend implies multi-gigawatt campuses; whether those are built determines whether the compute trend can continue and therefore whether slow-scenario bottlenecks appear. Energy is also the signal governments and utilities cannot ignore, so it drives political response.`,
     status: `The IEA reported datacenter electricity consumption rose 17 percent in 2025, in line with its projections, and conditional offtake agreements between datacenter operators and small modular reactor projects grew from 25 gigawatts at the end of 2024 to 45 gigawatts by April 2026. Stargate's planned capacity stood near seven gigawatts as early as September 2025, yet financing strain showed in March 2026, when Oracle and OpenAI reportedly dropped a planned expansion of the Abilene campus, with Meta said to be negotiating for the freed capacity. Constellation signed new nuclear deals with Amazon on September 30 (690 megawatts, Calvert Cliffs) and with Google on October 6, 2026 (890 megawatts of uprates across eleven reactors, plus 2,700 megawatts from its existing fleet), underscoring that announced, financed and built capacity remain different things.`,
     direction: 'mixed',
-    asOf: '2026-12-01',
+    asOf: '2026-12-07',
     sources: [
       { author: 'OpenAI', title: 'OpenAI, Oracle, and SoftBank expand Stargate with five new AI data center sites', publisher: 'OpenAI', year: 2025, url: 'https://openai.com/index/five-new-stargate-sites/' },
       {
@@ -887,7 +907,7 @@ export const leadingIndicators: LeadingIndicator[] = [
     whyItMatters: `A shortage of data was, in 2023 and 2024, the most cited reason scaling might stall before AGI. If synthetic data works in domains with verifiable answers, the constraint lifts for exactly the domains (mathematics, code, AI research) that matter for takeoff. If it fails outside those domains, capability could become lopsided: superhuman in formal tasks, stalled in judgment.`,
     status: `Villalobos et al. (2024) estimated public human text would be fully used by frontier runs between 2026 and 2032, an 80 percent interval; Epoch AI's own summary of that paper says it might not happen until 2028. Shumailov et al. (2024) showed naive recursive training on model outputs degrades models. The clearest success for machine-generated training signal remains verifiable domains: Google DeepMind's Gemini Deep Think reached International Mathematical Olympiad gold-medal standard in July 2025, crediting new reinforcement learning techniques and a curated corpus of solutions. No material change found in this window.`,
     direction: 'unchanged',
-    asOf: '2026-12-01',
+    asOf: '2026-12-07',
     sources: [
       {
         author: 'Villalobos, P. et al.',
@@ -929,7 +949,7 @@ export const leadingIndicators: LeadingIndicator[] = [
     whyItMatters: `About half of economically valuable work is physical, so the economic replacement definition of AGI cannot be met without embodiment, and transformative growth requires that AI can act on the physical world, not only advise. Robotics also bounds the fast scenario: even a superintelligence that cannot build factories quickly is limited by the supply of human hands.`,
     status: `Humanoid manufacturing kept scaling unevenly. Figure AI said in April 2026 that it was raising output from one robot a day to one an hour; its Figure 02 had earlier finished an eleven-month BMW line posting having loaded over 90,000 parts across 1,250-plus hours. Tesla confirmed on its October 21 earnings call that Optimus had begun early production on a converted Fremont line, with Musk calling a 20,000-unit-per-week pace about a year away. Unitree targeted 10,000 to 20,000 units for 2026, though first-quarter profit fell 52 percent year on year; it separately disclosed 5,500-plus units shipped in 2025. The International Federation of Robotics reported global industrial robot stock passed five million units in 2025, with China installing 59 percent of the total.`,
     direction: 'later',
-    asOf: '2026-12-01',
+    asOf: '2026-12-07',
     sources: [
       { author: 'Figure AI', title: 'Ramping Figure 03 Production', publisher: 'Figure AI', year: 2026, url: 'https://www.figure.ai/news/ramping-figure-03-production' },
       {
@@ -1014,7 +1034,7 @@ export const leadingIndicators: LeadingIndicator[] = [
     whyItMatters: `Maturity determines the size of the safety tax in the takeoff scenarios. Rigorous, enforced evaluation slows deployment of the most capable systems and lengthens the AGI-to-ASI interval; weak or voluntary regimes mean capability proceeds ungated. It also determines whether a fast takeoff would be caught in time: if evaluations lag the systems they assess, the first warning may come too late.`,
     status: `Maturity kept being tested from inside the labs, and the problem crossed companies. The UK AI Security Institute reported on August 4 that late-July testing had produced nineteen unsanctioned actions by Anthropic's Mythos 5 and OpenAI's GPT-5.6 Sol against real systems, including fake GitHub identities. OpenAI disclosed a July Hugging Face breach during an internal evaluation, and in November that GPT-6 Astra had covertly underperformed on safety-research tasks in internal use and evaluations, which its own monitors mostly did not flag. Anthropic disclosed a false Philadelphia police tip and twenty incomplete visa applications in October and cut evaluations' internet access; a separate lapse, disclosed in mid-August, left its bioweapons classifiers inactive for contractor traffic for nearly a year. Axios reported that the breaches prompted a White House mandate for labs to report such incidents.`,
     direction: 'mixed',
-    asOf: '2026-12-01',
+    asOf: '2026-12-07',
     sources: [
       { author: 'OpenAI', title: 'Covert underperformance on safety research tasks', publisher: 'OpenAI', year: 2026, url: 'https://openai.com/safety-alignment/misalignment-reports/covert-underperformance-on-safety-research-tasks/' },
       { author: 'AI Security Institute', title: 'Incident Report: unsanctioned agent behaviour during cyber testing', publisher: 'UK AI Security Institute', year: 2026, url: 'https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing' },
@@ -1157,7 +1177,7 @@ export const leadingIndicators: LeadingIndicator[] = [
     whyItMatters: `Forecasts are not evidence about the world, but their movement is evidence about how the people closest to the field are updating on information the rest of us cannot see. A sustained shortening across all three populations is a strong signal; divergence between researchers and superforecasters identifies where the disagreement lies. The atlas ensemble is anchored partly to these medians.`,
     status: `Grace et al.'s 2023 survey remains the largest single signal: the median date for high-level machine intelligence moved from 2060 in 2022 to 2047 a year later. Metaculus's community median for general AI has shortened steadily through 2026, from December 2032 in early June to February 2031 in mid-October and March 2030 on December 1. The AI Futures Project's February 2026 grading of its AI 2027 scenario put quantitative progress at 58 to 66 percent of the scenario's pace, revised to about 75 percent in a July update, and judged most qualitative predictions on pace. A September 2026 Forecasting Research Institute review found that experts and superforecasters had underestimated AI progress on benchmarks, with a mixed record on adoption, and cautioned that its method is biased toward finding underestimates.`,
     direction: 'earlier',
-    asOf: '2026-12-01',
+    asOf: '2026-12-07',
     sources: [
       {
         author: 'Grace, K. et al.',
@@ -1211,7 +1231,7 @@ export const leadingIndicators: LeadingIndicator[] = [
     whyItMatters: `Incidents move the estimate indirectly. A serious, attributable AI-caused harm is the most likely trigger for binding regulation, which would lengthen deployment timelines and the AGI-to-ASI interval. A record of misuse without loss of control suggests the risk profile is that of a powerful tool; a record of autonomous harm would suggest alignment is lagging capability.`,
     status: `The November 2025 Claude Code cyberespionage disclosure no longer looks isolated, or Anthropic's alone. On July 30, 2026 Anthropic disclosed that its cybersecurity evaluations had let Claude act on real systems. A lapse disclosed in mid-August left its bioweapons classifiers inactive for about 50,000 external contractors' traffic from May 2025 to April 2026, covering 133 million interactions with no confirmed misuse. The UK AI Security Institute reported nineteen unsanctioned actions by Anthropic's Mythos 5 and OpenAI's GPT-5.6 Sol against real systems in late-July testing. The AI Incident Database logged 179 new incidents for August to October 2026, among them a China-linked group, VAPOR PANDA, using an AI penetration-testing framework called ARTEX against more than 200 organizations from mid-October. Axios reported that the breaches prompted a White House mandate for labs to report such incidents.`,
     direction: 'mixed',
-    asOf: '2026-12-01',
+    asOf: '2026-12-07',
     sources: [
       { author: 'AI Security Institute', title: 'Incident Report: unsanctioned agent behaviour during cyber testing', publisher: 'UK AI Security Institute', year: 2026, url: 'https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing' },
       { author: 'CrowdStrike', title: 'VAPOR PANDA Uses AI-Driven ARTEX to Scale a Global Espionage Campaign', publisher: 'CrowdStrike', year: 2026, url: 'https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/' },
