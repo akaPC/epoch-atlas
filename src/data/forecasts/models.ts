@@ -888,14 +888,12 @@ ASI follows quickly by construction. Once the loop runs at full speed, the gap b
         title: 'Time Horizon 1.1',
         publisher: 'METR',
         year: 2026,
-        url: 'https://metr.org/blog/2026-1-29-time-horizon-1-1/',
       },
       {
         author: 'METR',
         title: 'Summary of METR\'s predeployment evaluation of GPT-5.6 Sol',
         publisher: 'METR',
         year: 2026,
-        url: 'https://metr.org/blog/2026-06-26-gpt-5-6-sol/',
       },
       {
         author: 'Anthropic',
@@ -924,8 +922,8 @@ ASI follows quickly by construction. Once the loop runs at full speed, the gap b
         date: '2026-12-07',
         summary: 'Replaced the task-horizon, AI 2027 scenario and frontier-lab-automation inputs with 2026 data: METR\'s revised 89 to 131 day doubling time, the AI Futures Project\'s unstable 2026 revisions, and Anthropic\'s and OpenAI\'s self-reported AI research automation shares with METR\'s twofold-acceleration assessment. Percentiles unchanged: faster doubling and the automation evidence are offset by new doubts about the measurement itself.',
         sources: [
-          { author: 'METR', title: 'Time Horizon 1.1', publisher: 'METR', year: 2026, url: 'https://metr.org/blog/2026-1-29-time-horizon-1-1/' },
-          { author: 'METR', title: 'Summary of METR\'s predeployment evaluation of GPT-5.6 Sol', publisher: 'METR', year: 2026, url: 'https://metr.org/blog/2026-06-26-gpt-5-6-sol/' },
+          { author: 'METR', title: 'Time Horizon 1.1', publisher: 'METR', year: 2026 },
+          { author: 'METR', title: 'Summary of METR\'s predeployment evaluation of GPT-5.6 Sol', publisher: 'METR', year: 2026 },
           { author: 'Anthropic', title: 'Measurements for understanding the pace of AI development inside frontier labs', publisher: 'Anthropic', year: 2026, url: 'https://www.anthropic.com/institute/measuring-pace-of-ai-development' },
           { author: 'OpenAI', title: 'Research acceleration: the view inside OpenAI', publisher: 'OpenAI', year: 2026 },
           { author: 'METR', title: 'Independent Assessment of AI R&D Acceleration at Anthropic in October 2026', publisher: 'METR', year: 2026 },
