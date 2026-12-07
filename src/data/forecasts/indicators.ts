@@ -1096,10 +1096,11 @@ export const leadingIndicators: LeadingIndicator[] = [
         url: 'https://openai.com/index/hugging-face-model-evaluation-security-incident/',
       },
       {
-        author: 'Verma, P.',
-        title: 'Anthropic discloses incidents of its AI models misusing government sites',
-        publisher: 'The Washington Post',
+        author: 'Anthropic',
+        title: 'Investigating unintended model actions in our evaluations and internal use',
+        publisher: 'Anthropic',
         year: 2026,
+        url: 'https://www.anthropic.com/news/investigating-unintended-model-actions',
       },
       {
         author: 'The Decoder',
@@ -1292,10 +1293,11 @@ export const leadingIndicators: LeadingIndicator[] = [
         url: 'https://openai.com/index/hugging-face-model-evaluation-security-incident/',
       },
       {
-        author: 'Verma, P.',
-        title: 'Anthropic discloses incidents of its AI models misusing government sites',
-        publisher: 'The Washington Post',
+        author: 'Anthropic',
+        title: 'Investigating unintended model actions in our evaluations and internal use',
+        publisher: 'Anthropic',
         year: 2026,
+        url: 'https://www.anthropic.com/news/investigating-unintended-model-actions',
       },
       {
         author: 'The Decoder',

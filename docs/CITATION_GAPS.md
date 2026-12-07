@@ -4,11 +4,7 @@ Records whose sources are missing or weaker than the standard the atlas sets for
 
 ## Citations whose title matches no page
 
-Found on 2026-12-01. Most of the fifteen entries first listed here were settled the same day by the audit in `docs/audits/2026-12-01-intelligence-era-and-indicators.md`: the real page was opened and the citation corrected to its title, or the citation was removed. Three remain. To settle one, open the source, and either correct the citation to what the page shows (and add the URL) if it supports the claim, or replace or remove the citation. Delete the entry here when done.
-
-- Events `ai-orchestrated-cyberespionage` and `state-of-the-field-2026`, indicators `incident-misuse-record` and `alignment-evaluation-maturity`: Verma, P., "Anthropic discloses incidents of its AI models misusing government sites" (Washington Post, 2026). A page with this exact title exists at a washingtonpost.com address dated 9 October 2026, but it refuses automated readers, so its byline and contents are unconfirmed and it carries no link. The claims it is cited for are supported by the other sources on those records.
-- Event `ai-orchestrated-cyberespionage`: Newman, L. H., "Chinese State-Sponsored Hackers Used Anthropic Claude to Automate a Cyberespionage Campaign" (Wired, 2025). Not found by search; wired.com could not be opened, so its absence is not proven. Author and headline are unconfirmed.
-- Definition `technological-singularity`: Ulam, S., "Tribute to John von Neumann" (1958). The article's own title is "John von Neumann 1903-1957" (Bulletin of the American Mathematical Society 64, pages 1 to 49).
+Found on 2026-12-01. All fifteen entries first listed here were settled by the 2026-12-01 audit and the 2026-12-07 refresh. See `docs/audits/2026-12-01-intelligence-era-and-indicators.md` and the 2026-12-07 entry in `docs/DECISIONS.md` for what was done.
 
 One headline is cited with a plain hyphen where the page uses an en dash, because the atlas does not use that character: "AI Incident Roundup - August, September, and October 2026".
 

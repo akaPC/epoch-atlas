@@ -356,7 +356,7 @@ export const definitions: Definition[] = [
       },
       {
         author: 'Ulam, S.',
-        title: 'Tribute to John von Neumann',
+        title: 'John von Neumann 1903-1957',
         publisher: 'Bulletin of the American Mathematical Society',
         year: 1958,
       },
