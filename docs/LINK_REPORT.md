@@ -1,16 +1,16 @@
 # Link report
 
-Written by `scripts/check-links.ts`. Findings as of 2026-12-03. The check runs every week; this file changes only when the findings do.
+Written by `scripts/check-links.ts`. Findings as of 2026-12-09. The check runs every week; this file changes only when the findings do.
 
 ## Summary
 
 | Result | Links |
 | --- | --- |
-| Reachable | 569 |
+| Reachable | 571 |
 | Missing (404 or 410) | 0 |
 | Failed (server error, timeout or network error, after one retry) | 3 |
-| Refused the checker (cannot be judged automatically) | 66 |
-| Total distinct links | 638 |
+| Refused the checker (cannot be judged automatically) | 65 |
+| Total distinct links | 639 |
 
 ## Missing
 
@@ -50,7 +50,6 @@ These sites turn away automated requests. The links usually work in a browser; s
 | https://press.princeton.edu/books/hardcover/9780691171692/bitcoin-and-cryptocurrency-technologies | 403 | Bitcoin: money without a central issuer |
 | https://qz.com/openai-revenue-run-rate-70-billion-enterprise-sales-092926 | 403 | Indicator: AI revenue and enterprise adoption (diffusion signal) |
 | https://tech-insider.org/china-ai-export-curbs-23-technologies-2026/ | 403 | Indicator: Export controls and compute governance |
-| https://thenewstack.io/ai-coding-tool-stack/ | 403 | Agentic coding tools |
 | https://www.axios.com/2026/08/04/anthropic-openai-uk-ai-security-institute | 403 | Anthropic discloses an AI-orchestrated cyberespionage campaign; State of the field, September 2026; Indicator: Alignment and evaluation maturity (and 1 more) |
 | https://www.axios.com/2026/08/17/anthropic-revenue-run-rate-ipo-openai | 403 | Hyperscale AI datacenters and the compute build-out; Indicator: Frontier training compute and AI capital expenditure |
 | https://www.axios.com/2026/10/09/anthropic-ai-security-white-house | 403 | Anthropic discloses an AI-orchestrated cyberespionage campaign; Indicator: Alignment and evaluation maturity; Indicator: Incident and misuse record |
@@ -82,7 +81,6 @@ These sites turn away automated requests. The links usually work in a browser; s
 | https://www.openphilanthropy.org/research/what-a-compute-centric-framework-says-about-takeoff-speeds/ | 403 | Model: AI research acceleration model; Takeoff: Slow takeoff; Takeoff: Moderate takeoff (and 5 more) |
 | https://www.oreilly.com/library/view/revolution-in-the/0596007191/ | 403 | The Apple Macintosh |
 | https://www.oreilly.com/library/view/the-cathedral/0596001088/ | 403 | Linux |
-| https://www.pewresearch.org/internet/2013/06/05/smartphone-ownership-2013/ | 403 | The smartphone becomes the universal computer |
 | https://www.reuters.com/technology/chatgpt-sets-record-fastest-growing-user-base-analyst-note-2023-02-01/ | 401 | ChatGPT released |
 | https://www.roic.ai/news/openais-revenue-run-rate-approaches-70-billion-but-cash-burn-and-reporting-gaps-cloud-the-picture-10-08-2026 | 403 | Hyperscale AI datacenters and the compute build-out; Indicator: Frontier training compute and AI capital expenditure; Indicator: AI revenue and enterprise adoption (diffusion signal) |
 | https://www.science.org/doi/10.1126/science.1157996 | 403 | Field: Materials and Nanotechnology; Limit: Ideal strength ceiling (Materials and Nanotechnology); Materials and Nanotechnology 2040-2060 moderate (and 2 more) |
@@ -100,3 +98,4 @@ These sites turn away automated requests. The links usually work in a browser; s
 | https://www.simonandschuster.com/books/Dark-Sun/Richard-Rhodes/9780684824147 | 403 | Epoch: The atomic and space age; Ivy Mike: the first thermonuclear explosion |
 | https://www.simonandschuster.com/books/Where-Wizards-Stay-Up-Late/Matthew-Lyon/9780684872162 | 403 | ARPANET: the first packet-switched computer network; The first networked email |
 | https://www.techrepublic.com/article/news-nvidia-h200-ai-chip-sales-china-stalled/ | 403 | Indicator: Export controls and compute governance |
+| https://www.youtube.com/watch?v=4XpnKHJAok8 | 429 | Linus Torvalds writes Git, and distributed version control takes over |
