@@ -652,7 +652,7 @@ The significance is that the 2010 to 2012 flights established the vehicle and th
       { author: 'Eric Berger', title: 'Liftoff: Elon Musk and the Desperate Early Days That Launched SpaceX', publisher: 'William Morrow', year: 2021 },
       { author: 'Eric Berger', title: 'Reentry: SpaceX, Elon Musk, and the Reusable Rockets That Launched a Second Space Age', publisher: 'BenBella Books', year: 2024, url: 'https://benbellabooks.com/shop/reentry/' },
     ],
-    lastReviewed: '2026-09-04',
+    lastReviewed: '2026-12-14',
     confidence: 'high',
   },
   {
@@ -685,7 +685,7 @@ For the person holding one, the phone became the site of attention. Surveys by 2
       { author: 'Fred Vogelstein', title: 'Dogfight: How Apple and Google Went to War and Started a Revolution', publisher: 'Sarah Crichton Books', year: 2013 },
       { author: 'Aaron Smith', title: 'Smartphone Ownership 2013', publisher: 'Pew Research Center', year: 2013, url: 'https://www.pewresearch.org/internet/2013/06/05/smartphone-ownership-2013/' },
     ],
-    lastReviewed: '2026-09-04',
+    lastReviewed: '2026-12-14',
     confidence: 'high',
   },
   {
@@ -719,7 +719,7 @@ The significance lies in what the car demonstrated to others. Before 2012 electr
       { author: 'Angus MacKenzie', title: '2013 Motor Trend Car of the Year: Tesla Model S', publisher: 'Motor Trend', year: 2012, url: 'https://www.motortrend.com/features/2013-motor-trend-car-of-the-year-tesla-model-s' },
       { author: 'Tesla Motors, Inc.', title: 'Annual Report on Form 10-K for the fiscal year ended December 31, 2012', publisher: 'United States Securities and Exchange Commission', year: 2013, url: 'https://www.sec.gov/Archives/edgar/data/1318605/000119312513096241/d452995d10k.htm' },
     ],
-    lastReviewed: '2026-09-04',
+    lastReviewed: '2026-12-14',
     confidence: 'high',
   },
   {
@@ -758,7 +758,7 @@ The significance is hard to overstate. Genome editing became cheap, fast and gen
       { author: 'Prashant Mali and others', title: 'RNA-Guided Human Genome Engineering via Cas9', publisher: 'Science', year: 2013, url: 'https://doi.org/10.1126/science.1232033' },
       { author: 'Eric S. Lander', title: 'The Heroes of CRISPR', publisher: 'Cell', year: 2016, url: 'https://doi.org/10.1016/j.cell.2015.12.041' },
     ],
-    lastReviewed: '2026-09-04',
+    lastReviewed: '2026-12-14',
     confidence: 'high',
   },
   {
@@ -794,7 +794,7 @@ The LHC has since measured the particle's properties, which so far match the Sta
       { author: 'Lyndon Evans and Philip Bryant (editors)', title: 'LHC Machine', publisher: 'Journal of Instrumentation', year: 2008, url: 'https://doi.org/10.1088/1748-0221/3/08/S08001' },
       { author: 'Peter W. Higgs', title: 'Broken Symmetries and the Masses of Gauge Bosons', publisher: 'Physical Review Letters', year: 1964, url: 'https://doi.org/10.1103/PhysRevLett.13.508' },
     ],
-    lastReviewed: '2026-09-04',
+    lastReviewed: '2026-12-14',
     confidence: 'high',
   },
   {
@@ -828,7 +828,7 @@ The reaction was swift. Google, Microsoft, Facebook and Baidu hired the pioneers
       { author: 'Yann LeCun, Yoshua Bengio and Geoffrey Hinton', title: 'Deep learning', publisher: 'Nature', year: 2015, url: 'https://doi.org/10.1038/nature14539' },
       { author: 'Cade Metz', title: 'Genius Makers: The Mavericks Who Brought AI to Google, Facebook, and the World', publisher: 'Dutton', year: 2021, url: 'https://www.penguinrandomhouse.com/books/565698/genius-makers-by-cade-metz/' },
     ],
-    lastReviewed: '2026-09-04',
+    lastReviewed: '2026-12-14',
     confidence: 'high',
   },
 ];

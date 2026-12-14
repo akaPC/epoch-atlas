@@ -442,11 +442,11 @@ The model's honest summary: the people who bet on these questions think AGI is c
     shortName: 'Benchmark trend',
     summary:
       'Measures how quickly new benchmarks go from introduction to human-level or saturated performance, projects that shrinking interval onto the benchmarks that remain unsaturated, and treats the point where no meaningful benchmark survives as AGI.',
-    approach: `For each major benchmark since ImageNet, the model records the year of introduction, the year it was matched or saturated, and the interval between. It fits the shrinking interval and identifies which capabilities remain unsaturated as of 2026: long-horizon autonomous tasks, real-world reliability, and novel scientific reasoning. It then uses METR's measured trend in the length of tasks AI agents can complete (doubling roughly every 7 months in the 2019 to 2025 data) to project when horizons reach job-length tasks. AGI is the year when both the remaining benchmarks saturate and task horizons reach about one month; ASI is when systems exceed the best humans on newly designed adversarial evaluations.`,
+    approach: `For each major benchmark since ImageNet, the model records the year of introduction, the year it was matched or saturated, and the interval between. It fits the shrinking interval and identifies which capabilities remain unsaturated as of 2026: long-horizon autonomous tasks, real-world reliability, and novel scientific reasoning. It then uses METR's measured trend in the length of tasks AI agents can complete, originally about 7 months over 2019 to 2025 but revised by METR's own 2026 methodology updates to nearer 4 months for recent years, to project when horizons reach job-length tasks. AGI is the year when both the remaining benchmarks saturate and task horizons reach about one month; ASI is when systems exceed the best humans on newly designed adversarial evaluations.`,
     assumptions: [
       'Benchmark performance is a leading indicator of real capability rather than an artifact of training on similar data.',
       'The introduction-to-saturation interval will keep shrinking, or at least not lengthen, for the currently unsaturated benchmarks.',
-      'The METR task-horizon trend continues at roughly its 2019 to 2025 pace for several more years.',
+      'The METR task-horizon trend continues at roughly its revised recent pace (about 4 months) for several more years.',
       'A task horizon of about one month at 50 percent reliability, together with saturation of expert-level benchmarks, is a reasonable operational marker for AGI.',
       'Reliability (80 percent success rather than 50 percent) lags horizon length by a fixed factor rather than plateauing.',
       'Benchmark designers will keep producing harder tests, so saturation of the last one is observable.',
@@ -485,20 +485,20 @@ The model's honest summary: the people who bet on these questions think AGI is c
       },
       {
         label: 'METR task-horizon doubling time',
-        value: 'about 7 months (2019 to 2025)',
-        note: 'Kwa et al. 2025; the authors noted the 2024 to 2025 subset trended faster, closer to 4 months.',
+        value: 'about 4 months on current fits (2023 onward)',
+        note: 'Kwa et al. 2025 gave about 7 months over 2019 to 2025; METR\'s 2026 "Time Horizon 1.1" revision and its November 2026 capability update, which combined its task suites, both put the recent doubling time nearer 4 months (89 to 131 days depending on the start year and suite).',
       },
     ],
-    agi: { p5: 2027, p25: 2028, p50: 2029, p75: 2032, p95: 2040 },
-    asi: { p5: 2029, p25: 2032, p50: 2035, p75: 2041, p95: 2055 },
+    agi: { p5: 2026, p25: 2027, p50: 2028, p75: 2032, p95: 2040 },
+    asi: { p5: 2028, p25: 2031, p50: 2033, p75: 2040, p95: 2055 },
     reasoning: `The benchmark record tells a simple story. ImageNet was introduced in 2009 and human-level top-5 error was surpassed in 2015, about six years. GLUE, introduced in 2018, was passed within a year; SuperGLUE, designed in 2019 to be harder, fell within two. MMLU, released in 2020 with an estimated expert accuracy near 90 percent, was matched in 2024. GPQA, built in 2023 from questions that PhD holders outside the field could not answer even with web access, was matched within about a year. ARC-AGI-1, which Chollet designed in 2019 explicitly to resist memorization, sat under 35 percent for five years and then was effectively saturated by a reasoning model in December 2024. FrontierMath and Humanity's Last Exam, released in late 2024 and early 2025 as tests on which frontier models scored in the single digits, both saw substantial gains within a year. The interval from introduction to saturation has fallen from years to months, and benchmark authors now design tests expecting them to last a year or two.
 
-What has not saturated is the important part. Systems that score at expert level on exams still fail at long, messy, multi-step tasks with no clear rubric. METR's measurement is the best quantification: the length of software tasks that agents can complete at 50 percent reliability, expressed in human time, has doubled roughly every 7 months since 2019, reaching about an hour by early 2025 and several hours later that year, with the 2024 to 2025 subset moving faster. Extrapolating the 7 month doubling from a few hours in 2025, a one-week horizon arrives around 2027 and a one-month horizon around 2028 to 2029. At 80 percent reliability the horizon is shorter by a fixed factor, which adds roughly a year.
+What has not saturated is the important part. Systems that score at expert level on exams still fail at long, messy, multi-step tasks with no clear rubric. METR's measurement is the best quantification: the length of software tasks that agents can complete at 50 percent reliability, expressed in human time, was first measured doubling roughly every 7 months since 2019, but METR's own 2026 revisions, including a November capability update that combined its task suites, now put the recent doubling time nearer 4 months. Extrapolating that faster doubling from a few hours in 2026, a one-week horizon arrives by late 2026 or 2027 and a one-month horizon around 2027 to 2028. At 80 percent reliability the horizon is shorter by a fixed factor, which adds roughly a year.
 
-The model defines its AGI marker as saturation of the remaining expert benchmarks plus a one-month task horizon at usable reliability. Both project to 2028 to 2030, and the median is set at 2029. The p25 of 2028 assumes the faster 2024 to 2025 pace continues; the p75 of 2032 assumes the trend bends as tasks become less well-specified than software; the p95 of 2040 covers the possibility that horizon length plateaus at days for reasons benchmarks cannot see.
+The model defines its AGI marker as saturation of the remaining expert benchmarks plus a one-month task horizon at usable reliability. Both project to 2027 to 2029, and the median is set at 2028, a year earlier than the prior review, because the measured doubling time has itself nearly halved. The p25 of 2027 assumes the faster recent pace holds; the p75 of 2032 assumes the trend bends as tasks become less well-specified than software; the p95 of 2040 covers the possibility that horizon length plateaus at days for reasons benchmarks cannot see.
 
-ASI in this frame is when systems exceed the best humans on evaluations designed after the fact to be adversarial: novel research problems, strategy in open-ended environments, and tasks with multi-year horizons. The task-horizon trend, if it continues, reaches multi-year horizons by the mid 2030s, giving an ASI median of 2035, a p25 of 2032, and a p95 of 2055 for the case where the final steps require new paradigms rather than more of the same.`,
-    critique: `Benchmarks are the most contaminated evidence in the field. Every benchmark is public, every training corpus is scraped after it is published, and every lab targets the benchmarks it reports; a shrinking interval to saturation is at least partly a measure of how quickly the field optimizes for a target, not of general capability. The model concedes this in its assumptions and then proceeds anyway. The METR trend rests on software tasks with clean success criteria, drawn from a few hundred problems; extrapolating it to open-ended work assumes the same slope holds in domains where success is ambiguous, which is exactly what has never been shown. The 50 percent reliability standard is generous: a colleague who finishes half of month-long assignments is not employable, and the 80 percent horizon is much shorter. The one-month marker for AGI is a convention chosen for tractability. Defining ASI by adversarial evaluations that do not yet exist makes the ASI numbers unfalsifiable. The model also treats a trend measured over six years as a law, when trends of this kind have bent before, and gives no mechanism for why it should continue.`,
+ASI in this frame is when systems exceed the best humans on evaluations designed after the fact to be adversarial: novel research problems, strategy in open-ended environments, and tasks with multi-year horizons. The task-horizon trend, if it continues at its revised pace, reaches multi-year horizons by the early 2030s, giving an ASI median of 2033, a p25 of 2031, and a p95 of 2055 for the case where the final steps require new paradigms rather than more of the same.`,
+    critique: `Benchmarks are the most contaminated evidence in the field. Every benchmark is public, every training corpus is scraped after it is published, and every lab targets the benchmarks it reports; a shrinking interval to saturation is at least partly a measure of how quickly the field optimizes for a target, not of general capability. The model concedes this in its assumptions and then proceeds anyway. The METR trend rests on software tasks with clean success criteria, drawn from a few hundred problems; extrapolating it to open-ended work assumes the same slope holds in domains where success is ambiguous, which is exactly what has never been shown. The 50 percent reliability standard is generous: a colleague who finishes half of month-long assignments is not employable, and the 80 percent horizon is much shorter. The one-month marker for AGI is a convention chosen for tractability. Defining ASI by adversarial evaluations that do not yet exist makes the ASI numbers unfalsifiable. The model also treats a trend measured over six years as a law, when trends of this kind have bent before, and gives no mechanism for why it should continue. The doubling time's own history makes the point: METR nearly halved its published estimate between 2025 and 2026 through methodology revisions alone, with no new capability required, so the model's percentiles are as sensitive to measurement choices as to the field's actual progress.`,
     defaultWeight: 0.12,
     sources: [
       {
@@ -508,6 +508,14 @@ ASI in this frame is when systems exceed the best humans on evaluations designed
         year: 2025,
         url: 'https://arxiv.org/abs/2503.14499',
       },
+      {
+        author: 'METR',
+        title: 'Time Horizon 1.1',
+        publisher: 'METR',
+        year: 2026,
+        url: 'https://metr.org/blog/2026-1-29-time-horizon-1-1/',
+      },
+      { author: 'MIT Technology Review', title: 'The most misunderstood graph in AI just got a major update', publisher: 'MIT Technology Review', year: 2026 },
       {
         author: 'Hendrycks, D. et al.',
         title: 'Measuring Massive Multitask Language Understanding',
@@ -558,8 +566,18 @@ ASI in this frame is when systems exceed the best humans on evaluations designed
         url: 'https://arxiv.org/abs/1905.00537',
       },
     ],
-    lastReviewed: '2026-09-04',
+    lastReviewed: '2026-12-14',
     confidence: 'medium',
+    updates: [
+      {
+        date: '2026-12-14',
+        summary: 'Rotating review: updated the METR task-horizon doubling time input from about 7 months to about 4 months, following METR\'s 2026 methodology revisions, and moved the AGI median a year earlier to 2028 and the ASI median to 2033 to reflect the faster measured pace.',
+        sources: [
+          { author: 'METR', title: 'Time Horizon 1.1', publisher: 'METR', year: 2026, url: 'https://metr.org/blog/2026-1-29-time-horizon-1-1/' },
+          { author: 'MIT Technology Review', title: 'The most misunderstood graph in AI just got a major update', publisher: 'MIT Technology Review', year: 2026 },
+        ],
+      },
+    ],
   },
   {
     id: 'economic-diffusion',

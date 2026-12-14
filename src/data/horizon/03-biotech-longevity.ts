@@ -110,6 +110,24 @@ const GILLMORE = {
   year: 2021,
   url: 'https://www.nejm.org/doi/full/10.1056/NEJMoa2107454',
 };
+const HEALIO_LONVOZ = {
+  author: 'Healio',
+  title: 'FDA grants priority review to lonvoguran ziclumeran for hereditary angioedema',
+  publisher: 'Healio',
+  year: 2026,
+};
+const LIFEBIO_ER100 = {
+  author: 'Life Biosciences',
+  title: 'Life Biosciences Announces First Patient Dosed in Phase 1 Trial of ER-100 for Optic Neuropathies',
+  publisher: 'BioSpace',
+  year: 2026,
+};
+const UNITEDTHER_UHEART = {
+  author: 'United Therapeutics Corporation',
+  title: 'United Therapeutics Corporation Announces FDA Clearance to Proceed with UHeart Xenotransplantation Clinical Trial',
+  publisher: 'BusinessWire',
+  year: 2026,
+};
 const MUSUNURU = {
   author: 'Kiran Musunuru, Sarah A. Grandinette, Rebecca C. Ahrens-Nicklas and colleagues',
   title: 'Patient-Specific In Vivo Gene Editing to Treat a Rare Genetic Disease',
@@ -279,7 +297,7 @@ export const field: HorizonField = {
       window: '2026-2030',
       branch: 'slow',
       headline: 'Gene editing stays rare and expensive; longevity remains a mouse science',
-      narrative: `Between 2026 and 2030 the baseline branch looks like the present with more products. Ex vivo editing for sickle cell disease and beta thalassemia remains the flagship: Casgevy, approved by the FDA in December 2023 with a United States list price of about 2.2 million dollars, is joined by base-editing competitors in late trials, but uptake stays in the low thousands worldwide because each course requires stem cell collection, busulfan conditioning and weeks in hospital. In vivo liver editing (transthyretin amyloidosis, hereditary angioedema, PCSK9 for familial hypercholesterolemia) reaches or approaches approval by 2030 after safety scrutiny of liver toxicity signals, priced comparably to existing gene therapies. The 2025 demonstration that a bespoke base editor could be designed and dosed for one infant in about six months becomes a repeatable template for perhaps dozens of ultra-rare cases a year, supported by regulators willing to treat the delivery platform as validated, but each case still costs on the order of a million dollars in labor and reagents. AI tools compress target discovery and protein design, and structure prediction is a standard step in every program, yet the clinical calendar is unchanged: a phase 3 trial still takes three to five years. Aging medicine produces no approved indication. Partial reprogramming enters first-in-human ophthalmic trials; senolytics report small trials with biomarker endpoints; GLP-1 agonists continue to show reductions in cardiovascular events (about 20 percent relative reduction in the SELECT trial) and become the most widely used drugs that touch age-related mortality, without changing the Gompertz slope. Daily life for most people: the same doctors, drugs and hospitals, with genome sequencing offered at birth in a few health systems and pig kidney xenotransplant trials enrolling their first cohorts. Someone alive today gains from better cardiometabolic control, not from anything that acts on aging itself.`,
+      narrative: `Between 2026 and 2030 the baseline branch looks like the present with more products. Ex vivo editing for sickle cell disease and beta thalassemia remains the flagship: Casgevy, approved by the FDA in December 2023 with a United States list price of about 2.2 million dollars, had treated patients in the low hundreds worldwide by late 2026, trending toward this window's low-thousands expectation as 2025 starts nearly tripled and 2026 sales kept climbing, while base-editing competitors advanced in trials. In vivo liver editing confirmed this window's call without clearing it: Intellia's lonvoguran ziclumeran, for hereditary angioedema rather than the transthyretin amyloidosis or PCSK9 targets named here, reached FDA priority review in September 2026 with a decision due March 2027, the closest an in vivo CRISPR liver therapy has come to approval, while Intellia's named ATTR program spent October 2025 to March 2026 under a clinical hold over a liver safety signal before resuming with added monitoring. The 2025 demonstration that a bespoke base editor could be designed and dosed for one infant in about six months becomes a repeatable template for perhaps dozens of ultra-rare cases a year, but each case still costs on the order of a million dollars in labor and reagents. AI tools compress target discovery and protein design, yet the clinical calendar is unchanged: a phase 3 trial still takes three to five years. Aging medicine produces no approved indication, but its first human trial arrived on schedule: Life Biosciences dosed the first patient in a partial reprogramming trial for optic neuropathy in June 2026, after an IND clearance in January. Senolytics report small trials with biomarker endpoints; GLP-1 agonists continue to show reductions in cardiovascular events and become the most widely used drugs that touch age-related mortality, without changing the Gompertz slope. Pig kidney xenotransplant trials enrolled their first cohort at NYU Langone in late 2025, and United Therapeutics won clearance in May 2026 for a parallel pig heart trial, while a competing kidney program's own registration trial slipped into 2027. Someone alive today gains from better cardiometabolic control, not from anything that acts on aging itself.`,
       dependencies: ['casgevy-crispr-therapy', 'glp-1-agonists', 'crispr-discovery', 'human-genome-completion', 'recombinant-dna', 'dna-double-helix'],
       uncertainties: [
         'Liver toxicity events in in vivo editing programs could delay the first systemic CRISPR approvals past 2030.',
@@ -294,14 +312,14 @@ export const field: HorizonField = {
       ],
       confidence: 'high',
       confidenceJustification: 'The window is short and the pipeline is visible: the products that could be approved by 2030 are already in late trials. The main risk to this projection is a safety event, not a surprise success.',
-      sources: [FDA_CASGEVY, FRANGOUL, GILLMORE, MUSUNURU, LINCOFF],
+      sources: [FDA_CASGEVY, FRANGOUL, GILLMORE, MUSUNURU, LINCOFF, HEALIO_LONVOZ, LIFEBIO_ER100, UNITEDTHER_UHEART],
     },
     {
       fieldId: 'biotech-longevity',
       window: '2026-2030',
       branch: 'moderate',
       headline: 'Automated discovery starts to bite, but the clinic keeps its own calendar',
-      narrative: `The accelerated branch diverges from baseline only at the margins before 2030, because AGI arrives around 2032 and the tools of 2026 to 2030 are the same tools. What differs is the tempo of preclinical work. Frontier models are already used in 2026 to draft experimental designs, analyze sequencing data and propose protein sequences; on this branch, by 2028 to 2029 a growing share of target identification, guide RNA optimization and capsid engineering runs in closed loops between models and automated laboratories, and the number of investigational new drug filings for genetic medicines rises noticeably above the baseline trend. Approved products through 2030 are nearly identical to the baseline list: ex vivo editing for hemoglobinopathies, one or two in vivo liver programs, a pipeline of bespoke editors for ultra-rare disease. Prices stay in the 2 to 4 million dollar range because manufacturing, not discovery, sets them. The visible differences are in the pipeline: more candidates per year, more tissue-targeted delivery vehicles (engineered AAV capsids, lipid nanoparticles with organ-specific ligands) entering phase 1, and the first AI-designed proteins with no natural precursor, including binders and enzymes, in human trials. In aging biology, this branch sees the first well-powered biomarker trials, with epigenetic clocks and proteomic aging scores used as secondary endpoints, and animal data for combination interventions arriving faster because the animal work is planned and analyzed by models. Xenotransplantation trials proceed on the same timeline as baseline, since pigs and immunology do not speed up. For an individual, 2030 on this branch feels like 2030 on the baseline branch, with a stronger sense that something has changed upstream: more trials recruiting, and more press about discoveries that will not reach a pharmacy for a decade.`,
+      narrative: `The accelerated branch diverges from baseline only at the margins before 2030, because AGI arrives around 2032 and the tools of 2026 to 2030 are the same tools. What differs is the tempo of preclinical work. Frontier models are already used in 2026 to draft experimental designs, analyze sequencing data and propose protein sequences; on this branch, by 2028 to 2029 a growing share of target identification, guide RNA optimization and capsid engineering runs in closed loops between models and automated laboratories, and the number of investigational new drug filings for genetic medicines rises noticeably above the baseline trend. Approved products through 2030 are nearly identical to the baseline list: ex vivo editing for hemoglobinopathies, one or two in vivo liver programs, a pipeline of bespoke editors for ultra-rare disease, a list already visible in Intellia's September 2026 priority review for a hereditary angioedema editor. Prices stay in the 2 to 4 million dollar range because manufacturing, not discovery, sets them. The visible differences are in the pipeline: more candidates per year, more tissue-targeted delivery vehicles (engineered AAV capsids, lipid nanoparticles with organ-specific ligands) entering phase 1, and the first AI-designed proteins with no natural precursor, including binders and enzymes, in human trials; as of late 2026 the leading AI-drug-discovery firms were still preclinical, consistent with this not yet having happened. In aging biology, this branch sees the first well-powered biomarker trials, with epigenetic clocks and proteomic aging scores used as secondary endpoints, and animal data for combination interventions arriving faster because the animal work is planned and analyzed by models. Xenotransplantation trials proceed on the same timeline as baseline, since pigs and immunology do not speed up. For an individual, 2030 on this branch feels like 2030 on the baseline branch, with a stronger sense that something has changed upstream: more trials recruiting, and more press about discoveries that will not reach a pharmacy for a decade.`,
       dependencies: ['casgevy-crispr-therapy', 'alphafold-2', 'crispr-discovery', 'human-genome-completion', 'pcr', 'dna-double-helix'],
       uncertainties: [
         'Whether closed-loop automated laboratories actually raise the rate of clinically relevant candidates, rather than the rate of publishable ones, is untested at scale.',
@@ -315,14 +333,14 @@ export const field: HorizonField = {
       ],
       confidence: 'medium',
       confidenceJustification: 'The approved-product list is nearly forced by today\'s pipeline, so that part is confident. The claim about a measurable preclinical acceleration by 2029 depends on the branch\'s AGI timing and on laboratory automation maturing on schedule.',
-      sources: [ABRAMSON, RFDIFFUSION, HORVATH, MUSUNURU],
+      sources: [ABRAMSON, RFDIFFUSION, HORVATH, MUSUNURU, HEALIO_LONVOZ],
     },
     {
       fieldId: 'biotech-longevity',
       window: '2026-2030',
       branch: 'fast',
       headline: 'AGI arrives in 2029; biology notices, but nothing reaches patients before 2030',
-      narrative: `On the discontinuous branch AGI arrives around 2029, and the last year of the window is different in kind from the first. Through 2028 the field looks like the baseline: Casgevy and its competitors, in vivo liver editing approaching approval, bespoke editors for a few dozen ultra-rare patients, first-in-human partial reprogramming for optic neuropathy, and xenotransplant trials of pig kidneys carrying ten or more gene edits. In 2029 and 2030, systems at or above human level in research design begin to run biology programs end to end: reading the literature, proposing mechanisms, designing constructs, ordering synthesis and interpreting results from automated labs. The immediate output is not approved medicine. It is a flood of preclinical candidates, delivery vehicles and hypotheses about aging, and a sharp fall in the cost of designing a therapy. What does not change is the clock downstream. A phase 1 trial still requires dosing a human and waiting; a mouse lifespan study still takes about three years; manufacturing capacity for viral vectors and edited cells is fixed by plants that take years to build and validate. By the end of 2030 the count of approved gene and cell therapies is within a handful of the baseline branch. The index moves little because approval and delivery are the measure of capability, not candidates. Prices remain in the millions per patient. Who has access: the same few thousand patients in wealthy health systems. What changes in daily life is anticipation, a boom in biotech capital, and the start of a hard public argument about whether trial rules written for human-paced research should bend when the discovery side no longer limits the pace. Someone alive today should read this window as the moment the queue formed, not the moment it cleared.`,
+      narrative: `On the discontinuous branch AGI arrives around 2029, and the last year of the window is different in kind from the first. Through 2028 the field looks like the baseline: Casgevy and its competitors, in vivo liver editing approaching approval (already visible in Intellia's September 2026 priority review for a hereditary angioedema editor), bespoke editors for a few dozen ultra-rare patients, the first-in-human partial reprogramming trial for optic neuropathy, under way since a June 2026 dosing, and xenotransplant trials of pig kidneys carrying ten or more gene edits. In 2029 and 2030, systems at or above human level in research design begin to run biology programs end to end: reading the literature, proposing mechanisms, designing constructs, ordering synthesis and interpreting results from automated labs. The immediate output is not approved medicine. It is a flood of preclinical candidates, delivery vehicles and hypotheses about aging, and a sharp fall in the cost of designing a therapy. What does not change is the clock downstream. A phase 1 trial still requires dosing a human and waiting; a mouse lifespan study still takes about three years; manufacturing capacity for viral vectors and edited cells is fixed by plants that take years to build and validate. By the end of 2030 the count of approved gene and cell therapies is within a handful of the baseline branch. The index moves little because approval and delivery are the measure of capability, not candidates. Prices remain in the millions per patient. Who has access: the same few thousand patients in wealthy health systems. What changes in daily life is anticipation, a boom in biotech capital, and the start of a hard public argument about whether trial rules written for human-paced research should bend when the discovery side no longer limits the pace. Someone alive today should read this window as the moment the queue formed, not the moment it cleared.`,
       dependencies: ['casgevy-crispr-therapy', 'alphafold-2', 'crispr-discovery', 'human-genome-completion', 'recombinant-dna', 'dna-double-helix'],
       uncertainties: [
         'AGI around 2029 is the branch anchor, and if it slips even two years this window collapses into the baseline.',
@@ -337,7 +355,7 @@ export const field: HorizonField = {
       ],
       confidence: 'medium',
       confidenceJustification: 'The product list through 2030 is confident for the same reason as the baseline. The claim that approvals lag discovery by construction is robust, since it rests on trial and manufacturing timelines that cannot be compressed by design alone.',
-      sources: [MUSUNURU, KAWAI, JUMPER],
+      sources: [MUSUNURU, KAWAI, JUMPER, HEALIO_LONVOZ, LIFEBIO_ER100],
     },
 
     /* ---------------------------------------------------------------- */
@@ -639,5 +657,12 @@ export const field: HorizonField = {
     ],
   },
   sources: [HALLMARKS_2023, HALLMARKS_2013, JUMPER, JINEK, KOMOR, OCAMPO, DONG_VIJG, KAEBERLEIN],
-  lastReviewed: '2026-09-04',
+  lastReviewed: '2026-12-14',
+  updates: [
+    {
+      date: '2026-12-14',
+      summary: 'Reviewed the 2026-2030 window (all three branches) against events since September 2026. Confirmed the partial-reprogramming and xenotransplant predictions with concrete 2026 dates (Life Biosciences dosed its first ER-100 patient in June; United Therapeutics enrolled its first pig-kidney cohort in late 2025 and won clearance for a parallel pig-heart trial in May), and found the closest any in vivo CRISPR liver therapy has come to approval: Intellia\'s lonvoguran ziclumeran reached FDA priority review in September, with a March 2027 decision date.',
+      sources: [HEALIO_LONVOZ, LIFEBIO_ER100, UNITEDTHER_UHEART],
+    },
+  ],
 };

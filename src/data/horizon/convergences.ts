@@ -16,7 +16,7 @@ export const convergences: Convergence[] = [
       { author: 'Watson, J. L. et al.', title: 'De novo design of protein structure and function with RFdiffusion', publisher: 'Nature', year: 2023, url: 'https://doi.org/10.1038/s41586-023-06415-8' },
       { author: 'Anzalone, A. V. et al.', title: 'Search-and-replace genome editing without double-strand breaks or donor DNA', publisher: 'Nature', year: 2019, url: 'https://doi.org/10.1038/s41586-019-1711-4' },
     ],
-    lastReviewed: '2026-09-04',
+    lastReviewed: '2026-12-14',
   },
   {
     id: 'fusion-desalination',

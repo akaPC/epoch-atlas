@@ -121,8 +121,20 @@ export const definitions: Definition[] = [
         year: 2023,
         url: 'https://arxiv.org/abs/2311.02462',
       },
+      {
+        author: 'Burnell, R., Legg, S. et al.',
+        title: 'Measuring Progress Toward AGI: A Cognitive Framework',
+        publisher: 'arXiv',
+        year: 2026,
+      },
+      {
+        author: 'Hendrycks, D. et al.',
+        title: 'A Definition of AGI',
+        publisher: 'arXiv',
+        year: 2025,
+      },
     ],
-    lastReviewed: '2026-09-04',
+    lastReviewed: '2026-12-14',
   },
   {
     id: 'agi-autonomous-rd',

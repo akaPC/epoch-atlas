@@ -130,8 +130,9 @@ This scenario is uncomfortable because it is fast enough to strain institutions 
         year: 2022,
         url: 'https://arxiv.org/abs/2202.05924',
       },
+      { author: 'METR', title: 'Independent Assessment of AI R&D Acceleration at Anthropic in October 2026', publisher: 'METR', year: 2026, url: 'https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment' },
     ],
-    lastReviewed: '2026-09-04',
+    lastReviewed: '2026-12-14',
   },
   {
     id: 'fast',

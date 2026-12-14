@@ -44,7 +44,7 @@ Health was mixed. Cities brought infection, and skeletons show hard labour, dent
     { author: 'Barry J. Kemp', title: 'Ancient Egypt: Anatomy of a Civilization', publisher: 'Routledge', year: 1989 },
     { author: 'Jonathan Mark Kenoyer', title: 'Ancient Cities of the Indus Valley Civilization', publisher: 'Oxford University Press', year: 1998 },
   ],
-  lastReviewed: '2026-09-04',
+  lastReviewed: '2026-12-14',
 };
 
 export const events: TechEventInput[] = [
