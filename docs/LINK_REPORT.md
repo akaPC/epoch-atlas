@@ -1,16 +1,16 @@
 # Link report
 
-Written by `scripts/check-links.ts`. Findings as of 2026-12-09. The check runs every week; this file changes only when the findings do.
+Written by `scripts/check-links.ts`. Findings as of 2026-12-16. The check runs every week; this file changes only when the findings do.
 
 ## Summary
 
 | Result | Links |
 | --- | --- |
-| Reachable | 571 |
+| Reachable | 567 |
 | Missing (404 or 410) | 0 |
-| Failed (server error, timeout or network error, after one retry) | 3 |
-| Refused the checker (cannot be judged automatically) | 65 |
-| Total distinct links | 639 |
+| Failed (server error, timeout or network error, after one retry) | 5 |
+| Refused the checker (cannot be judged automatically) | 69 |
+| Total distinct links | 641 |
 
 ## Missing
 
@@ -25,6 +25,8 @@ Often temporary. Act only on entries that stay here for several weeks.
 | URL | Result | Cited by |
 | --- | --- | --- |
 | https://finance.yahoo.com/sectors/technology/articles/hyperscalers-hit-700-billion-2026-111243744.html | UND_ERR_HEADERS_OVERFLOW | Hyperscale AI datacenters and the compute build-out; Indicator: Frontier training compute and AI capital expenditure |
+| https://www.bis.gov/press-release/department-commerce-revises-license-review-policy-semiconductors-exported-china | timeout | Indicator: Export controls and compute governance |
+| https://www.chilton-computing.org.uk/inf/literature/reports/lighthill_report/p001.htm | UND_ERR_CONNECT_TIMEOUT | Model: Skeptical plateau model |
 | https://www.nrel.gov/pv/cell-efficiency | ENOTFOUND | Perovskite-silicon tandem cells pass 33 percent efficiency; Materials and Nanotechnology 2026-2030 slow |
 | https://www.nrel.gov/pv/cell-efficiency.html | ENOTFOUND | Field: Energy |
 
@@ -36,6 +38,7 @@ These sites turn away automated requests. The links usually work in a browser; s
 | --- | --- | --- |
 | http://darwin-online.org.uk/content/frameset?itemID=F373&viewtype=text&pageseq=1 | 403 | Darwin publishes On the Origin of Species |
 | https://aes.org/publications/elibrary-page/?id=12144 | 403 | The compact disc |
+| https://cryptobriefing.com/deepseek-v4-1-flash-update-openai-anthropic/ | 403 | DeepSeek R1 |
 | https://cybernews.com/news/anthropic-claude-surveillance-code-users-tracking/ | 403 | Indicator: Incident and misuse record |
 | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/3906166 | 403 | The cellular telephone |
 | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4575330 | 403 | Desktop 3D printing: expiring patents and the RepRap project |
@@ -50,6 +53,9 @@ These sites turn away automated requests. The links usually work in a browser; s
 | https://press.princeton.edu/books/hardcover/9780691171692/bitcoin-and-cryptocurrency-technologies | 403 | Bitcoin: money without a central issuer |
 | https://qz.com/openai-revenue-run-rate-70-billion-enterprise-sales-092926 | 403 | Indicator: AI revenue and enterprise adoption (diffusion signal) |
 | https://tech-insider.org/china-ai-export-curbs-23-technologies-2026/ | 403 | Indicator: Export controls and compute governance |
+| https://thenewstack.io/ai-coding-tool-stack/ | 403 | Agentic coding tools |
+| https://www.alignmentforum.org/posts/AfH2oPHCApdKicM4m/two-year-update-on-my-personal-ai-timelines | 429 | Model: Biological anchors |
+| https://www.alignmentforum.org/posts/ax695frGJEzGxFBK4/biology-inspired-agi-timelines-the-trick-that-never-works | 429 | Model: Biological anchors |
 | https://www.axios.com/2026/08/04/anthropic-openai-uk-ai-security-institute | 403 | Anthropic discloses an AI-orchestrated cyberespionage campaign; State of the field, September 2026; Indicator: Alignment and evaluation maturity (and 1 more) |
 | https://www.axios.com/2026/08/17/anthropic-revenue-run-rate-ipo-openai | 403 | Hyperscale AI datacenters and the compute build-out; Indicator: Frontier training compute and AI capital expenditure |
 | https://www.axios.com/2026/10/09/anthropic-ai-security-white-house | 403 | Anthropic discloses an AI-orchestrated cyberespionage campaign; Indicator: Alignment and evaluation maturity; Indicator: Incident and misuse record |
@@ -61,6 +67,7 @@ These sites turn away automated requests. The links usually work in a browser; s
 | https://www.electrive.com/2026/10/27/svolt-launches-series-production-of-its-semi-solid-state-battery/ | 403 | Solid-state batteries approach production; State of the field, September 2026 |
 | https://www.gao.gov/products/gao-24-106256 | 403 | Field: Space and Launch; Space and Launch 2026-2030 slow; Space and Launch 2026-2030 moderate |
 | https://www.harpercollins.com/products/dealers-of-lightning-michael-a-hiltzik | 403 | Epoch: The microprocessor and personal computing era; Ethernet; The Xerox Alto and the graphical user interface |
+| https://www.harpercollins.com/products/just-for-fun-linus-torvaldsdavid-diamond | 403 | Linux |
 | https://www.iea.org/news/data-centre-electricity-use-surged-in-2025-even-with-tightening-bottlenecks-driving-a-scramble-for-solutions | 403 | Hyperscale AI datacenters and the compute build-out; Indicator: Energy and datacenter build-out |
 | https://www.iea.org/reports/energy-and-ai | 403 | Epoch: The intelligence era; Hyperscale AI datacenters and the compute build-out; State of the field, September 2026 (and 11 more) |
 | https://www.iea.org/reports/global-ev-outlook-2025 | 403 | Materials and Nanotechnology 2030-2040 slow; Field: Transportation; Transportation 2026-2030 slow (and 2 more) |
@@ -98,4 +105,3 @@ These sites turn away automated requests. The links usually work in a browser; s
 | https://www.simonandschuster.com/books/Dark-Sun/Richard-Rhodes/9780684824147 | 403 | Epoch: The atomic and space age; Ivy Mike: the first thermonuclear explosion |
 | https://www.simonandschuster.com/books/Where-Wizards-Stay-Up-Late/Matthew-Lyon/9780684872162 | 403 | ARPANET: the first packet-switched computer network; The first networked email |
 | https://www.techrepublic.com/article/news-nvidia-h200-ai-chip-sales-china-stalled/ | 403 | Indicator: Export controls and compute governance |
-| https://www.youtube.com/watch?v=4XpnKHJAok8 | 429 | Linus Torvalds writes Git, and distributed version control takes over |
