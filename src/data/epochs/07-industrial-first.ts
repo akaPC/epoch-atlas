@@ -45,7 +45,7 @@ Vaccination against smallpox, adopted widely after 1800, removed a disease that 
     { author: 'David S. Landes', title: 'The Unbound Prometheus: Technological Change and Industrial Development in Western Europe from 1750 to the Present', publisher: 'Cambridge University Press', year: 1969 },
     { author: 'T. S. Ashton', title: 'The Industrial Revolution 1760 to 1830', publisher: 'Oxford University Press', year: 1948 },
   ],
-  lastReviewed: '2026-09-04',
+  lastReviewed: '2026-12-16',
 };
 
 export const events: TechEventInput[] = [

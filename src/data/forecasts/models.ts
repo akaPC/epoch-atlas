@@ -167,19 +167,25 @@ ASI requires further scaling after AGI under the slower post-2028 regime, plus w
         note: 'Updated to about 2040 in her 2022 revision, with roughly 15 percent probability by 2030.',
       },
       {
-        label: 'Largest 2025 training runs',
-        value: 'low 10^26 FLOP',
+        label: 'Largest known training runs by late 2026',
+        value: 'about 5x10^26 FLOP (Grok 4, Epoch AI estimate), with unconfirmed estimates for newer closed models near 10^27 FLOP',
+        note: 'Up from the low 10^26 FLOP range reported for 2025 runs; Epoch AI\'s own figure for Grok 4 is drawn from public statements it describes as often vague, so it carries meaningful uncertainty.',
       },
       {
         label: 'Long-run hardware price-performance',
         value: 'doubling every 2 to 2.5 years',
+      },
+      {
+        label: 'Aggregate 2026 AI infrastructure capital expenditure, largest US developers',
+        value: 'roughly 650 to 725 billion dollars',
+        note: 'Reported company guidance and analyst tallies; individual frontier training runs are estimated in the hundreds of millions to low billions of dollars.',
       },
     ],
     agi: { p5: 2027, p25: 2031, p50: 2036, p75: 2048, p95: 2085 },
     asi: { p5: 2030, p25: 2037, p50: 2045, p75: 2062, p95: 2110 },
     reasoning: `The biological anchors approach begins from the observation that we have exactly one existence proof of general intelligence and it runs on about 20 watts. Carlsmith's 2020 review of the neuroscience estimated that matching the brain's task-relevant computation likely takes 10^13 to 10^17 FLOP per second, with 10^15 the central figure. That number alone does not give a training requirement, so Cotra's 2020 report built several anchors around it. The lifetime anchor multiplies brain compute by a childhood of learning and lands near 10^24 to 10^27 FLOP, a level the largest 2025 runs at low 10^26 FLOP already approach or exceed. The neural network anchors treat a brain-sized model (10^14 to 10^15 parameters) as a transformer trained under scaling laws for tasks whose effective horizon ranges from seconds to years, producing requirements from about 10^28 to 10^36 FLOP. The evolution anchor, roughly 10^41 FLOP, is the compute spent by natural selection and is treated as a ceiling.
 
-Weighting these anchors, Cotra's 2020 median for transformative AI was 2050. Her 2022 update, prompted by faster than expected progress and a higher estimate of algorithmic gains, moved the median to about 2040 with roughly 15 percent probability by 2030. This model takes the 2022 update as its starting point and shifts modestly earlier again, for two reasons. First, the low end of the neural network anchors has been reached: models trained with 10^26 FLOP display broad competence that the 2020 report expected only at higher levels, which raises the weight on the short horizon anchor. Second, the affordability curve moved. Willingness to spend on a single run reached the billions of dollars by 2025, years ahead of the 2020 report's schedule, and Ho et al. measured algorithmic progress at roughly three times the rate the report assumed.
+Weighting these anchors, Cotra's 2020 median for transformative AI was 2050. Her 2022 update, prompted by faster than expected progress and a higher estimate of algorithmic gains, moved the median to about 2040 with roughly 15 percent probability by 2030. This model takes the 2022 update as its starting point and shifts modestly earlier again, for two reasons. First, the low end of the neural network anchors keeps being approached from below without yet being crossed: the largest known run by late 2026, Grok 4 at roughly 5x10^26 FLOP on Epoch AI's estimate, with unconfirmed reports of newer closed models near 10^27 FLOP, still displays broad but incremental competence rather than the qualitative jump the lifetime anchor alone would predict, which keeps weight on the short and medium horizon neural network anchors rather than shifting it decisively to either extreme. Second, the affordability curve kept moving. Aggregate AI infrastructure spending among the largest US developers reached roughly 650 to 725 billion dollars in 2026, with individual frontier runs estimated in the hundreds of millions to low billions of dollars, and Ho et al. measured algorithmic progress at roughly three times the rate the 2020 report assumed.
 
 Against that, the medium and long horizon anchors remain far off. If human-level autonomy over month-long tasks requires 10^32 FLOP or more, then even at 3x annual growth in effective compute the crossing takes until the mid to late 2030s, and a slowdown pushes it into the 2040s. The resulting distribution has a p25 of 2031 (short horizon anchor correct), a median of 2036, a p75 of 2048 (long horizon anchor correct) and a p95 of 2085 for the possibility that the brain analogy misleads and much more compute is needed. ASI is modeled as another 2 to 3 orders of magnitude of effective compute beyond the AGI requirement, giving a median of 2045 and a long tail to 2110 in which hardware alone must carry the load.`,
     critique: `The anchors framework is honest about its uncertainty, which is its virtue and its weakness: a distribution spanning a dozen orders of magnitude of compute is hard to falsify and easy to move by reweighting. Carlsmith's brain estimate is itself uncertain by four orders of magnitude, and the mapping from brain FLOP per second to training FLOP relies on analogies (a childhood of learning, an evolution of search) that have no established exchange rate with gradient descent. The neural network anchors depend on the concept of effective horizon length, which has never been measured for any real task. Critics from both directions have noted this: Yudkowsky argued in 2021 that biology-based anchors say almost nothing about engineered systems, while others observed that the same framework in 2020 would have assigned low probability to the 2023 to 2025 capability jumps at 10^25 to 10^26 FLOP. The model also inherits Cotra's definition of transformative AI (an economic impact comparable to the industrial revolution), which is not identical to AGI, so its dates may be later than a capability-based definition would give. The ASI treatment is a scaling margin without independent justification.`,
@@ -233,9 +239,24 @@ Against that, the medium and long horizon anchors remain far off. If human-level
         year: 2021,
         url: 'https://www.alignmentforum.org/posts/ax695frGJEzGxFBK4/biology-inspired-agi-timelines-the-trick-that-never-works',
       },
+      {
+        author: 'Epoch AI',
+        title: 'Grok 4 Training Resource Footprint',
+        publisher: 'Epoch AI',
+        year: 2025,
+      },
     ],
-    lastReviewed: '2026-09-04',
+    lastReviewed: '2026-12-16',
     confidence: 'low',
+    updates: [
+      {
+        date: '2026-12-16',
+        summary: 'Updated the largest-known-training-run figure from the low 10^26 FLOP range reported for 2025 to about 5x10^26 FLOP (Grok 4) by late 2026, with unconfirmed reports of newer closed models near 10^27 FLOP, and updated the affordability figure to roughly 650 to 725 billion dollars of aggregate 2026 AI infrastructure spending among the largest US developers. Percentiles were not changed: the larger runs still show incremental rather than qualitative gains.',
+        sources: [
+          { author: 'Epoch AI', title: 'Grok 4 Training Resource Footprint', publisher: 'Epoch AI', year: 2025 },
+        ],
+      },
+    ],
   },
   {
     id: 'expert-survey',

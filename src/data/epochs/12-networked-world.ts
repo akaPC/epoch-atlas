@@ -352,7 +352,7 @@ The significance is twofold. Culturally, YouTube dissolved the distinction betwe
       { author: 'Meeyoung Cha, Haewoon Kwak, Pablo Rodriguez, Yong-Yeol Ahn and Sue Moon', title: 'I Tube, You Tube, Everybody Tubes: Analyzing the World\'s Largest User Generated Content Video System', publisher: 'ACM Internet Measurement Conference', year: 2007, url: 'https://doi.org/10.1145/1298306.1298309' },
       { author: 'Google Inc.', title: 'Google To Acquire YouTube for $1.65 Billion in Stock (press release)', publisher: 'Google Inc.', year: 2006, url: 'https://googlepress.blogspot.com/2006/10/google-to-acquire-youtube-for-165_09.html' },
     ],
-    lastReviewed: '2026-09-04',
+    lastReviewed: '2026-12-16',
     confidence: 'high',
   },
   {
@@ -385,7 +385,7 @@ The significance is that Git and GitHub became the shared memory of the software
       { author: 'Linus Torvalds', title: 'Kernel SCM saga.. (message to the Linux kernel mailing list, 6 April 2005)', publisher: 'Linux Kernel Mailing List', year: 2005, url: 'https://lkml.iu.edu/hypermail/linux/kernel/0504.0/1540.html' },
       { author: 'Linus Torvalds', title: 'Tech Talk: Linus Torvalds on git (Google, 3 May 2007)', publisher: 'Google', year: 2007, url: 'https://www.youtube.com/watch?v=4XpnKHJAok8' },
     ],
-    lastReviewed: '2026-09-04',
+    lastReviewed: '2026-12-16',
     confidence: 'high',
   },
   {
@@ -418,7 +418,7 @@ The significance lies in what cloud computing removed. Before 2006 building an i
       { author: 'Giuseppe DeCandia and others', title: "Dynamo: Amazon's Highly Available Key-value Store", publisher: 'ACM Symposium on Operating Systems Principles', year: 2007, url: 'https://doi.org/10.1145/1294261.1294281' },
       { author: 'Brad Stone', title: 'The Everything Store: Jeff Bezos and the Age of Amazon', publisher: 'Little, Brown and Company', year: 2013, url: 'https://www.hachettebookgroup.com/titles/brad-stone/the-everything-store/9780316219259/' },
     ],
-    lastReviewed: '2026-09-04',
+    lastReviewed: '2026-12-16',
     confidence: 'high',
   },
   {
@@ -453,7 +453,7 @@ The consequences are described in the following event; here the point is the art
       { author: 'Apple Inc.', title: 'Apple Reinvents the Phone with iPhone (press release, 9 January 2007)', publisher: 'Apple Inc.', year: 2007, url: 'https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/' },
       { author: 'Fred Vogelstein', title: 'Dogfight: How Apple and Google Went to War and Started a Revolution', publisher: 'Sarah Crichton Books', year: 2013 },
     ],
-    lastReviewed: '2026-09-04',
+    lastReviewed: '2026-12-16',
     confidence: 'high',
   },
   {
@@ -486,7 +486,7 @@ The decisive application was not foreseen. Neural networks are dominated by matr
       { author: 'Erik Lindholm, John Nickolls, Stuart Oberman and John Montrym', title: 'NVIDIA Tesla: A Unified Graphics and Computing Architecture', publisher: 'IEEE Micro', year: 2008, url: 'https://doi.org/10.1109/MM.2008.31' },
       { author: 'Rajat Raina, Anand Madhavan and Andrew Y. Ng', title: 'Large-scale Deep Unsupervised Learning using Graphics Processors', publisher: 'International Conference on Machine Learning', year: 2009, url: 'https://doi.org/10.1145/1553374.1553486' },
     ],
-    lastReviewed: '2026-09-04',
+    lastReviewed: '2026-12-16',
     confidence: 'high',
   },
   {
@@ -519,7 +519,7 @@ Whether Bitcoin is money, an asset, or an elaborate speculative object is disput
       { author: 'Arvind Narayanan, Joseph Bonneau, Edward Felten, Andrew Miller and Steven Goldfeder', title: 'Bitcoin and Cryptocurrency Technologies: A Comprehensive Introduction', publisher: 'Princeton University Press', year: 2016, url: 'https://press.princeton.edu/books/hardcover/9780691171692/bitcoin-and-cryptocurrency-technologies' },
       { author: 'Stuart Haber and W. Scott Stornetta', title: 'How to time-stamp a digital document', publisher: 'Journal of Cryptology', year: 1991, url: 'https://doi.org/10.1007/BF00196791' },
     ],
-    lastReviewed: '2026-09-04',
+    lastReviewed: '2026-12-16',
     confidence: 'high',
   },
   {
@@ -552,7 +552,7 @@ The telescope lost two of its four reaction wheels by May 2013, ending the prima
       { author: 'William J. Borucki', title: 'KEPLER Mission: development and overview', publisher: 'Reports on Progress in Physics', year: 2016, url: 'https://doi.org/10.1088/0034-4885/79/3/036901' },
       { author: 'Susan E. Thompson and others', title: 'Planetary Candidates Observed by Kepler. VIII. A Fully Automated Catalog with Measured Completeness and Reliability Based on Data Release 25', publisher: 'The Astrophysical Journal Supplement Series', year: 2018, url: 'https://doi.org/10.3847/1538-4365/aab4f9' },
     ],
-    lastReviewed: '2026-09-04',
+    lastReviewed: '2026-12-16',
     confidence: 'high',
   },
   {
@@ -585,7 +585,7 @@ ImageNet's significance is that it changed what counted as progress in machine l
       { author: 'Olga Russakovsky and others', title: 'ImageNet Large Scale Visual Recognition Challenge', publisher: 'International Journal of Computer Vision', year: 2015, url: 'https://doi.org/10.1007/s11263-015-0816-y' },
       { author: 'Fei-Fei Li', title: 'The Worlds I See: Curiosity, Exploration, and Discovery at the Dawn of AI', publisher: 'Flatiron Books', year: 2023 },
     ],
-    lastReviewed: '2026-09-04',
+    lastReviewed: '2026-12-16',
     confidence: 'high',
   },
   {
@@ -619,7 +619,7 @@ The significance should be stated carefully. Predictions around 2012 that every 
       { author: 'Charles W. Hull', title: 'Apparatus for production of three-dimensional objects by stereolithography, US Patent 4,575,330', publisher: 'United States Patent and Trademark Office', year: 1986, url: 'https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4575330' },
       { author: 'Chris Anderson', title: 'Makers: The New Industrial Revolution', publisher: 'Crown Business', year: 2012, url: 'https://www.penguinrandomhouse.com/books/207933/makers-by-chris-anderson/' },
     ],
-    lastReviewed: '2026-09-04',
+    lastReviewed: '2026-12-16',
     confidence: 'medium',
   },
   {

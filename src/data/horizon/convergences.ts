@@ -152,6 +152,6 @@ export const convergences: Convergence[] = [
       { author: 'Keith, D. W. et al.', title: 'A Process for Capturing CO2 from the Atmosphere', publisher: 'Joule', year: 2018, url: 'https://doi.org/10.1016/j.joule.2018.05.006' },
       { author: 'National Academies of Sciences, Engineering, and Medicine', title: 'Negative Emissions Technologies and Reliable Sequestration: A Research Agenda', publisher: 'National Academies Press', year: 2019, url: 'https://doi.org/10.17226/25259' },
     ],
-    lastReviewed: '2026-09-04',
+    lastReviewed: '2026-12-16',
   },
 ];

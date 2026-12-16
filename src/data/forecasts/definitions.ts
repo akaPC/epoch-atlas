@@ -52,7 +52,7 @@ export const definitions: Definition[] = [
     shortDefinition: `AI counts as general when it can perform most economically valuable work at or above the level of the humans currently paid to do it.`,
     definition: `On the economic replacement definition, artificial general intelligence is reached when AI systems can outperform humans at most economically valuable work. This is the formulation in the OpenAI Charter (2018), which describes AGI as highly autonomous systems that outperform humans at most economically valuable work, and it is close to the Levels of AGI framework proposed by Morris and colleagues at Google DeepMind, which grades generality by the fraction of skilled adults a system matches across a wide range of tasks. The operational test is occupational: take a representative sample of the tasks that make up paid work, weighted by wages or hours, and ask what share a system can do to the standard of the workers currently doing them, at comparable or lower cost. AGI is declared when that share passes a majority threshold, with competent AGI at the median-worker level and expert AGI at the ninetieth percentile in the Morris et al. scheme. The definition is deliberately indifferent to how the system works, whether it is conscious, or whether it can do things no human is paid for. It includes physical work only insofar as that work is economically valuable, which is why some versions restrict the test to cognitive or remote work.`,
     steelman: `The economic definition is the one that matters for what most people care about: jobs, growth and the distribution of income. It ties an abstract concept to a measurable quantity (the wage-weighted share of work an AI can do) that statistical agencies and firms already track, so progress can be observed in labor market data rather than argued about. It is robust to benchmark gaming: a system cannot pass by memorizing test sets, because the test is whether an employer will actually substitute it for a person. And it captures the property that makes AGI historically important. Earlier general-purpose technologies (steam, electricity, computing) are remembered not because they matched any particular human ability but because they changed what work was worth doing. A definition that asks whether AI has become a substitute for the median worker asks the same question about AI, and it is the definition most directly connected to the growth models economists use to reason about consequences.`,
-    contrast: `Cognitive parity asks whether a system can match human ability task by task on tests; economic replacement asks whether anyone would pay it to do a job, which adds reliability, cost, integration and trust to raw ability, and can lag parity by years. Autonomous R&D capability is a narrower and more demanding skill that could arrive before or after economic replacement. Transformative AI is defined by macro outcomes and might be reached by systems that replace only a minority of work, if that minority includes research.`,
+    contrast: `Cognitive parity asks whether a system can match human ability task by task on tests; economic replacement asks whether anyone would pay it to do a job, which adds reliability, cost, integration and trust to raw ability, and can lag parity by years. Autonomous R&D capability is a narrower and more demanding skill that could arrive before or after economic replacement. Transformative AI is defined by macro outcomes and might be reached by systems that replace only a minority of work, if that minority includes research. OpenAI invoked this exact language on September 3, 2026, calling the release of GPT-6 Astra the start of an "AGI era" under its own Charter definition. Independent observers judged the claim unproven: OpenAI's launch materials did not include GDPval, the company's own benchmark for economically valuable work, and commentators noted no labor-market evidence had been shown that the model actually outperformed humans at most paid tasks. The episode illustrates the definition's main practical weakness: a lab can assert the threshold has been crossed in its own words without producing the wage-weighted evidence the definition itself calls for.`,
     sources: [
       {
         author: 'OpenAI',
@@ -82,8 +82,20 @@ export const definitions: Definition[] = [
         year: 2023,
         url: 'https://arxiv.org/abs/2303.10130',
       },
+      {
+        author: 'Axios',
+        title: 'Welcome to the AGI era, OpenAI says as GPT-6 Astra debuts',
+        publisher: 'Axios',
+        year: 2026,
+      },
+      {
+        author: 'Forrester',
+        title: 'AGI Has Arrived, But It\'s Just Barely Competent',
+        publisher: 'Forrester',
+        year: 2026,
+      },
     ],
-    lastReviewed: '2026-09-04',
+    lastReviewed: '2026-12-16',
   },
   {
     id: 'agi-cognitive-parity',

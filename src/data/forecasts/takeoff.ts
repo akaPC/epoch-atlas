@@ -71,7 +71,7 @@ The result is a world that looks, decade by decade, like a very strong version o
         url: 'https://arxiv.org/abs/2309.11690',
       },
     ],
-    lastReviewed: '2026-09-04',
+    lastReviewed: '2026-12-16',
   },
   {
     id: 'moderate',
