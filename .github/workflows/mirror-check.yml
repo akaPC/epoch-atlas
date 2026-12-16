@@ -2,7 +2,9 @@ name: Mirror check
 
 # The Cloudflare mirror is deployed by CI only when the CLOUDFLARE_API_TOKEN secret is
 # set; otherwise it is deployed by hand and falls behind after each weekly refresh.
-# This compares the two hosts once a day and keeps one issue open while they differ.
+# A scheduled task on the owner's Mac (scripts/sync-mirror.sh) brings it back in step each
+# morning. This compares the two hosts once a day and keeps one issue open while they differ,
+# so a sync that has stopped working does not go unnoticed.
 
 on:
   schedule:
@@ -26,14 +28,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Compare the search index on both hosts
+      - name: Compare the build commit on both hosts
         id: compare
         run: |
-          # The search index is built from every record and does not depend on the base
-          # path, so identical content gives an identical file on both hosts.
-          hash() { curl -fsSL --max-time 60 --retry 2 "$1/search-index.json" | sha256sum | cut -d' ' -f1; }
-          canonical=$(hash "$CANONICAL") || canonical=unreachable
-          mirror=$(hash "$MIRROR") || mirror=unreachable
+          # Each host prints the commit it was built from in its home page ("BUILD 4235d2a").
+          build() { curl -fsSL --max-time 60 --retry 2 "$1/" | grep -oE 'BUILD (<!-- -->)?[0-9a-f]{7,40}' | head -1 | grep -oE '[0-9a-f]{7,40}$'; }
+          canonical=$(build "$CANONICAL") || canonical=unreachable
+          mirror=$(build "$MIRROR") || mirror=unreachable
           echo "canonical=$canonical" >> "$GITHUB_OUTPUT"
           echo "mirror=$mirror" >> "$GITHUB_OUTPUT"
           if [ "$canonical" = "unreachable" ]; then
@@ -62,12 +63,12 @@ jobs:
             {
               echo "The Cloudflare mirror ($MIRROR) is not serving the same content as GitHub Pages ($CANONICAL)."
               echo
-              echo "| Host | search-index.json sha256 |"
+              echo "| Host | Build commit |"
               echo "| --- | --- |"
               echo "| GitHub Pages | \`$CANONICAL_HASH\` |"
               echo "| Cloudflare | \`$MIRROR_HASH\` |"
               echo
-              echo "To bring it up to date, run \`npm run deploy:cf\` from a checkout of \`main\`, or add the \`CLOUDFLARE_API_TOKEN\` repository secret so that every deploy updates both hosts."
+              echo "A scheduled task on the owner's Mac runs \`scripts/sync-mirror.sh\` every morning and should clear this within a day. To do it now, run that script, or add the \`CLOUDFLARE_API_TOKEN\` repository secret so that every deploy updates both hosts."
               echo
               echo "This issue closes itself when the two hosts match again."
             } > body.md

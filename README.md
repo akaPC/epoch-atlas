@@ -53,6 +53,8 @@ npm run deploy:cf
 
 This builds with `ATLAS_BASE=/` and runs `wrangler deploy` using `wrangler.jsonc` (Workers static assets; every route is a prerendered HTML file, and unknown addresses get `404.html` with status 404). CI also deploys to Cloudflare on every push to `main` when the `CLOUDFLARE_API_TOKEN` secret and `CLOUDFLARE_ACCOUNT_ID` variable are set; without them the job is skipped.
 
+Until that secret exists the mirror is kept in step by `scripts/sync-mirror.sh`. It reads the build commit each host is serving, and when they differ it builds the commit GitHub Pages is serving in a temporary worktree and deploys it with the local wrangler login. A scheduled Claude task on the owner's Mac runs it every morning. `scripts/sync-mirror.sh --dry-run` reports without deploying.
+
 ## Data model
 
 All content is typed data under `src/data`, validated with Zod at build time (`src/data/schema.ts`).
